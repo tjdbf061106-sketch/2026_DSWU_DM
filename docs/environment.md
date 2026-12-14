@@ -72,9 +72,51 @@ pip install -r requirements.lock.txt
 
 | 항목 | 상태 | 비고 |
 |---|---|---|
-| **Solar Pro 4 API 키** | ❌ 미발급 | `https://api.upstage.ai` 연결은 되나 401. 최종 보고서 생성에 필수이며 다른 모델로 대체 불가 |
+| **Solar Pro 4 API 키** | ✅ 확보 (2026-12-15) | BAZE API Gateway 경유. 아래 "Solar Pro 4 호출" 참조 |
 | 에이전트 하네스 | 미설치 | 재현 시험(`docs/reproduction_test.md`)에 필요 |
 | MS Word | ✅ 설치됨 | DOCX→PDF 변환 시 `docx2pdf`가 사용 가능 |
+
+## Solar Pro 4 호출
+
+최종 보고서 작성 모델입니다. BAZE API Gateway(OpenAI 호환)를 통해 호출합니다.
+
+| 항목 | 값 |
+|---|---|
+| Base URL | `https://factchat-cloud.mindlogic.ai/v1/gateway` |
+| 엔드포인트 | `POST /chat/completions` (OpenAI 호환) |
+| 모델 ID | `solar-pro4` |
+| 실제 응답 모델 | `solar-pro4-260806` (2026-12-15 확인) |
+| 인증 | `Authorization: Bearer <KEY>` |
+| 키 전달 | 환경변수 `BAZE_API_KEY` |
+
+### 키 설정
+
+```bash
+cp .env.example .env
+# .env 를 열어 BAZE_API_KEY=<키> 를 채운다
+```
+
+`.env` 는 `.gitignore` 에 있어 커밋되지 않습니다. **키를 코드·`configs/`·커밋 메시지에 적지 않습니다.**
+
+### 연결 확인
+
+```bash
+python scripts/solar_client.py
+```
+
+모델 목록과 `SOLAR_OK` 응답이 나오면 정상입니다.
+
+### 코드에서 쓰기
+
+```python
+from scripts.solar_client import complete
+result = complete("...", system="...")
+print(result["text"], result["model"], result["usage"])
+```
+
+`result["model"]`에 실제 응답한 모델 버전이 들어 있습니다. 이 값을 `report/generation_log.md`에 기록해 "실제로 Solar Pro 4를 사용했다"는 근거로 남깁니다.
+
+`temperature` 기본값은 `0.0`입니다. 재생성 변동을 줄이기 위한 값이며, 실제 사용한 값을 생성 기록에 남깁니다.
 
 ## 선택 패키지 (필요해지면 설치)
 

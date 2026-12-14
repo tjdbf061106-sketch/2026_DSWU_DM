@@ -10,6 +10,12 @@
 | 본문 크기 | 11pt |
 | 근거 | 모든 수치·표·그림이 `experiment/`의 실제 산출물과 연결 |
 
+## Solar Pro 4 호출
+
+`scripts/solar_client.py` 가 BAZE API Gateway 경유로 `solar-pro4` 를 호출합니다. 설정과 확인 방법은 [`docs/environment.md`](../docs/environment.md#solar-pro-4-호출) 에 있습니다.
+
+응답의 `model` 필드(`solar-pro4-260806` 형태)를 생성 기록에 남겨 실제 사용 모델의 근거로 삼습니다.
+
 ## 생성 스크립트
 
 보고서를 만든 스크립트(`build_report.py`)도 이 폴더에 함께 둡니다. 보고서만 있고 생성 과정이 없으면 재현성 점수에서 깎입니다.
