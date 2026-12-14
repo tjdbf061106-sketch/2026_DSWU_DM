@@ -130,13 +130,15 @@ API 키, 토큰, DB 원본 벌크 파일은 커밋하지 않습니다. 재현에
 ## 재현 실행
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv && .venv\Scripts\activate
+pip install -r requirements.txt          # 고정 버전: requirements.lock.txt
 python scripts/01_resolve_identifiers.py   # data/ 를 만든다 (인터넷 필요)
 python experiment/build_network.py         # 표와 그림을 만든다
 python report/build_report.py              # 보고서를 만든다
 ```
 
 각 스크립트는 저장소 루트에서 실행합니다. 절대 경로를 쓰지 않습니다.
+환경과 버전은 [`docs/environment.md`](docs/environment.md)에 있습니다.
 스크립트는 아직 작성 전이며, 대상 물질과 AO가 확정된 뒤 추가합니다.
 
 ## 참고 문서
@@ -148,3 +150,4 @@ python report/build_report.py              # 보고서를 만든다
 - [`docs/database_survey.md`](docs/database_survey.md) — 후보 DB와 각 DB가 답하는 질문
 - [`docs/evidence_table_spec.md`](docs/evidence_table_spec.md) — 근거표 열 정의와 합치기 규칙
 - [`docs/reproduction_test.md`](docs/reproduction_test.md) — 채점자 재현 시험 절차
+- [`docs/environment.md`](docs/environment.md) — 실행 환경, 패키지 버전, DB 접근 확인 결과
