@@ -11,3 +11,8 @@
 | 3 | AOP 페이지에서 작성 상태(author status)를 직접 읽으려 시도 | AOP 페이지에는 OECD 상태만 있고 author status 가 없음 | 작성 상태는 **사건 페이지**의 "AOPs Including This Event" 표에만 있다 | 사건 페이지를 함께 수집해 상태와 AOP network 를 동시에 확보 | 완료 |
 | 4 | AOP 10 의 사건 6개가 다른 AOP 와 공유되는지 확인 | 6개 모두 AOP 10 에만 수록됨. 공유 사건은 AOP 57·646 이 함께 쓰는 KE 80 뿐 | 한 AOP 만으로는 AOP network 가 생기지 않는다 | 물질별로 다른 DB 의 노드(표적·유전자)를 붙여 network 를 넓힌다 | 예정 |
 | 5 | AOP 646 을 근거로 쓸 수 있는지 확인 | 작성 상태가 `Under development: Not open for comment. Do not cite` | 자료를 근거로 쓰기 전에 사용 가능 상태를 확인해야 한다 | 스크립트가 `citable` 열을 자동 판정하도록 하고, `no` 인 AOP 는 구조 설명에만 사용 | 완료 |
+| 6 | AOP-Wiki 전체 598개를 훑어 신경·정신 관련 AO 후보를 분류 (2026-12-15) | 발작 5 · 신경발달/인지 38 · 파킨슨/운동 9 · 호흡 1 · 행동/정신 10 | 목록 페이지는 25개씩 페이징되어 한 페이지만 보면 전체를 놓친다 | 24페이지 전수 수집 후 분류 → `docs/ao_candidate_survey.md` | 완료 |
+| 7 | 오피오이드를 호흡억제 AO로 연결할 수 있는지 확인 | 호흡억제 AOP 없음. KE 1425 Mu Opioid Receptor Agonism은 AOP 233·234에 있으나 두 AOP의 AO가 **진통(Analgesia)** | 물질군의 부작용이 유명해도 AOP가 있다는 뜻은 아니다 | 오피오이드 축은 AOP 뼈대 없이 가거나 점선(분석자 추론)으로 명시해야 함을 기록 | 완료 |
+| 8 | ClinPGx로 물질군별 개인차 근거량 조회 | 구 `api.pharmgkb.org` 연결 불가(DNS는 뜸). `api.clinpgx.org`로 이전됨. 또 `chemical` 응답에 `counts` 필드가 없어 처음엔 전부 0으로 집계됨 | 응답 구조를 확인하지 않고 필드명을 가정하면 "근거 없음"이라는 **틀린 결론**이 나온다 | `clinicalAnnotation?relatedChemicals.accessionId=` 로 직접 세도록 수정 → 오피오이드 262건(1A 포함), 자극제 95건, GABA-A 16건 | 완료 |
+| 9 | 벤조디아제핀을 AOP 10(GABA-A 발작)에 올릴 수 있는지 검토 | AOP 10의 MIE는 GABA-A 전도 **감소**인데 벤조디아제핀은 GABA-A를 **강화** → 방향이 반대 | 같은 표적이라도 작용 **방향**이 맞아야 연결이 성립한다 | 발작/GABA-A 축을 1순위에서 제외하고 사유를 조사 문서에 기록 | 완료 |
+

@@ -6,11 +6,13 @@
 
 | # | 결정할 것 | 왜 필요한가 | 상태 |
 |---:|---|---|---|
-| A1 | **분석 대상 화학물질 리스트** | 모든 수집의 출발점. 임의로 확정하지 않는다 | ⛔ 미정 |
-| A2 | **대상 부작용(AO) 하나** | 범위를 좁히는 축. 예: AOP-Wiki AO 613 발작 발생 | ⛔ 미정 |
+| A1+A2 | **물질군 + 대상 AO (한 쌍의 결정)** | 선후 관계가 아니다. 리스트를 좁히는 기준이 AO 이고, AO 가 쓸 만한지는 물질이 거기 닿는지로 정해진다. 후보 비교는 [`ao_candidate_survey.md`](ao_candidate_survey.md) | ⛔ 미정 |
+| A1a | 출처 리스트 | `INCB_PubChem_대조표.xlsx` (Green 176 + Yellow 197 = 373행). 수업안내가 "교육용 출발 자료"로 지정 | ✅ 확인됨 |
 | A3 | 종(species) 기준 | human 한정인지, rat/mouse 근거도 포함할지 | ⛔ 미정 |
 | A4 | Solar Pro 4 호출 환경 | 보고서 생성 모델. API 키·엔드포인트·호출 방법 | ✅ 해결 (2026-12-15) |
 | A5 | 사용할 DB 확정 | [`database_survey.md`](database_survey.md)에서 선택 | 🔶 후보만 정리됨 |
+
+> **ClinPGx 주의:** 구 `api.pharmgkb.org` 는 연결되지 않습니다. `https://api.clinpgx.org/v1/data` 를 쓰고, 주석 수는 `clinicalAnnotation?relatedChemicals.accessionId=` 로 셉니다 (`chemical` 응답에 `counts` 필드 없음).
 
 > A1·A2가 정해지기 전까지는 수집 스크립트를 "실행"하지 않고 **구조와 템플릿만** 준비합니다.
 

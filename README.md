@@ -9,7 +9,7 @@
 > ⚠️ **현재 상태: 실행 전 골격 단계.**
 > 폴더 구조, 문서, 스킬 초안, 설정 템플릿만 준비되어 있습니다. 아직 DB에서 추출한 레코드나 분석 결과가 없으므로 `data/`·`experiment/`에는 실제 수치가 없습니다. 임의의 값으로 채우지 않습니다.
 >
-> ⛔ **미확정 필수 입력: 분석 대상 화학물질 리스트.** `data/chemical_list.template.csv` 참고. 확정 전에는 데이터 수집을 시작하지 않습니다.
+> ⛔ **미확정 필수 입력: 물질군 + 대상 부작용(AO).** 출처 리스트는 INCB 통제물질 대조표(373행)로 확인됐고, 그중 어느 묶음을 어느 AO로 설명할지가 남았습니다. 후보 비교는 [`docs/ao_candidate_survey.md`](docs/ao_candidate_survey.md). 확정 전에는 데이터 수집을 시작하지 않습니다.
 
 ---
 
@@ -150,6 +150,7 @@ python report/build_report.py              # 보고서를 만든다
 - [`docs/project_requirements.md`](docs/project_requirements.md) — 제출물, 채점 기준, 필수 내용, 재현성 체크리스트
 - [`docs/project_plan.md`](docs/project_plan.md) — 미확정 항목과 단계별 계획
 - [`docs/database_survey.md`](docs/database_survey.md) — 후보 DB와 각 DB가 답하는 질문
+- [`docs/ao_candidate_survey.md`](docs/ao_candidate_survey.md) — 대상 AO·물질군 후보 조사와 권고
 - [`docs/evidence_table_spec.md`](docs/evidence_table_spec.md) — 근거표 열 정의와 합치기 규칙
 - [`docs/reproduction_test.md`](docs/reproduction_test.md) — 채점자 재현 시험 절차
 - [`docs/environment.md`](docs/environment.md) — 실행 환경, 패키지 버전, DB 접근 확인 결과
