@@ -9,7 +9,7 @@
 | A1 | **분석 대상 화학물질 리스트** | 모든 수집의 출발점. 임의로 확정하지 않는다 | ⛔ 미정 |
 | A2 | **대상 부작용(AO) 하나** | 범위를 좁히는 축. 예: AOP-Wiki AO 613 발작 발생 | ⛔ 미정 |
 | A3 | 종(species) 기준 | human 한정인지, rat/mouse 근거도 포함할지 | ⛔ 미정 |
-| A4 | Solar Pro 4 호출 환경 | 보고서 생성 모델. API 키·엔드포인트·호출 방법 | ⛔ 미정 |
+| A4 | Solar Pro 4 호출 환경 | 보고서 생성 모델. API 키·엔드포인트·호출 방법 | ✅ 해결 (2026-12-15) |
 | A5 | 사용할 DB 확정 | [`database_survey.md`](database_survey.md)에서 선택 | 🔶 후보만 정리됨 |
 
 > A1·A2가 정해지기 전까지는 수집 스크립트를 "실행"하지 않고 **구조와 템플릿만** 준비합니다.
@@ -29,8 +29,9 @@
 | 단계 | 산출물 | 입력 | 완료 조건 |
 |---|---|---|---|
 | S1 구조 정비 | 폴더·문서·스킬 초안 | 과제 공지 | ✅ 완료 |
+| S1b 환경·모델 연결 | `.venv`, `requirements.lock.txt`, `scripts/solar_client.py` | — | ✅ 완료. Solar Pro 4 호출 확인 |
 | S2 대상 확정 | `data/chemical_list.csv`, `configs/project.local.yaml` | A1·A2 결정 | 물질·AO·종 확정 |
-| S3 AOP 역추적 | `data/aop/*.csv` | AOP-Wiki | AO → KE → MIE 사슬과 KER 근거 수준 기록 |
+| S3 AOP 역추적 | `data/raw/aopwiki_*.csv` | AOP-Wiki | 🔶 스크립트 완성·검증됨(`scripts/03_fetch_aopwiki.py`). **A2 확정 후 실행** |
 | S4 물질 중심 수집 | `data/chem/*.csv` | PubChem, ChEMBL, CTD 등 | 물질별 ID·assay·표적 확보 |
 | S5 질환 중심 수집 | `data/disease/*.csv` | CTD, Open Targets, ClinicalTrials.gov 등 | 신경·정신질환 관련 유전자·단백질 확보 |
 | S6 식별자 정규화 | `experiment/results/nodes.csv`, `edges.csv` | S3–S5 | 동의어 충돌·종 불일치·중복 처리 규칙 기록 |

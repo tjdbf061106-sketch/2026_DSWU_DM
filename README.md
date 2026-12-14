@@ -132,14 +132,16 @@ API 키, 토큰, DB 원본 벌크 파일은 커밋하지 않습니다. 재현에
 ```bash
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt          # 고정 버전: requirements.lock.txt
-python scripts/01_resolve_identifiers.py   # data/ 를 만든다 (인터넷 필요)
+python scripts/03_fetch_aopwiki.py         # AOP 사건·KER·network 수집
+python scripts/01_resolve_identifiers.py   # 물질 식별자 해석 (작성 예정)
 python experiment/build_network.py         # 표와 그림을 만든다
 python report/build_report.py              # 보고서를 만든다
 ```
 
 각 스크립트는 저장소 루트에서 실행합니다. 절대 경로를 쓰지 않습니다.
 환경과 버전은 [`docs/environment.md`](docs/environment.md)에 있습니다.
-스크립트는 아직 작성 전이며, 대상 물질과 AO가 확정된 뒤 추가합니다.
+`03_fetch_aopwiki.py` 는 작성·검증을 마쳤고 대상 AOP ID만 정해지면 바로 실행됩니다.
+나머지 수집 스크립트는 물질 리스트 확정 후 추가합니다.
 
 ## 참고 문서
 
