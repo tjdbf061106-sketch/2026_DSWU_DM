@@ -6,8 +6,8 @@
 
 | # | 결정할 것 | 왜 필요한가 | 상태 |
 |---:|---|---|---|
-| A1+A2 | **물질군 + 대상 AO (한 쌍의 결정)** | 선후 관계가 아니다. 리스트를 좁히는 기준이 AO 이고, AO 가 쓸 만한지는 물질이 거기 닿는지로 정해진다. 후보 비교는 [`ao_candidate_survey.md`](ao_candidate_survey.md) | ⛔ 미정 |
-| A1a | 출처 리스트 | `INCB_PubChem_대조표.xlsx` (Green 176 + Yellow 197 = 373행). 수업안내가 "교육용 출발 자료"로 지정 | ✅ 확인됨 |
+| A2 | **대상 AO / 설명 방식** | 선후 관계가 아니다. 리스트를 좁히는 기준이 AO 이고, AO 가 쓸 만한지는 물질이 거기 닿는지로 정해진다. 후보 비교는 [`ao_candidate_survey.md`](ao_candidate_survey.md) | ⛔ 미정 |
+| A1 | **분석 대상 물질** | 42개 확정. `data/chemical_list.csv` (규칙: 활성≥50 AND (기전≥1 OR 활성≥200)) | ✅ 완료 (2026-12-15) |
 | A3 | 종(species) 기준 | human 한정인지, rat/mouse 근거도 포함할지 | ⛔ 미정 |
 | A4 | Solar Pro 4 호출 환경 | 보고서 생성 모델. API 키·엔드포인트·호출 방법 | ✅ 해결 (2026-12-15) |
 | A5 | 사용할 DB 확정 | [`database_survey.md`](database_survey.md)에서 선택 | 🔶 후보만 정리됨 |
@@ -32,7 +32,7 @@
 |---|---|---|---|
 | S1 구조 정비 | 폴더·문서·스킬 초안 | 과제 공지 | ✅ 완료 |
 | S1b 환경·모델 연결 | `.venv`, `requirements.lock.txt`, `scripts/solar_client.py` | — | ✅ 완료. Solar Pro 4 호출 확인 |
-| S2 대상 확정 | `data/chemical_list.csv`, `configs/project.local.yaml` | A1·A2 결정 | 물질·AO·종 확정 |
+| S2 대상 확정 | `data/chemical_list.csv` | 대조표 + DB 수록 조사 | ✅ 물질 42개 확정. AO·종은 미정 |
 | S3 AOP 역추적 | `data/raw/aopwiki_*.csv` | AOP-Wiki | 🔶 스크립트 완성·검증됨(`scripts/03_fetch_aopwiki.py`). **A2 확정 후 실행** |
 | S4 물질 중심 수집 | `data/chem/*.csv` | PubChem, ChEMBL, CTD 등 | 물질별 ID·assay·표적 확보 |
 | S5 질환 중심 수집 | `data/disease/*.csv` | CTD, Open Targets, ClinicalTrials.gov 등 | 신경·정신질환 관련 유전자·단백질 확보 |

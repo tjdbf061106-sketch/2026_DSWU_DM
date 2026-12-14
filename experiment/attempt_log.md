@@ -15,4 +15,10 @@
 | 7 | 오피오이드를 호흡억제 AO로 연결할 수 있는지 확인 | 호흡억제 AOP 없음. KE 1425 Mu Opioid Receptor Agonism은 AOP 233·234에 있으나 두 AOP의 AO가 **진통(Analgesia)** | 물질군의 부작용이 유명해도 AOP가 있다는 뜻은 아니다 | 오피오이드 축은 AOP 뼈대 없이 가거나 점선(분석자 추론)으로 명시해야 함을 기록 | 완료 |
 | 8 | ClinPGx로 물질군별 개인차 근거량 조회 | 구 `api.pharmgkb.org` 연결 불가(DNS는 뜸). `api.clinpgx.org`로 이전됨. 또 `chemical` 응답에 `counts` 필드가 없어 처음엔 전부 0으로 집계됨 | 응답 구조를 확인하지 않고 필드명을 가정하면 "근거 없음"이라는 **틀린 결론**이 나온다 | `clinicalAnnotation?relatedChemicals.accessionId=` 로 직접 세도록 수정 → 오피오이드 262건(1A 포함), 자극제 95건, GABA-A 16건 | 완료 |
 | 9 | 벤조디아제핀을 AOP 10(GABA-A 발작)에 올릴 수 있는지 검토 | AOP 10의 MIE는 GABA-A 전도 **감소**인데 벤조디아제핀은 GABA-A를 **강화** → 방향이 반대 | 같은 표적이라도 작용 **방향**이 맞아야 연결이 성립한다 | 발작/GABA-A 축을 1순위에서 제외하고 사유를 조사 문서에 기록 | 완료 |
+| 10 | 신종 물질도 쓸 수 있는지 DB 수록 현황 조사 (2026-12-15) | 고유 320개 중 ChEMBL 수록 251개. 그러나 활성 50건 이상은 76개뿐. 펜타닐 유사체·flualprazolam·3-MeO-PCP 등 신종은 **PubChem에 구조만 있고 ChEMBL 자료 없음** | 물질을 **많이** 고르는 것과 **DB가 아는** 것을 고르는 건 다르다. 수가 많아도 DB 한두 개에 갇히면 다양성 점수를 못 받는다 | 선정 기준을 수에서 **DB 수록 규모**로 바꿈 → `scripts/02_select_substances.py` | 완료 |
+| 11 | ChEMBL을 물질 이름으로 조회 | METAMFETAMINE이 "수록 없음"으로 나옴. 실제로는 `CHEMBL1201201`(활성 90건)이 존재 | 이름 조회는 철자 차이로 실패한다. 구조 기반 식별자를 써야 한다 | **InChIKey로 조회**하도록 변경. 이름은 표시용으로만 사용 | 완료 |
+| 12 | 대조표 373행을 그대로 쓰려 함 | 구조 없는 행 33개(식물·혼합물·통계 코드), InChIKey 중복 20행 → 실제 고유 화합물은 320개 | 수업안내의 "행 수는 고유 화합물 수가 아니다" 경고가 실제로 맞았다 | 제외 행을 사유와 함께 `data/raw/incb_excluded_rows_*.csv`에 별도 보존 | 완료 |
+| 13 | 계열 분류를 이름 접미사 규칙으로 작성 | `ZEPAM`/`ZOLAM`만 검사해 CLOBAZAM(벤조)과 BUTALBITAL(바르비투르)이 `other`로 분류됨. 고치면서 `ZOLAM`을 `ZAM`으로 바꿨더니 이번엔 ALPRAZOLAM·TRIAZOLAM·MIDAZOLAM이 빠짐 (ALPRAZOLAM은 `LAM`으로 끝남) | 접미사 규칙은 눈으로 맞다고 넘기면 안 되고 **대표 사례로 검증**해야 한다 | `endswith(("ZEPAM","ZOLAM","ZAM"))` 로 수정하고 9개 물질로 분류 결과를 직접 확인 | 완료 |
+| 14 | 규칙을 통과한 물질을 그대로 분석 대상에 포함 | `NC 008 CANNABIS RESIN, EXTRACTS and TINCTURES` 가 단일 CID 16078(THC)로 들어옴 | 혼합물·식물 유래 항목에 단일 구조를 붙이면 안 된다 (수업안내도 같은 경고) | `MIXTURE_WORDS` 로 혼합물 항목을 제외하고 사유를 출력하도록 추가 | 완료 |
+| 15 | CTD 배치 쿼리 자동 접근 시도 | `batchQuery.go` 가 302로 홈페이지를 반환 | 모든 DB가 API로 열려 있지는 않다 | 웹 인터페이스에서 수동 다운로드하고 질의 조건·날짜를 매니페스트에 기록하기로 함 | 예정 |
 

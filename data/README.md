@@ -8,7 +8,11 @@
 
 | 경로 | 내용 |
 |---|---|
-| `chemical_list.template.csv` | 분석 대상 물질 리스트 템플릿. 복사해서 `chemical_list.csv`로 채운다 |
+| `chemical_list.csv` | **분석 대상 물질 42개.** `scripts/02_select_substances.py` 가 규칙으로 생성 (손으로 고치지 않는다) |
+| `raw/INCB_PubChem_crossref.xlsx` | 원본 리스트 (INCB Yellow/Green List ↔ PubChem 대조표, 수업 제공) |
+| `raw/incb_db_coverage_*.csv` | 320개 고유 화합물의 DB 수록 현황 |
+| `raw/incb_excluded_rows_*.csv` | 구조가 없어 제외한 33행과 사유 |
+| `chemical_list.template.csv` | (참고용 빈 템플릿) |
 | `sources_manifest.csv` | **모든 추출의 출처 기록.** 비어 있으면 DB 활용 점수를 받을 수 없다 |
 | `raw/` | DB에서 받은 그대로의 응답(JSON/CSV). 가공하지 않는다 |
 | `processed/` | 분석에 바로 쓰는 정리본. 생성 코드는 `scripts/`에 있다 |
