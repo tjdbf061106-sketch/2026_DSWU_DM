@@ -1,0 +1,2 @@
+no,input_name,pubchem_cid,inchikey,chembl_id,cas_rn,category,why_included,notes
+1,,,,,,,,이 행을 지우고 실제 물질로 채우세요. input_name만 있어도 시작할 수 있고 나머지 식별자는 scripts/ 의 조회 코드로 채웁니다.

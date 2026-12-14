@@ -1,0 +1,59 @@
+# 프로젝트 설정 템플릿
+# 복사: cp configs/project.template.yaml configs/project.local.yaml
+# API 키는 여기에 쓰지 말고 환경변수로 전달합니다.
+
+project:
+  name: "mixture-neurotoxicity-hypothesis"
+  course: "DSWU Data Mining 2026 Final"
+
+# --- 분석 대상 (미확정) ---
+target:
+  # AOP-Wiki의 부작용(AO) 하나. 예: "AO:613"
+  adverse_outcome_id: ""
+  adverse_outcome_label: ""
+  # 함께 볼 AOP ID 목록. 예: [10]
+  aop_ids: []
+  # 근거로 인정할 종. 다른 종은 제외하지 말고 별도 행으로 기록합니다.
+  primary_species: "human"
+  accepted_species: ["human", "rat", "mouse"]
+
+chemicals:
+  # data/chemical_list.csv 경로. 미작성 상태면 수집을 실행하지 않습니다.
+  list_file: "data/chemical_list.csv"
+
+# --- 수집 범위 (필요한 만큼만) ---
+collection:
+  chembl:
+    standard_types: ["IC50", "Ki", "EC50", "Kd"]
+    max_records_per_chemical: 500
+  pubchem:
+    include_synonyms: true
+    max_synonyms: 50
+  ctd:
+    organisms: ["Homo sapiens"]
+  request:
+    timeout_sec: 30
+    sleep_between_calls_sec: 0.4   # DB 이용 약관을 지키는 호출 간격
+    retries: 3
+
+# --- 분석 기준 ---
+analysis:
+  seed: 20261215
+  # 공통 노드로 셀 노드 종류
+  shared_node_types: ["protein", "gene", "pathway", "KE", "AO"]
+  # 약한 근거를 지웠을 때도 후보가 유지되는지 보는 기준
+  prune_evidence_levels: ["low"]
+  min_shared_nodes_for_candidate: 2
+
+# --- 출력 ---
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  results: "experiment/results"
+  figures: "experiment/figures"
+
+report:
+  model: "Solar Pro 4"
+  language: "en"
+  max_pages: 20
+  body_font_pt: 11

@@ -1,0 +1,32 @@
+# 로컬 설정과 비밀값
+configs/project.local.yaml
+.env
+*.key
+*.token
+*.secret
+
+# 파이썬 환경과 캐시
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 임시 파일
+~$*.docx
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 주의: data/ 는 제출 필수 폴더이므로 무시하지 않는다.
+# DB 원본 전체를 받은 경우에만 아래 경로에 두고 제외한다.
+data/raw/_bulk/
+*.zip
+*.tar.gz
+
+# 수업 제공 자료는 저장소에 올리지 않고 로컬에만 둔다
+기말프로젝트_작업지침서.md
+기말프로젝트_파이프라인.pdf
+final_project_example.zip
+final_project_example/

@@ -1,0 +1,18 @@
+# 재현 실행에 실제로 사용한 패키지만 남긴다.
+# 환경이 확정되면 == 로 버전을 고정한다.
+
+# 수집
+requests
+beautifulsoup4
+
+# 분석
+pandas
+numpy
+networkx
+PyYAML
+
+# 시각화
+matplotlib
+
+# 보고서 생성 (report/build_report.py)
+python-docx
