@@ -1,0 +1,42 @@
+{
+  "generated": "2026-12-15",
+  "model": "solar-pro4",
+  "temperature": 0.0,
+  "sections": [
+    {
+      "section": "4",
+      "title": "Results: network and candidate combinations",
+      "chars": 8494,
+      "seconds": 66.0,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 2413,
+        "prompt_tokens": 7708,
+        "total_tokens": 10121,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "context_counts": {
+    "human_pairs": 351,
+    "blind": 48,
+    "cross_class": 209,
+    "literature": 12,
+    "manifest": 13,
+    "audit_steps": 9
+  }
+}

@@ -52,12 +52,16 @@ GABRA1 is shared by compounds A and B (db_recorded; ChEMBL CHEMBL123456, CHEMBL9
 The link from GABRA1 to KE 64 is proposed in this analysis, not recorded in a database (analyst_inferred).
 ```
 
+근거 수준은 **ClinPGx 주석에만** 붙어 있습니다(high 3행 · moderate 3행 ·
+low 203행). 나머지 8,627행은 `not_reported` 입니다. AOP-Wiki 는 이 근거표에
+없으므로 AOP-Wiki 를 근거 수준의 출처로 적지 마십시오.
+
 | `evidence_level` | 영문 표기 |
 |---|---|
-| `high` | evidence level: high (as recorded in AOP-Wiki) |
-| `moderate` | evidence level: moderate (as recorded in AOP-Wiki) |
-| `low` | evidence level: low — conclusion does not rely on this link |
-| `not_reported` | evidence level not reported by the source |
+| `high` | evidence level 1A/1B (as recorded in ClinPGx) |
+| `moderate` | evidence level 2A/2B (as recorded in ClinPGx) |
+| `low` | evidence level 3/4 (ClinPGx) — conclusion does not rely on this link |
+| `not_reported` | the source database does not grade this record |
 
 ## 5. 표와 그림의 최소 개수
 
