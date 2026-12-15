@@ -319,6 +319,57 @@ def main() -> int:
                                     "re-queried by disease, so substances "
                                     "outside that set cannot appear.",
         },
+        # STRING 은 ChEMBL·CTD 와 독립된 세 번째 증거선이다. 핵심 주장에
+        # 대한 가장 자연스러운 반론 - "공유하지 않는다고 무관한 것은
+        # 아니다" - 을 직접 시험한다.
+        "independent_check_string": {
+            "question": "Are the target proteins of the converging substances "
+                        "functionally associated with each other, even though "
+                        "no protein is shared?",
+            "settings": "STRING v12.5, Homo sapiens (9606), full network, "
+                        "combined score >= 0.700, no added nodes.",
+            "result": "33 associations among the 18 proteins that resolved. "
+                      "28 are between benzodiazepine targets and 1 is between "
+                      "opioid targets. Four cross a drug class, and all four "
+                      "are carried by the text-mining channel alone, with no "
+                      "experimental and no curated-database support. None of "
+                      "the four survives in the physical subnetwork. No "
+                      "association links a GABA-A subunit to an opioid "
+                      "receptor at this threshold.",
+            "reading": "Text mining records that two names appear together in "
+                       "papers. Drugs of abuse are studied together, so a "
+                       "co-mention edge between them is expected and is not "
+                       "mechanistic evidence; treating it as such would be "
+                       "circular. STRING therefore supports, by an independent "
+                       "route, the reading that the two initiating events are "
+                       "separate.",
+            "not_claimed": "An absent edge at 0.700 means no high-confidence "
+                           "association is recorded, not that the proteins are "
+                           "unrelated. A STRING edge is an association, not "
+                           "binding. OPRK1 could not be resolved to a STRING "
+                           "identifier and is absent from this network by "
+                           "search, not by biology.",
+        },
+        # 파이프라인 12쪽: 정신질환은 CTD 문헌 + 등록부 연구 조건으로 본다.
+        "psychiatric_two_sources": {
+            "ctd": "Chemical-disease associations reported in papers. Only "
+                   "marker/mechanism rows are used; therapeutic rows are "
+                   "excluded.",
+            "registry": "ClinicalTrials.gov conditions listed by registered "
+                        "studies, queried on the intervention field.",
+            "why_both": "They answer different questions. A registry condition "
+                        "says a sponsor chose to study the substance in that "
+                        "condition. It is NOT evidence that the substance "
+                        "causes it: the drug may be the treatment under test, "
+                        "or the study may simply enrol that population.",
+            "result": "17 substances have at least one CTD psychiatric term "
+                      "that a registered study also lists as a condition.",
+            "registry_caveat": "Of 3,694 completed studies retrieved, 2,499 "
+                               "(68%) have posted no results. Completion and "
+                               "posted results are separate fields, so a "
+                               "completed study on its own supports no "
+                               "statement about an effect in either direction.",
+        },
         # W4-2 교안: '없음' 을 한 가지로 뭉뚱그리지 않는다.
         "data_status_legend": {
             "ok": "numeric activity value recorded",

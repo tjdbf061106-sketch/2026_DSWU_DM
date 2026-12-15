@@ -1,0 +1,2 @@
+﻿gene_symbol,data_status,aliases_tried,note
+OPRK1,ID?,OPRK1;P41145;ENSP00000265572;KOR;OPRK,"Not resolvable to a STRING v12.5 protein identifier for taxon 9606 through get_string_ids on 2026-12-15. This is an unresolved identity, NOT evidence that the protein has no associations. Its absence from the network below is a property of this search, not of biology."

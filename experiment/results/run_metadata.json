@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-15",
-  "git_commit": "93f8f9195cd6",
+  "git_commit": "fa246f794a2e",
   "git_remote": "https://github.com/tjdbf061106-sketch/2026_DSWU_DM.git",
   "python": "3.10.11",
   "platform": "Windows-10-10.0.26100-SP0",
@@ -49,7 +49,7 @@
     "pairs_sharing_outcome_but_no_target": 48,
     "pairs_sharing_psychiatric_outcome": 474,
     "pairs_sharing_a_variant": 36,
-    "attempt_log_entries": 80
+    "attempt_log_entries": 88
   },
   "node_types": {
     "substance": 40,
@@ -91,6 +91,20 @@
     "endpoint_first": "Respiratory adverse outcome -> substances CTD records for it -> proteins those substances bind. Result in s12_endpoint_first_genes.csv.",
     "endpoint_first_result": "Among the 13 substances CTD records for a respiratory outcome, every human specific protein reached is bound by ONE drug class only. No protein bridges benzodiazepines and opioids. The outcome-first direction reaches the same conclusion as the target-first direction by an independent route.",
     "endpoint_first_limit": "This reverses links already collected from the 42-substance set. CTD was not re-queried by disease, so substances outside that set cannot appear."
+  },
+  "independent_check_string": {
+    "question": "Are the target proteins of the converging substances functionally associated with each other, even though no protein is shared?",
+    "settings": "STRING v12.5, Homo sapiens (9606), full network, combined score >= 0.700, no added nodes.",
+    "result": "33 associations among the 18 proteins that resolved. 28 are between benzodiazepine targets and 1 is between opioid targets. Four cross a drug class, and all four are carried by the text-mining channel alone, with no experimental and no curated-database support. None of the four survives in the physical subnetwork. No association links a GABA-A subunit to an opioid receptor at this threshold.",
+    "reading": "Text mining records that two names appear together in papers. Drugs of abuse are studied together, so a co-mention edge between them is expected and is not mechanistic evidence; treating it as such would be circular. STRING therefore supports, by an independent route, the reading that the two initiating events are separate.",
+    "not_claimed": "An absent edge at 0.700 means no high-confidence association is recorded, not that the proteins are unrelated. A STRING edge is an association, not binding. OPRK1 could not be resolved to a STRING identifier and is absent from this network by search, not by biology."
+  },
+  "psychiatric_two_sources": {
+    "ctd": "Chemical-disease associations reported in papers. Only marker/mechanism rows are used; therapeutic rows are excluded.",
+    "registry": "ClinicalTrials.gov conditions listed by registered studies, queried on the intervention field.",
+    "why_both": "They answer different questions. A registry condition says a sponsor chose to study the substance in that condition. It is NOT evidence that the substance causes it: the drug may be the treatment under test, or the study may simply enrol that population.",
+    "result": "17 substances have at least one CTD psychiatric term that a registered study also lists as a condition.",
+    "registry_caveat": "Of 3,694 completed studies retrieved, 2,499 (68%) have posted no results. Completion and posted results are separate fields, so a completed study on its own supports no statement about an effect in either direction."
   },
   "data_status_legend": {
     "ok": "numeric activity value recorded",

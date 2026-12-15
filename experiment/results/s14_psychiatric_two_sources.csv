@@ -1,0 +1,36 @@
+﻿input_name,ctd_psychiatric_terms,registry_psychiatric_conditions,ctd_terms_corroborated_by_a_study,example_corroborated_term,registry_examples
+COCAINE,16,40,10,delirium,"AODR Depressive State;Addiction;Addiction, Cocaine;Anxiety"
+LORAZEPAM,12,50,8,delirium,Alcohol Withdrawal Delirium;Alcohol Withdrawal Hallucinosis;Alcohol Withdrawal-Induced Delirium Tremens;Anxiety
+METHYLPHENIDATE,13,45,8,sleep bruxism,ADHD with Sleep Onset Insomnia;Adult-onset ADHD With Mood Disorder;Anxiety;Anxiety Disorder
+AMFETAMINE,12,30,7,schizophrenia,"Addiction;Addiction, Substance;Adult Attention Deficit Hyperactivity Disorder (ADHD) With Co-occuring Anxiety and Depressive Disorders;Amphetamine Addiction"
+DEXAMFETAMINE,12,26,7,bipolar disorder,"Addiction;Addiction, Substance;Adult Attention Deficit Hyperactivity Disorder (ADHD) With Co-occuring Anxiety and Depressive Disorders;Bipolar"
+MORPHINE,14,30,5,delirium,Analgesic Drug Dependence;Anesthesia Emergence Delirium;Anxiety;Anxiety Disorders
+MIDAZOLAM,11,56,4,amnesia,Acute Anxiety;Anterograde Amnesia;Anxiety;Anxiety Preoperative
+DIAZEPAM,14,18,4,delirium,Alcohol Withdrawal Delirium;Anxiety;Anxiety Disease;Anxiety Disorders
+MDMA,12,14,4,mood disorders,"Anxiety;Anxiety Disorder;Bipolar Disorder;Depressive Disorder, Major"
+ZOLPIDEM,8,44,3,delirium,Anxiety;Anxiety Disorders;Bipolar Disorder;Child's Anxiety
+FENTANYL,7,28,3,delirium,Addiction Opiate;Anesthesia Emergence Delirium;Anxiety;Anxiety and Fear
+CODEINE,5,21,3,depressive disorder,Addiction;Anxiety;Anxiety Disorders;Bipolar Disorder
+ALPRAZOLAM,12,20,3,delirium,ANXIETY;Anxiety;Anxiety Disease;Anxiety Disorder
+OXYCODONE,6,22,2,delirium,Addiction;Addiction Opiate;Anxiety;Bipolar Disorder
+CLONAZEPAM,6,13,1,bipolar disorder,Anxiety Disorders;Anxious Depression;Depression;Major Depressive Episode
+OXAZEPAM,2,7,1,anxiety disorders,Anxiety;Anxiety Disorders;Anxiety State;Cocaine Addiction
+TRIAZOLAM,13,6,1,anxiety disorders,Anxiety;Anxiety Disorders;Dental Anxiety;Depression
+ESTAZOLAM,0,9,0,,Chronic Insomnia;Cognitive Dysfunction;Estazolam-dependent Insomnia;Insomnia
+PHENOBARBITAL,6,9,0,,Agitated Delirium;Alcohol Withdrawal Delirium;Anxiety Disorders;Delirium Confusional State
+TEMAZEPAM,4,8,0,,Anxiety;Anxiety Disorders;Depression;High-altitude Sleep Disturbance
+BROMAZEPAM,3,7,0,,Anxiety;Anxiety Disorders;Bipolar Disorder;Depression
+CLOBAZAM,1,7,0,,Anxiety;Anxiety Disorders;Depression;Electrical Status Epilepticus in Sleep
+NITRAZEPAM,6,7,0,,Anxiety;Anxiety Disorders;Depression;Preoperative Anxiety
+PENTOBARBITAL,2,7,0,,Anxiety;Bipolar Disorder;Early-onset Schizophrenia Spectrum Disorders;Insomnia
+METHAQUALONE,0,4,0,,"Cognitive Decline;Insomnia Disorder;Obstructive Sleep Apnea;Sleep Apnea, Obstructive"
+PHENTERMINE,9,4,0,,Bipolar I Disorder;Bipolar II Disorder;Schizo Affective Disorder;Sleep Apnea
+CARISOPRODOL,3,1,0,,Anxiety
+FLUNITRAZEPAM,4,1,0,,Sleep Disorders
+MAZINDOL,2,1,0,,Excessive Daytime Sleepiness
+PHENCYCLIDINE,2,1,0,,Major Depression
+AMINEPTINE,1,0,0,,
+DEXTROPROPOXYPHENE,2,0,0,,
+GLUTETHIMIDE,2,0,0,,
+MEPROBAMATE,4,0,0,,
+PEMOLINE,6,0,0,,

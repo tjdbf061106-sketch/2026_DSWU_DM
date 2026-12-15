@@ -1,0 +1,6 @@
+﻿statement,value,reading
+Studies retrieved,5709,"Rows returned by an intervention-field query, not a free-text search."
+Substances with at least one registered study,36 of 42,"Six substances return zero studies. That is registry coverage, not evidence of safety or of disuse."
+Substances whose result set hit the retrieval cap,5,"Capped at 600 rows each. Counts above the cap are reported from the registry total, and the retrieved rows for those substances are a subset."
+Completed studies,3694,Completed is a status field.
+Completed studies with no posted results,2499 of 3694 (68%),"Completion and posted results are separate fields. A completed study with no posted results supports no statement about an effect, in either direction."
