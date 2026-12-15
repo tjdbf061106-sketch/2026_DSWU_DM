@@ -70,10 +70,13 @@ def fig1_network(nodes, edges):
         print("  fig1: 그릴 간선이 없습니다")
         return
 
+    # subs 와 genes 는 집합이다. 집합을 그대로 순회하면 노드 삽입 순서가
+    # 실행마다 달라지고, spring_layout 은 노드 순서대로 초기 좌표를 뽑으므로
+    # seed 를 고정해도 배치가 달라진다. 정렬해서 넣어야 그림이 재현된다.
     G = nx.Graph()
-    for s in subs:
+    for s in sorted(subs):
         G.add_node(s, kind="sub")
-    for g in genes:
+    for g in sorted(genes):
         G.add_node(g, kind="gene")
     for e in keep:
         G.add_edge(e["source"], e["gene_symbol"])
@@ -81,7 +84,14 @@ def fig1_network(nodes, edges):
     # 연결 덩어리별로 따로 배치한 뒤 격자에 담는다.
     # 전체에 spring_layout 을 한 번 걸면 떨어진 덩어리끼리 서로 밀어내 화면 구석으로
     # 날아가고 가운데가 비어 버린다. 덩어리별로 배치해야 라벨이 읽힌다.
-    comps = sorted(nx.connected_components(G), key=len, reverse=True)
+    # connected_components 는 set 을 돌려준다. set 의 순회 순서는 PYTHONHASHSEED
+    # 에 따라 실행마다 달라지고, networkx 의 subgraph 는 노드 수가 그래프보다
+    # 작으면 넘겨준 컬렉션의 순서를 그대로 쓴다. 그래서 작은 덩어리의 배치가
+    # 실행마다 바뀌어 그림이 재현되지 않았다(연속 실행 간 픽셀 5.8% 차이).
+    # 정렬한 리스트로 넘겨 순서를 고정한다. 크기가 같은 덩어리끼리의 순서도
+    # 첫 노드 이름으로 고정한다.
+    comps = sorted((sorted(c) for c in nx.connected_components(G)),
+                   key=lambda c: (-len(c), c[0]))
     pos: dict = {}
     cols = 2 if len(comps) > 1 else 1
     for i, comp in enumerate(comps):
@@ -127,10 +137,22 @@ def fig1_network(nodes, edges):
     # 범례를 그림 안에 두면 노드를 가린다. 축 바깥 왼쪽 위의 빈 공간에 놓는다.
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.02, 1.0),
               frameon=True, framealpha=0.95, edgecolor="#cccccc", fontsize=8.5)
+    # 부제를 손으로 적지 않는다. 자료가 늘면서 덩어리가 합쳐졌는데도 예전 문장이
+    # 남아 "두 덩어리로 나뉜다" 고 거짓말을 하고 있었다. 실제 구조에서 만든다.
+    bridges = sorted(
+        n for n in G
+        if G.nodes[n]["kind"] == "gene"
+        and len({sub[s]["drug_class"] for s in G.neighbors(n)
+                 if G.nodes[s]["kind"] == "sub"}) >= 2)
+    if len(comps) == 1:
+        sub2 = ("All substances fall in one connected component. "
+                f"{len(bridges)} proteins are shared across drug classes"
+                + (f" (e.g. {', '.join(bridges[:4])})" if bridges else ""))
+    else:
+        sub2 = (f"{len(comps)} separate components; "
+                f"{len(bridges)} proteins are shared across drug classes")
     ax.set_title("Substance–protein network (human, specific targets, shared by ≥2 substances)\n"
-                 "GABA-A subunits form one component; opioid receptors, SIGMAR1 and "
-                 "monoamine transporters form another",
-                 fontsize=12)
+                 + sub2, fontsize=12)
     ax.axis("off")
     ax.margins(0.08)
     fig.tight_layout()
@@ -187,7 +209,10 @@ def fig3_evidence(edges, nodes):
         if e["source_type"] != "substance":
             continue
         (quant if e["evidence_type"] == "db_recorded_quantitative" else qual)[e["source"]] += 1
-    names = sorted(set(quant) | set(qual), key=lambda n: -(quant[n] + qual[n]))
+    # 동점일 때 집합 순회 순서가 끼어들지 않도록 이름을 2차 키로 쓴다.
+    # 넣지 않으면 근거 수가 같은 물질들의 자리가 실행마다 바뀐다.
+    names = sorted(set(quant) | set(qual),
+                   key=lambda n: (-(quant[n] + qual[n]), n))
     y = np.arange(len(names))
     fig, ax = plt.subplots(figsize=(9, max(5, len(names) * 0.26)))
     q = np.array([quant[n] for n in names], dtype=float)

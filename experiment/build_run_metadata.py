@@ -72,17 +72,61 @@ def main() -> int:
              "5": "활성 행", "6": "화합물", "7": "화합물",
              "8": "질환 연관 행", "9": "근거표 행"}
 
+    # 보고서는 영문이다. 한국어 열만 두면 보고서 생성기가 그 표를 그대로
+    # 옮겨 적어 본문에 한글이 섞인다(실제로 2·3절에서 그렇게 됐다).
+    # 영문을 여기서 함께 내보내야 파이프라인을 다시 돌려도 유지된다.
+    EN = {
+        "1": ("1. Clean the source list", "compounds", "INCB table rows",
+              "unique compounds", "InChIKey",
+              "Rows without a usable structure, and duplicate schedule listings."),
+        "2": ("2. Compound to ChEMBL", "compounds", "InChIKey",
+              "ChEMBL molecule ID", "InChIKey",
+              "Not present in ChEMBL. Looked up by InChIKey, not by name."),
+        "3": ("3. Select substances for analysis", "compounds",
+              "compounds in ChEMBL", "selected", "selection rule",
+              "Selection rule: activities >= 50 AND (mechanisms >= 1 OR "
+              "activities >= 200); mixtures excluded."),
+        "4": ("4. ChEMBL target to protein", "targets", "ChEMBL target ID",
+              "UniProt accession", "chembl_uniprot_mapping.txt",
+              "No UniProt mapping in chembl_uniprot_mapping.txt."),
+        "5": ("5. Filter activity records", "activity rows",
+              "ChEMBL activity rows", "rows passing the filter",
+              "pchembl + assay_type",
+              "pchembl_value < 6.0, assay_type not B or F, or a "
+              "PUBCHEM_BIOASSAY mass screen."),
+        "6": ("6. Compound to CTD", "compounds", "CAS number",
+              "MeSH ChemicalID", "CasRN",
+              "None lost. 37 matched by CAS, 5 by a name alias."),
+        "7": ("7. Compound to ClinPGx", "compounds", "substance name",
+              "PA accession", "name (alias table)",
+              "Three substances have no ClinPGx record."),
+        "8": ("8. CTD disease to adverse outcome", "disease association rows",
+              "CTD disease association rows", "marker/mechanism rows",
+              "DirectEvidence",
+              "DirectEvidence = therapeutic. Keeping these would invert the "
+              "direction of the claim."),
+        "9": ("9. Normalise species names", "evidence rows",
+              "species name per database", "one spelling",
+              "lowercase + strip parentheses",
+              "None lost. 'human' and 'Homo sapiens (Human)' were the same "
+              "species split in two."),
+    }
+
     def step(stage, frm, to, key, n_in, n_out, lost, reason, note):
         """단계 하나를 기록한다.
 
         n_in 과 n_out 은 **같은 단위**여야 한다. 활성 행을 넣고 간선 수를 적으면
         복합체가 소단위로 풀리면서 늘어나 '잃음'이 음수가 된다 (실제로 -1076 이 나왔다).
         """
-        unit = UNITS.get(stage.split(".")[0], "행")
+        k = stage.split(".")[0]
+        unit = UNITS.get(k, "행")
+        en = EN.get(k, (stage, unit, frm, to, key, reason))
         audit.append({
             "stage": stage, "unit": unit, "from_id": frm, "to_id": to, "join_key": key,
             "n_in": n_in, "n_out": n_out, "n_lost": lost,
-            "loss_reason": reason, "note": note, "accessed": TODAY.isoformat()})
+            "loss_reason": reason, "note": note, "accessed": TODAY.isoformat(),
+            "stage_en": en[0], "unit_en": en[1], "from_en": en[2],
+            "to_en": en[3], "join_key_en": en[4], "reason_en": en[5]})
 
     step("1. 원본 리스트 정리", "INCB 대조표 행", "고유 화합물", "InChIKey",
          373, 320, 53,
