@@ -1,8 +1,14 @@
-"""그림과 표 번호를 문서 전체 기준으로 맞춘다.
+"""그림과 표 번호를 문서 전체 기준으로, 등장 순서대로 다시 매긴다.
 
-섹션을 따로 생성하므로 모델이 각 섹션에서 그림 번호를 1부터 다시 매긴다.
-파일명(fig4_psychiatric.png)에 올바른 번호가 들어 있으므로 그것을 따른다.
-번호와 표기 형식만 바꾸고 캡션 문장은 건드리지 않는다.
+섹션을 따로 생성하므로 모델은 각 섹션에서 번호를 1부터 다시 시작한다.
+예전에는 파일명의 숫자(fig6_... -> Figure 6)를 따랐는데, 그러면 3절에
+fig6 이 먼저 나오는 지금 구성에서 'Figure 6' 다음에 'Figure 2' 가 오는
+이상한 순서가 된다. 번호는 읽는 순서를 따라야 한다.
+
+또 모델이 캡션을 통째로 alt 텍스트에 넣어 `![긴 캡션](경로)` 한 줄로 쓰면
+예전 코드는 그 줄을 지웠다. 뒤에 따로 캡션 줄이 있을 것이라고 가정했기
+때문인데, 없으면 그림이 보고서에서 통째로 사라진다(fig4 가 그랬다).
+이제 지우지 않고 캡션 줄로 바꾼다.
 
     python report/fix_figure_numbers.py
 """
@@ -12,84 +18,144 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "report" / "final_report.md"
+FIG_RE = re.compile(r"fig(\d+)_\w+\.png")
+# 모델은 '**Figure 1.**', '**Figure 1 —', '**Figure 1:' 를 섞어 쓴다.
+# 하나로 고르게 만드는 것이 이 코드의 일이다. 모델에게 맡기면 매번 달라진다.
+CAP_FIG = re.compile(r"^\*\*Figure\s*(\d*)\s*[.:\u2014-]*\*{0,2}", re.M)
+CAP_TAB = re.compile(r"\*\*Table\s*(\d*)\s*[.:\u2014-]*", re.M)
+IMG_RE = re.compile(r"^!\[(.*)\]\(([^)]*fig\d+_\w+\.png)\)\s*$")
 
 
 def main():
-    lines = SRC.read_text(encoding="utf-8").splitlines()
-    out, changed = [], []
+    text = SRC.read_text(encoding="utf-8")
+    changed = []
 
-    for line in lines:
-        m = re.search(r"fig(\d)_\w+\.png", line)
-        if not m:
+    # 1) 등장 순서대로 파일 -> 번호를 정한다
+    order, num_of = [], {}
+    for m in FIG_RE.finditer(text):
+        f = m.group(0)
+        if f not in num_of:
+            num_of[f] = len(order) + 1
+            order.append(f)
+
+    # 2) ![캡션](경로) 한 줄짜리를 캡션 줄로 바꾼다. 지우지 않는다.
+    out = []
+    for line in text.splitlines():
+        img = IMG_RE.match(line.strip())
+        if not img:
             out.append(line)
             continue
-        want = int(m.group(1))
-
-        # ![alt](path) 형태를 캡션 형태로 통일한다
-        img = re.match(r"^!\[([^\]]*)\]\(([^)]*fig\d_\w+\.png)\)\s*$", line.strip())
-        if img:
-            changed.append(f"그림 문법 제거: {img.group(2)}")
-            continue  # 바로 다음 줄의 캡션이 그림을 가리키므로 이 줄은 뺀다
-
-        new = re.sub(r"\bFigure\s+\d+\b", f"Figure {want}", line)
-        if new != line:
-            old = re.search(r"\bFigure\s+(\d+)\b", line).group(1)
-            if old != str(want):
-                changed.append(f"Figure {old} -> Figure {want}  ({m.group(0)})")
-        out.append(new)
-
-    # 섹션이 그림을 딱 하나만 쓰면, 파일명 없는 본문 상호참조("Figure 1 lists…")도
-    # 그 번호로 맞춘다. 그림을 둘 이상 쓰는 섹션(4절)은 건드리지 않는다.
+        alt, path = img.group(1).strip(), img.group(2)
+        f = FIG_RE.search(path).group(0)
+        n = num_of[f]
+        # alt 앞에 이미 'Figure 7:' 같은 머리말이 있으면 떼고 다시 붙인다
+        alt = re.sub(r"^Figure\s*\d*\s*[:.—-]\s*", "", alt).strip()
+        if path not in alt:
+            alt = f"{alt} Source: `{path}`."
+        out.append(f"**Figure {n}.** {alt}")
+        changed.append(f"그림 줄을 캡션으로 전환: {f} -> Figure {n}")
     text = "\n".join(out)
-    chunks = re.split(r"(?m)^(## \d+\.)", text)
+
+    # 2b) 캡션 표기를 '**Figure N.**' 하나로 고른다. 모델이 대시·콜론을
+    #     섞어 쓰고 번호를 빼먹기도 해서, 뒤 단계의 정규식이 놓친다.
+    norm = []
+    for ln in text.splitlines():
+        m = FIG_RE.search(ln)
+        if m and ln.lstrip().startswith("**Figure"):
+            n = num_of[m.group(0)]
+            rest = CAP_FIG.sub("", ln.strip(), count=1).strip()
+            rest = rest.rstrip("*").strip()
+            ln = f"**Figure {n}.** {rest}"
+            changed.append(f"캡션 표기 통일: Figure {n}")
+        norm.append(ln)
+    text = "\n".join(norm)
+
+    # 2c) 같은 그림에 캡션이 여럿이면 설명이 가장 긴 것만 남긴다.
+    #     모델이 제대로 된 캡션을 쓰고 바로 아래에 경로만 한 줄 더 쓰는 일이
+    #     있다. 중복 캡션은 docx 에서 같은 그림을 두 번 넣게 만든다.
+    lines = text.splitlines()
+    best = {}
+    for i, ln in enumerate(lines):
+        m = FIG_RE.search(ln)
+        if m and ln.lstrip().startswith("**Figure"):
+            f = m.group(0)
+            if f not in best or len(ln) > len(lines[best[f]]):
+                best[f] = i
+    keep = set(best.values())
+    pruned = []
+    for i, ln in enumerate(lines):
+        m = FIG_RE.search(ln)
+        if m and ln.lstrip().startswith("**Figure") and i not in keep:
+            changed.append(f"중복 캡션 제거: {m.group(0)}")
+            continue
+        pruned.append(ln)
+    text = "\n".join(pruned)
+
+    # 3) 'Figure N' 을 섹션 단위로 다시 매긴다.
+    #    한 섹션이 그림 하나만 쓰면 그 섹션의 모든 Figure 참조를 그 번호로.
+    #    여러 개를 쓰면 캡션 줄에서 파일명을 보고 각각 맞춘다.
+    chunks = re.split(r"(?m)^(## \d+\..*)$", text)
     rebuilt = [chunks[0]]
     for i in range(1, len(chunks), 2):
         head, body = chunks[i], chunks[i + 1]
-        figs = {int(m) for m in re.findall(r"fig(\d)_\w+\.png", body)}
+        figs = []
+        for m in FIG_RE.finditer(body):
+            if m.group(0) not in figs:
+                figs.append(m.group(0))
         if len(figs) == 1:
-            want = figs.pop()
-            fixed = re.sub(r"\bFigure\s+(\d+)\b",
-                           lambda m: f"Figure {want}", body)
-            if fixed != body:
-                for old in set(re.findall(r"\bFigure\s+(\d+)\b", body)):
+            want = num_of[figs[0]]
+            new = re.sub(r"\bFigure\s+\d+\b", f"Figure {want}", body)
+            if new != body:
+                changed.append(f"{head.strip()[:28]} 본문 참조 -> Figure {want}")
+            body = new
+        elif figs:
+            # 캡션 줄마다 그 줄의 파일명이 정답이다
+            lines = []
+            for ln in body.splitlines():
+                m = FIG_RE.search(ln)
+                if m and re.search(r"\bFigure\s*\d*\b", ln):
+                    want = num_of[m.group(0)]
+                    old = re.search(r"\bFigure\s+(\d+)\b", ln).group(1)
                     if old != str(want):
-                        changed.append(
-                            f"{head.strip()} 본문 상호참조 Figure {old} -> Figure {want}")
-            body = fixed
+                        changed.append(f"Figure {old} -> Figure {want} ({m.group(0)})")
+                    ln = re.sub(r"\bFigure\s+\d+\b", f"Figure {want}", ln, count=1)
+                lines.append(ln)
+            body = "\n".join(lines)
         rebuilt.append(head + body)
     text = "".join(rebuilt)
 
-    # 표 번호는 섹션마다 1부터 다시 시작한다(3절과 4절에 Table 1 이 둘 있었다).
-    # 문서에 나오는 순서대로 다시 매긴다.
-    seen_tables = []
+    # 4) 표도 등장 순서대로
+    seen = []
 
     def renumber_table(m):
-        seen_tables.append(1)
-        n = len(seen_tables)
+        seen.append(1)
+        n = len(seen)
         if m.group(1) != str(n):
-            changed.append(f"Table {m.group(1)} -> Table {n}")
+            changed.append(f"Table '{m.group(1) or '(번호 없음)'}' -> Table {n}")
         return f"**Table {n}."
 
-    text = re.sub(r"\*\*Table (\d+)\.", renumber_table, text)
+    text = CAP_TAB.sub(renumber_table, text)
 
     SRC.write_text(text.rstrip() + "\n", encoding="utf-8")
-    if changed:
-        for c in changed:
-            print("  ", c)
-    else:
+    for c in changed:
+        print("  ", c)
+    if not changed:
         print("   고칠 것 없음")
 
-    # 확인: 각 그림이 자기 번호로 한 번씩 불리는가
+    # 5) 확인: 그림마다 캡션이 정확히 하나인가
     t = SRC.read_text(encoding="utf-8")
     print()
-    for n in range(1, 6):
-        f = re.search(rf"fig{n}_(\w+)\.png", t)
-        if not f:
-            print(f"   Figure {n}: 참조 없음")
-            continue
-        labels = re.findall(rf"Figure {n}\b", t)
-        print(f"   Figure {n} ({f.group(0)}): 라벨 {len(labels)}회")
-    return 0
+    problems = 0
+    for f in order:
+        n = num_of[f]
+        caps = len(re.findall(rf"\*\*Figure {n}\.", t))
+        refs = len(re.findall(rf"\bFigure {n}\b", t))
+        flag = "" if caps == 1 else "   <-- 캡션이 1개가 아니다"
+        if caps != 1:
+            problems += 1
+        print(f"   Figure {n}  {f:28s} 캡션 {caps} · 참조 {refs}{flag}")
+    print(f"   표 {len(seen)}개")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
