@@ -58,8 +58,8 @@ https://doi.org/10.1097/ALN.0000000000002184
 ## 3. The benzodiazepine-opioid combination
 
 **R5.** Domzaridou, E., Carr, M. J., Millar, T., Webb, R. T., & Ashcroft, D. M.
-(2023). Non-fatal overdose risk associated with prescribing opioid agonists
-concurrently with other medication. *Addiction*, 118(12), 2374-2383.
+(2023). Non-fatal overdose risk associated with prescribing opioid agonists concurrently with other medication:
+Cohort study conducted using linked primary care, secondary care and mortality records. *Addiction*, 118(12), 2374-2383.
 https://doi.org/10.1111/add.16306
 
 > Cohort of 20,898 patients over 83,856 person-years. Co-prescription of opioid
@@ -146,3 +146,7 @@ above carries the DOI resolved by PubMed; no citation was written from memory.
 Two further records returned by the PMID search (28520350, 28520365) were book
 chapters rather than journal articles and could not be resolved to a DOI, so
 they were replaced by R8 and R9, which carry the same CPIC guidance.
+
+---
+
+12편 모두 PubMed eutils 로 서지정보를 대조했다 (2026-12-15). 제목·저널·DOI·PMID 가 `data/literature_refs.csv` 와 일치하는지는 `skill/evidence-report/scripts/check_provenance.py` 가 매 실행 시 확인한다.

@@ -42,8 +42,16 @@ Hard rules:
 - Never claim synergy was demonstrated. These are hypotheses from shared nodes.
 - Never sum scores from different layers (targets, outcomes, pharmacokinetics).
 - A figure caption must describe what that figure actually shows, as
-  stated in EVIDENCE: figures. Never describe a figure you were not given a
-  description for.
+  stated in the figure descriptions you were given. Never describe a figure you
+  were not given a description for.
+- When you are told to reproduce a table, copy every row and every cell exactly
+  as given. Never summarise a table into prose, never replace a number with a
+  phrase such as "count holds" or "see the CSV", and never drop rows. If a table
+  has four rows, your table has four rows.
+- Never write the word EVIDENCE, and never name an internal key such as
+  network_size, key_finding, relation_types_table or metadata.filters. The
+  reader cannot see those. Cite a repository FILE path instead, for example
+  `experiment/results/run_metadata.json`.
 - Output GitHub-flavoured Markdown. No preamble, no "Here is", no closing remarks.
 - Start directly with the section heading you were asked for.
 - Tables and figures first, interpretation in one or two sentences after them.
@@ -79,17 +87,24 @@ SECTIONS = [
      "(see metadata.known_gaps)."),
 
     ("3", "Linking method", 2,
-     ["mapping_audit_table", "metadata", "figures"],
-     "Explain the identifier chain: InChIKey to ChEMBL ID to UniProt accession "
-     "to gene symbol to Reactome pathway, and CAS or name to MeSH for CTD. "
-     "Reproduce the mapping audit table exactly. Then explain, in at most three "
-     "sentences, the filters in metadata.filters and why each exists. State the "
-     "species policy. Reference figure experiment/figures/fig1_target_network.png "
-     "with a caption giving its source path."),
+     ["relation_types_table", "relation_types_note", "mapping_audit_table",
+      "metadata", "figures"],
+     "Start from EVIDENCE: relation_types_table, which lists every kind of "
+     "link in the dataset. Reproduce that table. Obey relation_types_note "
+     "exactly: describe the data as a substance node with four separate "
+     "branches recorded by different databases, and state explicitly that no "
+     "edge joins a pathway to an adverse outcome, so the pathway branch does "
+     "not reach the outcome. Do not present the identifier chain as one "
+     "continuous causal path. Then reproduce the mapping audit table exactly. "
+     "Then explain, in at most three sentences, the filters in metadata.filters "
+     "and why each exists. State the species policy. Include figure "
+     "experiment/figures/fig6_link_map.png with a caption giving its source "
+     "path, and reference fig1_target_network.png."),
 
     ("4", "Results: network and candidate combinations", 4,
      ["network_size", "network_summary", "top_pairs_table", "cross_class_table",
-      "blind_spot", "metadata", "figures"],
+      "blind_spot", "sensitivity_table", "sensitivity_note", "metadata",
+      "figures"],
      "This is the core section. Report the network size from EVIDENCE: "
      "network_size, which gives the exact node breakdown and totals. Some "
      "tables below are samples of a larger set and say so in bold; never "
@@ -99,23 +114,44 @@ SECTIONS = [
      "last by shared-target counting, yet converges on the same adverse outcome "
      "and shares pharmacokinetic genes. Give the blind-spot table. State plainly "
      "that layer scores are reported separately and never summed, and why. "
-     "Include figures fig2_pair_heatmap.png and fig3_evidence_counts.png with "
-     "captions naming their source paths."),
+     "Include three figures, each as its own bold caption line naming its "
+     "source path: fig1_target_network.png, then fig2_pair_heatmap.png, then "
+     "fig3_evidence_counts.png. Write every figure as a caption line, never as "
+     "a markdown image. Finally, give EVIDENCE: "
+     "sensitivity_table under a short sub-heading on robustness, and say in at "
+     "most three sentences what it tests: the shared adverse outcomes include "
+     "both narrow MeSH terms such as Apnea and broad ones such as Respiratory "
+     "Tract Diseases, so the table re-counts the zero-target pairs after "
+     "removing the broad categories. State whether the count holds. Use "
+     "metadata.key_finding.not_claimed to state plainly what this analysis "
+     "does NOT establish."),
 
     ("5", "Psychiatric association", 1,
-     ["psychiatric_table", "s10_summary"],
-     "Summarise the psychiatric associations. State how many CTD rows were "
-     "excluded because their DirectEvidence was 'therapeutic' rather than "
-     "'marker/mechanism', and why mixing them would invert the direction of the "
-     "claim. Include figure fig4_psychiatric.png with a caption."),
+     ["psychiatric_table", "s10_summary", "integration_note", "figures"],
+     "Open with integration_note: state that psychiatric outcomes are node "
+     "types in the same network, give the node and pair counts, and say "
+     "plainly that these counts are kept separate from the respiratory-outcome "
+     "count and never added to it. Then summarise the associations. State how "
+     "many CTD rows were excluded because their DirectEvidence was "
+     "'therapeutic' rather than 'marker/mechanism', and why mixing them would "
+     "invert the direction of the claim. Add one sentence saying that a CTD "
+     "association count reflects how much a substance has been studied, not "
+     "patient incidence or risk. Include figure fig4_psychiatric.png with a "
+     "caption."),
 
     ("6", "Inter-individual variability", 1,
-     ["pgx_table", "s10_summary", "literature_table"],
-     "Summarise the pharmacogenomic layer. Lead with the CODEINE and CYP2D6 "
-     "Level 1A annotation and explain that ultrarapid metabolisers convert "
-     "codeine to morphine faster, reaching the same adverse outcome as the "
-     "pharmacodynamic layer. Cite R8 and R9 from the literature table. State "
-     "that most annotations are low level. Include figure "
+     ["pgx_table", "s10_summary", "literature_table", "integration_note",
+      "figures"],
+     "Summarise the pharmacogenomic layer. Use integration_note to say that "
+     "variant alleles are node types in the same network and how many pairs "
+     "share one. Lead with the CODEINE and CYP2D6 Level 1A annotation and "
+     "explain that ultrarapid metabolisers convert codeine to morphine faster, "
+     "reaching the same adverse outcome as the pharmacodynamic layer. Cite R8 "
+     "and R9 by author and year, not by reference id. State that most "
+     "annotations are level 3 or 4, and that a low-level annotation is not a "
+     "clinical conclusion. Distinguish plainly between what ClinPGx recorded "
+     "(the annotation) and what is interpretation (that this produces a "
+     "different outcome in a given person). Include figure "
      "fig5_pharmacogenomics.png with a caption."),
 
     ("7", "Attempts, mistakes and improvements", 1,
@@ -135,13 +171,20 @@ SECTIONS = [
      "this project. Bullet points are acceptable here. Do not delete this "
      "section to save space."),
 
-    ("9", "References", 1,
-     ["literature_table"],
-     "Render all twelve references in a numbered list: authors, year, title, "
-     "journal, DOI URL. Group them under the headings given by the layer "
-     "column. Then one sentence saying they were retrieved from PubMed on the "
-     "date in the evidence and that no citation was written from memory."),
+    # 9장은 모델을 거치지 않는다. 서지정보는 생성이 아니라 전사이고,
+    # 맡겼더니 10번의 저널을 9번 것으로 바꿔 적었다(Clinical Toxicology ->
+    # Forensic Science International). build_context.bibliography() 가 만든다.
+    ("9", "References", 1, ["bibliography"], None),
 ]
+
+
+def verbatim_section(num, title, keys, ctx):
+    """모델을 거치지 않고 근거를 그대로 쓰는 섹션.
+
+    참고문헌처럼 '지어낼 여지가 있으면 안 되는' 내용에 쓴다.
+    """
+    body = "\n\n".join(ctx[k] for k in keys if k in ctx)
+    return f"## {num}. {title}\n\n{body}"
 
 
 def prompt_for(num, title, pages, keys, task, ctx, skill_text):
@@ -188,6 +231,12 @@ def main(argv):
             if path.exists():
                 print(f"  [{num}] 건너뜀 (기존 사용)")
                 continue
+        # task 가 None 이면 모델을 부르지 않는다. 참고문헌이 그런 경우다.
+        if task is None:
+            path.write_text(verbatim_section(num, title, keys, ctx) + "\n",
+                            encoding="utf-8")
+            print(f"  [{num}] {title:42s} 모델 비경유 (코드 생성)")
+            continue
         p = prompt_for(num, title, pages, keys, task, ctx, skill_text)
         t0 = time.time()
         try:

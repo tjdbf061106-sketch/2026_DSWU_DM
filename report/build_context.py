@@ -47,6 +47,49 @@ def table(rows, cols, limit=None, label="rows", sorted_by=None):
     return head + "\n".join(out)
 
 
+GROUP_TITLE = {
+    "database": "Database citations",
+    "method": "Methodological references",
+    "adverse_outcome": "Mechanism of the adverse outcome",
+    "combination": "Clinical and forensic evidence on co-exposure",
+    "individual_variation": "Pharmacogenomics",
+    "shared_target": "Shared-target pharmacology",
+}
+
+
+def bibliography(refs):
+    """참고문헌 목록을 코드가 만든다. 모델에게 맡기지 않는다.
+
+    맡겼더니 10번 항목의 저널을 바로 위 9번의 것(Forensic Science
+    International)으로 바꿔 적었다. 실제로는 Clinical Toxicology 다.
+    서지정보는 생성이 아니라 전사(轉寫)이므로 코드가 한다.
+    """
+    order = ["database", "method", "adverse_outcome", "shared_target",
+             "combination", "individual_variation"]
+    seen, out, n = set(), [], 0
+    for layer in order + sorted({r["layer"] for r in refs}):
+        if layer in seen:
+            continue
+        seen.add(layer)
+        group = [r for r in refs if r["layer"] == layer]
+        if not group:
+            continue
+        out.append(f"### {GROUP_TITLE.get(layer, layer)}\n")
+        for r in sorted(group, key=lambda r: r["ref_id"]):
+            n += 1
+            out.append(
+                f"{n}. {r['authors']} ({r['year']}). {r['title']}. "
+                f"*{r['journal']}*. PMID {r['pmid']}. "
+                f"https://doi.org/{r['doi']}\n")
+    out.append(
+        f"\nAll {len(refs)} references were verified against PubMed on "
+        f"{refs[0]['verified_on']} by `skill/evidence-report/scripts/"
+        f"check_provenance.py`, which compares every title, journal, DOI and "
+        f"PMID in this list against `data/literature_refs.csv`. No citation "
+        f"was written from memory.\n")
+    return "\n".join(out)
+
+
 def build() -> dict:
     meta = json.loads((RES / "run_metadata.json").read_text(encoding="utf-8"))
     manifest = read_csv(ROOT / "data" / "sources_manifest.csv")
@@ -127,7 +170,7 @@ def build() -> dict:
     ctx["top_pairs_table"] = table(
         ranked, ["substance_a", "substance_b", "class_a", "class_b",
                  "shared_adverse_outcomes", "shared_pk",
-                 "shared_genes_specific", "shared_genes_group"], limit=15,
+                 "shared_genes_specific", "shared_genes_group"], limit=10,
         label="human substance pairs, ranked",
         sorted_by="shared adverse outcomes first, then shared PK genes, "
                   "then shared specific target genes")
@@ -135,7 +178,7 @@ def build() -> dict:
     ctx["cross_class_table"] = table(
         cross, ["substance_a", "substance_b", "class_a", "class_b",
                 "shared_adverse_outcomes", "shared_pk",
-                "shared_genes_specific"], limit=12, label="cross-class pairs",
+                "shared_genes_specific"], limit=8, label="cross-class pairs",
         sorted_by="shared adverse outcomes first, then shared PK genes, "
                   "then shared specific target genes")
 
@@ -145,7 +188,7 @@ def build() -> dict:
         f"(neither specific nor group-level).\n\n" +
         table(sorted(blind, key=lambda p: -num(p, "shared_adverse_outcomes")),
               ["substance_a", "substance_b", "class_a", "class_b",
-               "shared_adverse_outcomes", "shared_pk"], limit=10,
+               "shared_adverse_outcomes", "shared_pk"], limit=8,
               label="pairs with zero shared targets",
               sorted_by="shared adverse outcomes, descending"))
 
@@ -159,13 +202,72 @@ def build() -> dict:
         list(pgx[0].keys())[:5], limit=12,
         label="pharmacogenomic annotation rows") if pgx else "(none)"
 
+    rel = read_csv(RES / "s11_relation_types.csv")
+    ctx["relation_types_table"] = table(
+        rel, ["from_type", "to_type", "n_edges", "source_db", "join_key",
+              "example_relations"])
+    ctx["relation_types_note"] = (
+        "These four rows are every kind of link in the dataset. There is NO "
+        "edge from a pathway to an adverse outcome: the pathway branch stops "
+        "at the protein layer, and the adverse-outcome layer is attached "
+        "directly to the substance by CTD. Do NOT describe the identifier "
+        "chain as one continuous path running substance -> protein -> gene -> "
+        "pathway -> adverse outcome. Describe it as a substance node with four "
+        "separate branches, and say which database recorded each branch.")
+
+    sens = read_csv(RES / "s11_sensitivity.csv")
+    ctx["sensitivity_table"] = table(
+        sens, ["condition", "pairs_zero_target", "of_which_cross_class",
+               "conclusion_holds"])
+    ctx["sensitivity_note"] = (
+        "Reproduce the sensitivity table with all four rows and the exact "
+        "counts. The point of the table is that the number barely moves: "
+        "removing every broad MeSH category leaves the count unchanged, and "
+        "only the narrowest single term (Apnea alone) reduces it. Source file: "
+        "experiment/results/s11_sensitivity.csv, produced by "
+        "experiment/build_link_map.py.")
+    ctx["breadth_table"] = table(
+        read_csv(RES / "s11_shared_outcome_breadth.csv"),
+        ["mesh_id", "n_human_pairs_sharing", "breadth", "note"])
+
+    # 정신질환과 변이를 네트워크 노드로 올린 사실. 교수자 파이프라인 12쪽이
+    # '노드로 추가해 공통 노드 수에 반영' 하라고 한다. 두 분석이 부록이 아니라
+    # 같은 네트워크 안에 있다는 것을 보고서가 말해야 한다.
+    ctx["integration_note"] = (
+        "Psychiatric outcomes and pharmacogenomic variants are not a separate "
+        "study. They are node types in the same network: "
+        f"{meta['node_types'].get('psychiatric_outcome', 0)} psychiatric "
+        f"outcome nodes and {meta['node_types'].get('variant', 0)} variant "
+        "nodes, joined to substances by the same evidence-table rules as every "
+        "other edge. Because they are nodes, they enter the shared-node count: "
+        f"{meta['counts'].get('pairs_sharing_psychiatric_outcome', 0)} human "
+        "pairs share at least one psychiatric outcome and "
+        f"{meta['counts'].get('pairs_sharing_a_variant', 0)} share at least one "
+        "variant allele. These counts are kept in their own columns and are "
+        "never added to the respiratory-outcome count: a shared psychiatric "
+        "annotation is a different claim from a shared respiratory outcome. "
+        "Adding these two node types raised the number of human pairs sharing "
+        f"any node from "
+        f"{meta['counts'].get('substance_pairs_human_excluding_psych_and_variant', 0)} "
+        f"to {meta['counts'].get('substance_pairs_human', 0)}.")
+
     ctx["literature_table"] = table(
         lit, ["ref_id", "authors", "year", "title", "url", "supports_claim"])
+    # 완성된 참고문헌 목록. 모델은 이것을 그대로 옮겨 적기만 한다.
+    ctx["bibliography"] = bibliography(lit)
 
     # 그림이 실제로 무엇을 보여주는지 적어 준다. 적지 않으면 모델이 캡션을
     # 지어내고, 그림과 맞지 않는 설명이 붙는다(fig3 을 "by source database"
     # 라고 쓴 적이 있다. 실제로는 물질별이다).
     FIG_IS = {
+        "fig6_link_map.png":
+            "A link map, not a network of individual nodes. Five boxes, one per "
+            "node type, each with its identifier and node count. Four solid "
+            "black arrows are the four kinds of link that exist, each labelled "
+            "with the database, the relation and the join key. One DASHED RED "
+            "arrow runs from Pathway to Adverse outcome and is labelled '0 "
+            "edges': it marks a link the project does NOT have. The substance "
+            "box is the only point where all four branches meet.",
         "fig1_target_network.png":
             "A BIPARTITE diagram, not a free-form network. 29 substances in a "
             "left column, grouped and coloured by drug class; 24 proteins in a "

@@ -9,6 +9,7 @@
 문제가 없으면 종료 코드 0, 하나라도 있으면 1을 돌려준다.
 """
 import csv
+import re
 import pathlib
 import sys
 
@@ -36,6 +37,93 @@ def read(path):
     """BOM 을 떼고 읽는다. Excel 이 저장한 CSV 는 앞에 BOM 이 붙는다."""
     with open(path, encoding="utf-8-sig", newline="") as fh:
         return list(csv.DictReader(fh))
+
+
+def check_report_citations(lit, problems, notes):
+    """보고서의 참고문헌이 CSV 와 글자 그대로 맞는지 본다.
+
+    예전에 이 검사가 없어서, 모델이 10번 항목의 저널을 바로 위 9번의 것
+    (Forensic Science International) 으로 바꿔 적은 것을 놓쳤다. 실제로는
+    Clinical Toxicology 다. CSV 안에서만 검사하면 보고서의 환각은 보이지 않는다.
+    """
+    rpt = ROOT / "report" / "final_report.md"
+    if not rpt.exists():
+        notes.append("보고서가 아직 없어 인용 대조를 건너뛴다.")
+        return
+    text = rpt.read_text(encoding="utf-8")
+    sec = text.split("## 9. References", 1)
+    if len(sec) < 2:
+        problems.append("보고서에 '## 9. References' 절이 없다.")
+        return
+    body = sec[1]
+    for r in lit:
+        # DOI 는 본문 어디에 있어도 된다. 저널·제목은 그 DOI 줄에 있어야 한다.
+        line = next((ln for ln in body.splitlines() if r["doi"] in ln), None)
+        if line is None:
+            problems.append(f"{r['ref_id']}: DOI {r['doi']} 가 보고서에 없다.")
+            continue
+        if r["journal"].lower() not in line.lower():
+            problems.append(
+                f"{r['ref_id']}: 저널이 다르다. CSV='{r['journal']}' / "
+                f"보고서 줄='{line.strip()[:120]}'")
+        key = r["title"].split(":")[0][:40].lower()
+        if key not in line.lower():
+            problems.append(
+                f"{r['ref_id']}: 제목이 다르다. CSV='{r['title'][:60]}' / "
+                f"보고서 줄='{line.strip()[:120]}'")
+        if r["pmid"] not in line:
+            notes.append(f"{r['ref_id']}: 보고서 인용에 PMID 가 없다.")
+
+
+def check_overclaim(problems, notes):
+    """근거 없는 최상급·인과 단정 표현을 찾는다.
+
+    이 분석은 모든 조합의 절대 위험도를 비교한 적이 없으므로 '가장 위험한'
+    같은 최상급을 쓸 수 없다. 문헌에서 온 주장은 인용을 달아야 한다.
+    """
+    BAN = ["most dangerous", "most lethal", "most hazardous", "highest risk",
+           "proven synerg", "confirmed interaction", "demonstrates synerg",
+           "proves that", "causes respiratory depression in humans"]
+    # 부정문은 괜찮다. "does not claim that sharing a node demonstrates synergy"
+    # 는 오히려 써야 할 문장이다. 같은 문장 안에서 앞쪽에 부정어가 있으면 넘긴다.
+    NEG = ("not ", "never ", "no ", "cannot", "n't ", "without ",
+           "rather than", "instead of", "abandoned", "rejected")
+    for name in ["report/final_report.md", "experiment/build_run_metadata.py",
+                 "README.md", "skill/SKILL.md", "skill/report_instructions.md",
+                 "report/build_context.py", "report/build_report.py"]:
+        f = ROOT / name
+        if not f.exists():
+            continue
+        text = f.read_text(encoding="utf-8")
+        for raw in re.split(r"(?<=[.!?])\s+|\n", text):
+            low = raw.lower()
+            for b in BAN:
+                if b not in low:
+                    continue
+                i = low.index(b)
+                before = low[:i]
+                if any(ng in before for ng in NEG):
+                    continue
+                # 따옴표 안이면 인용이다. 시행착오 표는 고친 문구를 그대로
+                # 인용해서 무엇이 틀렸는지 보여 준다. 그것까지 막으면
+                # 실수를 기록할 수 없다.
+                quoted = False
+                for qc in ('"', "\u201c", "\u201d", "'"):
+                    if before.count(qc) % 2 == 1:
+                        quoted = True
+                if quoted:
+                    notes.append(f"{name}: '{b}' 가 인용부호 안에 있다 "
+                                 "(고친 문구의 기록). 통과시킨다.")
+                    continue
+                # 시행착오 표에서 '폐기한 접근' 을 적은 줄은 기록이지 주장이 아니다
+                if low.lstrip().startswith("|") and "shared node count alone" in low:
+                    notes.append(
+                        f"{name}: '{b}' 가 시행착오 표의 폐기한 접근 설명에 있다. "
+                        "주장이 아니므로 통과시킨다.")
+                    continue
+                problems.append(
+                    f"{name}: 근거 없는 표현 '{b}'. 해당 문장: "
+                    f"{raw.strip()[:110]}")
 
 
 def main():
@@ -118,6 +206,12 @@ def main():
         notes.append(
             f"참고: 종이 unknown 인 행 {no_species}개. "
             "'조건 미상'으로 표시하고 결론에서 제외할 것.")
+
+    # 9. 보고서 인용이 CSV 와 글자 그대로 맞는가
+    check_report_citations(lit, problems, notes)
+
+    # 10. 근거 없는 최상급·인과 단정 표현
+    check_overclaim(problems, notes)
 
     for n in notes:
         print("  ", n)
