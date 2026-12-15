@@ -31,7 +31,7 @@ FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약�
 | 사용 DB | ChEMBL · UniProt · Reactome · CTD · ClinPGx · PubChem · PubMed |
 | 네트워크 | 노드 **860** · 간선 **4722** (물질 40 · 단백질 211 · 경로 255 · 변이 293 · 정신질환 28 · 약동학유전자 20 · 호흡유해결과 13) |
 | 근거표 | **8,836행** (관측 8,611 · 추론 225) |
-| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 약 12.2쪽, 표 8 · 그림 6, Solar Pro 4 작성 |
+| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 약 14.0쪽, 표 9 · 그림 6, Solar Pro 4 작성 |
 
 > **상승작용이 증명된 것이 아닙니다.** 혼합 노출 실험은 하지 않았습니다. 공통 노드 수는 **상호작용 가능성의 지표**이며 가설입니다.
 
@@ -106,7 +106,7 @@ flowchart TB
 | [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원본 13개 파일, 매니페스트 13행, 물질 42개, 문헌 12편 |
 | [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 5개, 결과표 10개, 그림 5장, 시도 기록 61항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
-| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (약 12.2쪽) + 생성 코드·기록 |
+| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (약 14.0쪽) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
 | [`scripts/`](scripts/README.md) | DB 수집 스크립트 (`data/`를 만드는 코드) | 수집 7개 + Solar 클라이언트 + 저장소 점검 |
 | [`configs/`](configs/README.md) | 확정 설정 | `project.local.yaml` (대상 AO·필터 기준·시드) |
@@ -121,7 +121,7 @@ flowchart TB
 | 스킬 재현성 | 20 | [`skill/`](skill/), [`docs/reproduction_test.md`](docs/reproduction_test.md) | 깨끗한 클론에서 재실행해 대조한 기록. 보고서 문장은 사람이 고치지 않음 |
 | 추가 점수 | 20 | 보고서 §5·§6 | 정신질환 338행·28질환, 개인차 209주석·79유전자 |
 
-동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(약 12.2쪽).
+동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(약 14.0쪽).
 
 ## 보고서 필수 내용이 있는 곳
 
@@ -145,6 +145,7 @@ flowchart TB
 | `fig4_psychiatric.png` | 물질 × 정신질환 행렬. 칸을 계열 색으로 칠해 계열별 양상이 보인다. `therapeutic` 117행 제외 |
 | `fig5_pharmacogenomics.png` | 약물유전체 주석을 근거 수준별로 쌓은 막대 |
 | `fig6_link_map.png` | **연결 지도.** 어떤 DB가 어떤 식별자로 무엇을 이었는지. 경로→유해결과 간선이 **없다**는 사실을 붉은 점선으로 표시 |
+| `fig7_two_directions.png` | **왼쪽**: 유해 결과에서 거슬러 올라간 결과 — 단백질 19개가 전부 한 계열에만 닿는다. **오른쪽**: 정량 자료가 비어 있는 곳과 그 이유(`1*`·`ID?`) |
 
 ---
 
@@ -160,6 +161,7 @@ python experiment/build_network.py        # 노드·간선·물질쌍 점수
 python experiment/build_evidence_table.py # 근거표
 python experiment/build_s10_analysis.py   # 정신질환 · 개인차
 python experiment/build_link_map.py       # 연결 지도 · 민감도 분석
+python experiment/build_endpoint_first.py # endpoint-first · 수록 상태
 python experiment/make_figures.py         # 그림 5장
 python experiment/build_run_metadata.py   # 실행 기록
 
@@ -177,6 +179,38 @@ python skill/evidence-report/scripts/check_report_length.py
 
 ---
 
+## 두 방향으로 찾았다
+
+W8-2 교안은 한 방향만 보지 말라고 합니다.
+
+| 방향 | 출발점 | 결과 |
+|---|---|---|
+| Chemical-first | INCB 물질 42개 | 물질 → 표적 → 경로, 물질 → 질환·약동학 유전자 |
+| **Endpoint-first** | 호흡 유해 결과 | 그 결과가 기록된 물질 13개 → 그들이 닿는 단백질 19개 |
+
+**두 방향이 같은 결론에 도달합니다.** 유해 결과에서 거슬러 올라가면 단백질
+19개가 **전부 한 계열에만** 닿습니다 — OPRM1은 오피오이드 4개, GABA-A 소단위는
+벤조 2개씩. 계열을 가로지르는 단백질이 하나도 없습니다
+([`s12_endpoint_first_genes.csv`](experiment/results/s12_endpoint_first_genes.csv)).
+
+> 한계: 이미 모은 42물질 안에서 방향을 뒤집은 것입니다. CTD에 질환으로 새로
+> 질의하지 않았으므로 42물질 밖은 나올 수 없습니다.
+
+## '없음'은 한 가지가 아니다
+
+W4-2 교안의 구분을 따릅니다 ([`s12_data_coverage.csv`](experiment/results/s12_data_coverage.csv)).
+
+| 표시 | 뜻 | 물질 수 |
+|---|---|---:|
+| `ok` | 수치 활성값이 기록됨 | 29 |
+| `1*` | 기록은 있으나 기준을 넘는 수치가 없음 | **11** |
+| `ID?` | 식별자·검색이 해결되지 않음 | 2 |
+
+**`1*` 11개가 거의 전부 바르비투르산염과 구형 진정제입니다.** 이들이 GABA-A에
+작용하지 않아서가 아니라 ChEMBL에 역가 자료가 없어서입니다. 즉 **정량
+네트워크의 GABA-A 쪽은 사실상 벤조디아제핀만 대표합니다.** 결론을 읽을 때
+반드시 감안해야 합니다.
+
 ## 결과 해석의 전제
 
 - 공통 노드를 공유한다는 사실은 **상호작용 가능성의 근거**이지 상승작용의 증명이 아닙니다.
@@ -187,6 +221,9 @@ python skill/evidence-report/scripts/check_report_length.py
 - **경로(pathway)는 유해 결과에 닿지 않습니다.** 물질 노드에서 네 갈래가 갈라질 뿐 하나의 연속된 인과 사슬이 아닙니다([`fig6`](experiment/figures/fig6_link_map.png)).
 - 약동학 유전자를 공유한다는 것은 **주석을 공유**한다는 뜻이지 약동학적 간섭을 관측한 것이 아닙니다.
 - 정신질환·변이는 네트워크 노드이지만 호흡 유해 결과와 **다른 열에 따로** 셉니다.
+- ClinPGx 주석 **209행은 고유 약물–유전자 연관 117개**입니다. 같은 연관이 표현형
+  범주마다 행을 가집니다(CODEINE × CYP2D6는 3행이지만 연관은 하나). 근거를 셀 때는
+  연관 수를 씁니다.
 - 결합만 측정된 관계는 `binds`로 두고 `inhibits`로 승격하지 않습니다.
 - CTD의 연관 수는 **얼마나 연구되었는지**를 반영하지 얼마나 위험한지를 반영하지 않습니다.
 
