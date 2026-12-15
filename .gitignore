@@ -1,5 +1,9 @@
 # 로컬 설정과 비밀값
-configs/project.local.yaml
+configs/*.local.yaml
+# 단, 이 프로젝트의 확정 설정은 예외로 포함한다. 비밀값이 없고
+# (API 키는 .env 에만 둔다), 스킬이 보고서를 만들 때 읽어야 하므로
+# 저장소에 없으면 재현이 불가능하다.
+!configs/project.local.yaml
 .env
 *.key
 *.token

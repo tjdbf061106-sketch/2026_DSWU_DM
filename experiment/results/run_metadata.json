@@ -1,0 +1,83 @@
+{
+  "generated": "2026-12-15",
+  "git_commit": "475caa82f83d",
+  "git_remote": "https://github.com/tjdbf061106-sketch/2026_DSWU_DM.git",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "target": {
+    "adverse_outcome": "Respiratory depression (secondary to CNS depression)",
+    "adverse_outcome_rationale": "GABA-A positive allosteric modulation (20 substances) and mu-opioid receptor agonism (5 substances) converge on the same outcome",
+    "primary_species": "Homo sapiens",
+    "secondary_species_kept_separately": [
+      "rat",
+      "mouse",
+      "guinea pig"
+    ]
+  },
+  "filters": {
+    "pchembl_min": 6.0,
+    "assay_types_kept": [
+      "B (binding)",
+      "F (functional)"
+    ],
+    "excluded_assay_prefix": "PUBCHEM_BIOASSAY (qHTS mass screening)",
+    "protein_test": "has a UniProt mapping in chembl_uniprot_mapping.txt",
+    "adverse_outcome_evidence": "CTD DirectEvidence == marker/mechanism"
+  },
+  "counts": {
+    "incb_rows": 373,
+    "unique_compounds": 320,
+    "excluded_no_structure": 33,
+    "in_chembl": 251,
+    "selected_substances": 42,
+    "chembl_activities": 1811,
+    "chembl_mechanisms": 37,
+    "unique_targets": 179,
+    "unique_proteins": 211,
+    "unique_genes": 174,
+    "ctd_gene_interactions": 2753,
+    "ctd_disease_associations": 3506,
+    "clinpgx_annotations": 234,
+    "nodes": 539,
+    "edges": 3895,
+    "evidence_table_rows": 8836,
+    "evidence_db_recorded": 8611,
+    "evidence_analyst_inferred": 225,
+    "substance_pairs_human": 351,
+    "pairs_sharing_outcome_but_no_target": 48,
+    "attempt_log_entries": 47
+  },
+  "node_types": {
+    "substance": 40,
+    "protein": 211,
+    "pathway": 255,
+    "pk_gene": 20,
+    "adverse_outcome": 13
+  },
+  "evidence_by_source": {
+    "ChEMBL": 1848,
+    "UniProt": 305,
+    "Reactome": 718,
+    "CTD": 5531,
+    "ClinPGx": 209,
+    "(this analysis)": 225
+  },
+  "key_finding": {
+    "statement": "The most dangerous combination is invisible to shared-target counting.",
+    "detail": "Benzodiazepines and opioids share zero target proteins. Counting shared nodes ranks them last. They are visible only when outcome convergence and pharmacokinetic interference are added.",
+    "example_pair": "FENTANYL + MIDAZOLAM",
+    "example_scores": {
+      "shared_target_genes": 0,
+      "shared_adverse_outcomes": 3,
+      "shared_pk_genes": 2
+    },
+    "consequence": "Layer scores are reported separately and never summed."
+  },
+  "known_gaps": [
+    "No AOP exists in AOP-Wiki for opioid-induced respiratory depression; KE 1425 belongs to AOPs whose outcome is Analgesia (therapeutic).",
+    "ChEMBL cannot support the pharmacokinetic layer: it records what a substance acts on, not what metabolises it.",
+    "ETHINAMATE (CHEMBL1576) failed to collect during a ChEMBL outage.",
+    "Most ClinPGx annotations are Level 3 (low).",
+    "CTD associations reflect how much a substance has been studied, not how dangerous it is."
+  ]
+}
