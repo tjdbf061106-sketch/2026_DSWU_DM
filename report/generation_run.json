@@ -4,15 +4,69 @@
   "temperature": 0.0,
   "sections": [
     {
-      "section": "3",
-      "title": "Linking method",
-      "chars": 4500,
-      "seconds": 21.0,
+      "section": "0",
+      "title": "Title and one-line summary",
+      "chars": 843,
+      "seconds": 3.5,
       "model": "solar-pro4-260806",
       "usage": {
-        "completion_tokens": 1136,
-        "prompt_tokens": 6107,
-        "total_tokens": 7243,
+        "completion_tokens": 179,
+        "prompt_tokens": 5300,
+        "total_tokens": 5479,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "2",
+      "title": "Databases used",
+      "chars": 1872,
+      "seconds": 6.9,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 588,
+        "prompt_tokens": 5685,
+        "total_tokens": 6273,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "3",
+      "title": "Linking method",
+      "chars": 4429,
+      "seconds": 9.7,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 1131,
+        "prompt_tokens": 6166,
+        "total_tokens": 7297,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,
@@ -33,13 +87,40 @@
     {
       "section": "4",
       "title": "Results: network and candidate combinations",
-      "chars": 7797,
-      "seconds": 43.0,
+      "chars": 7679,
+      "seconds": 17.2,
       "model": "solar-pro4-260806",
       "usage": {
-        "completion_tokens": 2257,
-        "prompt_tokens": 8047,
-        "total_tokens": 10304,
+        "completion_tokens": 2191,
+        "prompt_tokens": 8106,
+        "total_tokens": 10297,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 2240,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "5",
+      "title": "Psychiatric association",
+      "chars": 1903,
+      "seconds": 11.9,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 491,
+        "prompt_tokens": 6155,
+        "total_tokens": 6646,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,

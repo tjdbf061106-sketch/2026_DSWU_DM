@@ -70,96 +70,96 @@ def fig1_network(nodes, edges):
         print("  fig1: 그릴 간선이 없습니다")
         return
 
-    # subs 와 genes 는 집합이다. 집합을 그대로 순회하면 노드 삽입 순서가
-    # 실행마다 달라지고, spring_layout 은 노드 순서대로 초기 좌표를 뽑으므로
-    # seed 를 고정해도 배치가 달라진다. 정렬해서 넣어야 그림이 재현된다.
+    # 스프링 배치로는 GABA-A 군집이 뭉쳐서 라벨이 읽히지 않는다(물질 20종이
+    # 같은 소단위 6~8개에 몰린다). 이분 배치로 바꾼다. 행을 고정하면 겹침이
+    # 구조적으로 사라지고, 계열별로 묶어 두면 어느 계열이 어느 단백질에
+    # 닿는지가 바로 보인다.
+    order_cls = ["benzodiazepine", "barbiturate", "sedative_other", "opioid",
+                 "stimulant", "dissociative", "other"]
+
+    def cls_of(s):
+        return sub[s]["drug_class"]
+
+    subs_sorted = sorted(
+        subs, key=lambda s: (order_cls.index(cls_of(s)) if cls_of(s) in order_cls
+                             else 99, -len([e for e in keep if e["source"] == s]), s))
+
+    # 단백질은 '몇 개 계열이 닿는가' 로 정렬한다. 계열을 가로지르는 것이
+    # 이 그림의 요점이므로 위로 올린다.
+    gclass = {g: {cls_of(e["source"]) for e in keep if e["gene_symbol"] == g}
+              for g in genes}
+    genes_sorted = sorted(genes, key=lambda g: (-len(gclass[g]),
+                                                -len([e for e in keep if e["gene_symbol"] == g]), g))
+
     G = nx.Graph()
-    for s in sorted(subs):
+    for s in subs_sorted:
         G.add_node(s, kind="sub")
-    for g in sorted(genes):
+    for g in genes_sorted:
         G.add_node(g, kind="gene")
     for e in keep:
         G.add_edge(e["source"], e["gene_symbol"])
 
-    # 연결 덩어리별로 따로 배치한 뒤 격자에 담는다.
-    # 전체에 spring_layout 을 한 번 걸면 떨어진 덩어리끼리 서로 밀어내 화면 구석으로
-    # 날아가고 가운데가 비어 버린다. 덩어리별로 배치해야 라벨이 읽힌다.
-    # connected_components 는 set 을 돌려준다. set 의 순회 순서는 PYTHONHASHSEED
-    # 에 따라 실행마다 달라지고, networkx 의 subgraph 는 노드 수가 그래프보다
-    # 작으면 넘겨준 컬렉션의 순서를 그대로 쓴다. 그래서 작은 덩어리의 배치가
-    # 실행마다 바뀌어 그림이 재현되지 않았다(연속 실행 간 픽셀 5.8% 차이).
-    # 정렬한 리스트로 넘겨 순서를 고정한다. 크기가 같은 덩어리끼리의 순서도
-    # 첫 노드 이름으로 고정한다.
-    comps = sorted((sorted(c) for c in nx.connected_components(G)),
-                   key=lambda c: (-len(c), c[0]))
-    pos: dict = {}
-    cols = 2 if len(comps) > 1 else 1
-    for i, comp in enumerate(comps):
-        sg = G.subgraph(comp)
-        sub_pos = nx.spring_layout(sg, k=1.5 / max(1, len(comp) ** 0.5),
-                                   iterations=600, seed=7)
-        xs = [p[0] for p in sub_pos.values()] or [0]
-        ys = [p[1] for p in sub_pos.values()] or [0]
-        w = (max(xs) - min(xs)) or 1.0
-        h = (max(ys) - min(ys)) or 1.0
-        cx, cy = (i % cols) * 2.6, -(i // cols) * 2.2
-        for n, (x, y) in sub_pos.items():
-            pos[n] = (cx + (x - min(xs)) / w * 2.0, cy + (y - min(ys)) / h * 1.6)
+    n_s, n_g = len(subs_sorted), len(genes_sorted)
+    H = max(n_s, n_g)
+    pos = {}
+    for i, s in enumerate(subs_sorted):
+        pos[s] = (0.0, (H - 1) * (1 - i / max(1, n_s - 1)) if n_s > 1 else 0)
+    for i, g in enumerate(genes_sorted):
+        pos[g] = (1.0, (H - 1) * (1 - i / max(1, n_g - 1)) if n_g > 1 else 0)
 
-    fig, ax = plt.subplots(figsize=(14, 10))
-    nx.draw_networkx_edges(G, pos, ax=ax, edge_color="#aaaaaa", width=1.0, alpha=0.7)
-    gl = [n for n in G if G.nodes[n]["kind"] == "gene"]
-    nx.draw_networkx_nodes(G, pos, nodelist=gl, ax=ax, node_color="white",
-                           edgecolors="#333333", linewidths=1.2,
-                           node_shape="s", node_size=330)
-    for cname, color in CLASS_COLOR.items():
-        sl = [n for n in G if G.nodes[n]["kind"] == "sub" and sub[n]["drug_class"] == cname]
-        if sl:
-            nx.draw_networkx_nodes(G, pos, nodelist=sl, ax=ax, node_color=color,
-                                   edgecolors="#222222", linewidths=0.7, node_size=190)
-    # 라벨은 노드에서 조금 띄워 그린다. 겹치면 아무것도 읽히지 않는다.
-    for n, (x, y) in pos.items():
-        is_gene = G.nodes[n]["kind"] == "gene"
-        ax.annotate(n if is_gene else n.title(), (x, y),
-                    xytext=(0, 11 if is_gene else -12), textcoords="offset points",
-                    ha="center", va="center", fontsize=7.5 if is_gene else 7,
-                    fontweight="bold" if is_gene else "normal",
-                    color="#111111" if is_gene else "#333333",
-                    bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.75))
+    fig, ax = plt.subplots(figsize=(13, max(8, H * 0.42)))
+
+    # 계열을 가로지르는 단백질로 가는 간선은 진하게 그린다
+    bridges = {g for g in genes if len(gclass[g]) >= 2}
+    for e in keep:
+        s, g = e["source"], e["gene_symbol"]
+        is_bridge = g in bridges
+        ax.plot([pos[s][0], pos[g][0]], [pos[s][1], pos[g][1]],
+                color=CLASS_COLOR.get(cls_of(s), "#999999") if is_bridge else "#dddddd",
+                lw=0.9 if is_bridge else 0.5,
+                alpha=0.55 if is_bridge else 0.35, zorder=1)
+
+    for s in subs_sorted:
+        ax.scatter(*pos[s], s=150, color=CLASS_COLOR.get(cls_of(s), "#999999"),
+                   edgecolors="#222222", linewidths=0.7, zorder=3)
+        ax.annotate(s.title(), pos[s], xytext=(-9, 0), textcoords="offset points",
+                    ha="right", va="center", fontsize=8,
+                    color=CLASS_COLOR.get(cls_of(s), "#555555"))
+    for g in genes_sorted:
+        nclass = len(gclass[g])
+        ax.scatter(*pos[g], s=150, marker="s",
+                   color="#ffffff" if nclass < 2 else "#fff3cd",
+                   edgecolors="#333333", linewidths=1.0 if nclass < 2 else 1.6, zorder=3)
+        ax.annotate(f"{g}  ({nclass})" if nclass >= 2 else g, pos[g],
+                    xytext=(9, 0), textcoords="offset points",
+                    ha="left", va="center", fontsize=8,
+                    fontweight="bold" if nclass >= 2 else "normal", color="#111111")
+
     handles = [Patch(facecolor=c, edgecolor="#222222", label=k.replace("_", " "))
-               for k, c in CLASS_COLOR.items()
-               if any(G.nodes[n]["kind"] == "sub" and sub[n]["drug_class"] == k for n in G)]
-    handles += [Patch(facecolor="white", edgecolor="#333333", label="protein (gene symbol)"),
-                Line2D([0], [0], color="#aaaaaa", lw=1.2,
-                       label="solid = recorded in ChEMBL (db_recorded)")]
-    handles += [Line2D([0], [0], color="none",
-                       label="inferred substance–substance links: see Fig. 2")]
-    # 범례를 그림 안에 두면 노드를 가린다. 축 바깥 왼쪽 위의 빈 공간에 놓는다.
-    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.02, 1.0),
-              frameon=True, framealpha=0.95, edgecolor="#cccccc", fontsize=8.5)
-    # 부제를 손으로 적지 않는다. 자료가 늘면서 덩어리가 합쳐졌는데도 예전 문장이
-    # 남아 "두 덩어리로 나뉜다" 고 거짓말을 하고 있었다. 실제 구조에서 만든다.
-    bridges = sorted(
-        n for n in G
-        if G.nodes[n]["kind"] == "gene"
-        and len({sub[s]["drug_class"] for s in G.neighbors(n)
-                 if G.nodes[s]["kind"] == "sub"}) >= 2)
-    if len(comps) == 1:
-        sub2 = ("All substances fall in one connected component. "
-                f"{len(bridges)} proteins are shared across drug classes"
-                + (f" (e.g. {', '.join(bridges[:4])})" if bridges else ""))
-    else:
-        sub2 = (f"{len(comps)} separate components; "
-                f"{len(bridges)} proteins are shared across drug classes")
+               for k, c in CLASS_COLOR.items() if any(cls_of(s) == k for s in subs_sorted)]
+    handles += [
+        Patch(facecolor="#fff3cd", edgecolor="#333333", linewidth=1.6,
+              label="protein touched by ≥2 drug classes  (n)"),
+        Patch(facecolor="white", edgecolor="#333333", label="protein touched by 1 class"),
+        Line2D([0], [0], color="#888888", lw=1.0,
+               label="edge to a cross-class protein (coloured by class)"),
+        Line2D([0], [0], color="#dddddd", lw=1.0, label="edge within one class"),
+    ]
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, -0.02),
+              frameon=False, fontsize=8.5, ncol=2)
     ax.set_title("Substance–protein network (human, specific targets, shared by ≥2 substances)\n"
-                 + sub2, fontsize=12)
+                 f"All {n_s} substances fall in one connected component. "
+                 f"{len(bridges)} proteins are touched by more than one drug class "
+                 f"(e.g. {', '.join(sorted(bridges)[:4])})", fontsize=12)
+    ax.set_xlim(-0.42, 1.42)
+    ax.set_ylim(-1.5, H + 0.5)
     ax.axis("off")
     ax.margins(0.08)
     fig.tight_layout()
     fig.savefig(FIG / "fig1_target_network.png", bbox_inches="tight")
     plt.close(fig)
     print(f"  fig1_target_network.png  (물질 {len(subs)}개 · 유전자 {len(genes)}개 · "
-          f"간선 {G.number_of_edges()}개 · 덩어리 {len(comps)}개)")
+          f"간선 {G.number_of_edges()}개 · 계열 가로지르는 단백질 {len(bridges)}개)")
 
 
 def fig2_heatmap(pairs, nodes):

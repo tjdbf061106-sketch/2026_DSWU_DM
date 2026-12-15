@@ -7,24 +7,24 @@
 - 연관 **338행** · 질환 **28종** · 물질 **33개**
 - `therapeutic` **117행 제외** — 치료에 쓰이는 관계는 유해 결과가 아니다
 
-| 질환 | 해당 물질 수 |
-|---|---:|
-| Substance Withdrawal Syndrome | 65 |
-| Substance-Related Disorders | 28 |
-| Cognition Disorders | 27 |
-| Memory Disorders | 24 |
-| Psychoses, Substance-Induced | 23 |
-| Amnesia | 22 |
-| Anxiety Disorders | 20 |
-| Hallucinations | 20 |
-| Depressive Disorder | 17 |
-| Delirium | 15 |
-| Bipolar Disorder | 12 |
-| Sleep Wake Disorders | 12 |
-| Sleep Initiation and Maintenance Disorders | 10 |
-| Schizophrenia | 8 |
+| 질환 | 연관 행 수 | 고유 물질 수 |
+|---|---:|---:|
+| Substance Withdrawal Syndrome | 65 | 29 |
+| Substance-Related Disorders | 28 | 17 |
+| Cognition Disorders | 27 | 17 |
+| Memory Disorders | 24 | 14 |
+| Psychoses, Substance-Induced | 23 | 15 |
+| Amnesia | 22 | 14 |
+| Anxiety Disorders | 20 | 12 |
+| Hallucinations | 20 | 18 |
+| Depressive Disorder | 17 | 14 |
+| Delirium | 15 | 14 |
+| Bipolar Disorder | 12 | 11 |
+| Sleep Wake Disorders | 12 | 12 |
+| Sleep Initiation and Maintenance Disorders | 10 | 10 |
+| Schizophrenia | 8 | 4 |
 
-> 금단증후군이 29개 물질로 가장 넓다. 모든 계열에 걸쳐 나타난다.
+> Substance Withdrawal Syndrome 가 29개 물질로 가장 넓다 (연관 행은 65행). 모든 계열에 걸쳐 나타난다.
 > 환각·인지장애·기억장애는 계열을 가리지 않고 기록된다.
 
 ## 2. 개인차 — 약물유전체 (ClinPGx)

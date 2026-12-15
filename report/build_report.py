@@ -53,8 +53,14 @@ SECTIONS = [
     ("0", "Title and one-line summary", 0.5,
      ["metadata"],
      "Write the report title, the authorship line (DSWU Data Mining 2026 Final "
-     "Project), the date from metadata.generated, and ONE sentence saying what "
-     "was asked and what was found. Use a level-1 heading for the title."),
+     "Project), the date from metadata.generated, then a short abstract of at "
+     "most four sentences. Sentence 1: what was asked. Sentence 2: the key "
+     "finding from metadata.key_finding, with the FENTANYL + MIDAZOLAM scores. "
+     "Sentence 3: that a third route reaches the same outcome through "
+     "individual genotype, naming CODEINE and CYP2D6 at ClinPGx evidence level "
+     "1A, where ultrarapid metabolisers convert codeine to morphine faster. "
+     "Sentence 4: that these are hypotheses from shared nodes and no mixture "
+     "experiment was performed. Use a level-1 heading for the title."),
 
     ("1", "Scope and target adverse outcome", 0.5,
      ["metadata", "chemicals_summary"],

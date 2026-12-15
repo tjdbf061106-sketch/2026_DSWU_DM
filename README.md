@@ -1,28 +1,52 @@
 # 혼합 노출 신경독성 가설 탐색 — 데이터 마이닝 기말 프로젝트
 
 > 덕성여자대학교 / 데이터 마이닝 (2026) 기말 프로젝트 제출 저장소
->
-> **두 물질이 같은 부작용에 관여할 가능성을 어디까지 설명할 수 있을까?**
 
-여러 공개 데이터베이스에서 화학물질 → 표적 → 유전자 → pathway → 주요 사건(KE) → 부작용(AO) 으로 이어지는 연결을 식별자 기준으로 수집하고, **공통 노드에 많이 연결되는 물질 조합**을 혼합 노출 시 상호작용 가능성이 높은 후보로 제시하는 프로젝트입니다. 최종 영문 보고서는 `skill/`의 지침을 읽은 **Solar Pro 4**가 생성합니다.
+**물음:** 통제물질 두 가지가 같은 부작용에 함께 관여할 가능성을, 공개 데이터베이스만으로 어디까지 설명할 수 있는가?
 
-> ⚠️ **현재 상태: 실행 전 골격 단계.**
-> 폴더 구조, 문서, 스킬 초안, 설정 템플릿만 준비되어 있습니다. 아직 DB에서 추출한 레코드나 분석 결과가 없으므로 `data/`·`experiment/`에는 실제 수치가 없습니다. 임의의 값으로 채우지 않습니다.
->
-> ⛔ **미확정 필수 입력: 물질군 + 대상 부작용(AO).** 출처 리스트는 INCB 통제물질 대조표(373행)로 확인됐고, 그중 어느 묶음을 어느 AO로 설명할지가 남았습니다. 후보 비교는 [`docs/ao_candidate_survey.md`](docs/ao_candidate_survey.md). 확정 전에는 데이터 수집을 시작하지 않습니다.
+**찾은 것:** 가장 위험한 조합은 **공통 표적 세기로는 보이지 않습니다.**
+
+벤조디아제핀과 오피오이드는 표적 단백질을 **하나도** 공유하지 않습니다(벤조 → GABA-A, 오피오이드 → µ/δ/κ). 공통 노드 수로 줄을 세우면 이 조합이 **꼴찌**입니다. 그런데 이것이 FDA 병용 경고 대상이고 실제로 가장 치명적인 조합입니다.
+
+보이게 하려면 층을 더 쌓아야 합니다 — **같은 유해 결과로의 수렴**과 **약동학적 간섭**. 사람 물질쌍 351개 중 **48쌍**이 표적을 전혀 공유하지 않으면서 같은 유해 결과를 공유합니다.
+
+```
+FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약동학 유전자 2
+```
+
+그래서 이 프로젝트는 **층별 점수를 절대 합치지 않습니다.** 합치면 단위가 다른 것을 섞게 되고, 위험이 서로 상쇄되어 사라집니다.
+
+| | |
+|---|---|
+| 대상 부작용 | 호흡 억제 (중추신경 억제의 결과) |
+| 분석 물질 | INCB 통제물질 373행 → 고유 320개 → **42개** |
+| 사용 DB | ChEMBL · UniProt · Reactome · CTD · ClinPGx · PubChem · PubMed |
+| 네트워크 | 노드 **539** · 간선 **3,895** |
+| 근거표 | **8,836행** (관측 8,611 · 추론 225) |
+| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 약 10.5쪽, Solar Pro 4 작성 |
+
+> **상승작용이 증명된 것이 아닙니다.** 혼합 노출 실험은 하지 않았습니다. 공통 노드 수는 **상호작용 가능성의 지표**이며 가설입니다.
+
+---
+
+## 대상 부작용을 데이터에서 정한 이유
+
+AOP-Wiki의 598개 AOP 중 호흡 관련 부작용은 1개뿐이고, **아편유사제에서 호흡 억제로 가는 AOP는 없습니다.** `KE 1425 Mu Opioid Receptor Agonism`이 속한 AOP 233/234의 최종 결과는 **Analgesia(진통)** — 치료 효과입니다. AOP 10은 시작 사건이 GABA-A 전도도 **감소**(→경련)라 이 물질군과 방향이 반대입니다.
+
+따라서 AOP-Wiki ID를 쓰지 않고 데이터에서 정했습니다. **두 개의 서로 다른 시작 사건이 같은 결과로 수렴**합니다.
+
+| 시작 사건 | 물질 수 | ChEMBL action_type |
+|---|---:|---|
+| GABA-A 양성 알로스테릭 조절 | 20 | 전부 `POSITIVE ALLOSTERIC MODULATOR` |
+| 뮤-오피오이드 수용체 작용 | 5 | `AGONIST` |
+
+방향이 모두 억제 강화 쪽이라 상쇄되는 쌍이 없습니다. 근거는 [`docs/analysis_decisions.md`](docs/analysis_decisions.md) A2.
+
+**AOP-Wiki에 해당 AOP가 없다는 사실 자체가 결과입니다.** 조사 기록은 [`docs/ao_candidate_survey.md`](docs/ao_candidate_survey.md)에 남겼고, 근거 출처로는 인용하지 않았습니다.
 
 ---
 
 ## 분석 설계
-
-부작용 하나(AO)를 정해 범위를 좁히고, 그 앞 사건을 거슬러 오르는 **AOP 방향**과 물질에서 출발하는 **DB 방향**을 중간 노드에서 만나게 합니다.
-
-```text
-물질 A ──▶ 표적 단백질 X ──▶ 유전자 G ──▶ pathway P ──▶ KE ──▶ AO
-물질 B ──▶ 표적 단백질 Y ──▶ 유전자 G / pathway P ──┘
-                                  ↓
-                   공통 노드 연결 수 = 상호작용 후보 지표
-```
 
 ```mermaid
 flowchart TB
@@ -63,94 +87,116 @@ flowchart TB
     class gap,fixskill danger
 ```
 
-모든 단계를 반드시 수행할 필요는 없습니다. 선택하지 않은 단계, 실패한 연결, 고친 실수도 `experiment/`와 보고서에 남깁니다.
+모든 단계를 반드시 수행할 필요는 없습니다. 선택하지 않은 단계, 실패한 연결, 고친 실수도 `experiment/attempt_log.md`와 보고서에 남겼습니다.
+
+---
 
 ## 제출 구조
 
-| 경로 | 제출 역할 | 현재 상태 |
+| 경로 | 제출 역할 | 내용 |
 |---|---|---|
-| [`data/`](data/README.md) | 분석에 필요한 만큼만 추출한 DB 자료와 출처 기록 | 템플릿만 있음 |
-| [`experiment/`](experiment/README.md) | 연결·네트워크 분석 코드, 결과표, matplotlib 그림, 시행착오 기록 | 비어 있음 |
-| [`skill/`](skill/SKILL.md) | Solar Pro 4가 보고서를 쓸 때 읽는 지침·규칙·코드 | 초안 완료 |
-| [`report/`](report/README.md) | Solar Pro 4가 생성한 최종 영문 보고서 | 최종 실행 후 추가 |
-| [`docs/`](docs/project_requirements.md) | 과제 요구사항, 계획, DB 조사, 근거표 규격 | 초안 완료 |
-| [`scripts/`](scripts/README.md) | DB 수집 스크립트(`data/`를 만드는 코드) | 비어 있음 |
-| [`configs/`](configs/README.md) | 대상 AO·물질 리스트·경로·시드 설정 | 템플릿만 있음 |
-
-`data/`, `experiment/`, `skill/`, `report/` 는 과제 공지의 필수 폴더입니다.
+| [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원본 13개 파일, 매니페스트 13행, 물질 42개, 문헌 12편 |
+| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 5개, 결과표 10개, 그림 5장, 시도 기록 61항목 |
+| [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
+| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (약 10.5쪽) + 생성 코드·기록 |
+| [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
+| [`scripts/`](scripts/README.md) | DB 수집 스크립트 (`data/`를 만드는 코드) | 수집 7개 + Solar 클라이언트 + 저장소 점검 |
+| [`configs/`](configs/README.md) | 확정 설정 | `project.local.yaml` (대상 AO·필터 기준·시드) |
 
 ## 채점 기준과 확인 위치
 
-| 항목 | 배점 | 확인 위치 | 점검 질문 |
+| 항목 | 배점 | 어디서 확인하나 | 이 저장소의 답 |
 |---|---:|---|---|
-| DB 활용 다양성 | 20 | `data/sources_manifest.csv`, 보고서 | 어느 DB가 **어떤 질문에** 답했는가 (이름 나열 금지) |
-| DB 간 연결 | 20 | `experiment/` 연결표, 보고서 | 식별자·조건·방법을 설명했는가 |
-| 시각화 | 20 | `experiment/figures/`, 보고서 | matplotlib 그림·표가 어떤 비교를 보여주는가 |
-| 스킬 재현성 | 20 | `skill/`, 재현 보고서 | GitHub 링크만으로 에이전트가 비슷한 보고서를 쓰는가 |
-| 추가 점수 | 20 | 분석 파일, 보고서 | 정신질환 연관성, 개인별 부작용 차이 |
+| DB 활용 다양성 | 20 | [`data/sources_manifest.csv`](data/sources_manifest.csv) | DB 7종. 각 행에 **어떤 질문에 답했는지**(`question_en`)와 레코드 수·해시 기록 |
+| DB 간 연결 | 20 | [`experiment/results/evidence_table.csv`](experiment/results/evidence_table.csv) | 1행 = 1주장, 22열. 단계별 손실은 [`mapping_audit.csv`](experiment/results/mapping_audit.csv) 9단계 |
+| 시각화 | 20 | [`experiment/figures/`](experiment/figures/) | matplotlib 5장. 전부 **재실행 시 바이트 동일** |
+| 스킬 재현성 | 20 | [`skill/`](skill/), [`docs/reproduction_test.md`](docs/reproduction_test.md) | 깨끗한 클론에서 재실행해 대조한 기록. 보고서 문장은 사람이 고치지 않음 |
+| 추가 점수 | 20 | 보고서 §5·§6 | 정신질환 338행·28질환, 개인차 209주석·79유전자 |
 
-동점이면 **더 짧은 보고서**가 유리합니다. 20쪽을 채우려 하지 않습니다.
+동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(약 10.5쪽).
 
-## 시작 순서
+## 보고서 필수 내용이 있는 곳
 
-1. [`docs/project_plan.md`](docs/project_plan.md)의 미확정 항목(화학물질 리스트, 대상 AO, 사용할 DB)을 결정합니다.
-2. `data/chemical_list.template.csv`를 `data/chemical_list.csv`로 복사해 실제 물질과 식별자를 채웁니다.
-3. `configs/project.template.yaml`을 `configs/project.local.yaml`로 복사해 로컬 경로·시드·임계값을 넣습니다. `project.local.yaml`은 커밋하지 않습니다.
-4. [`docs/database_survey.md`](docs/database_survey.md)에서 쓸 DB를 고르고, `scripts/`에 수집 스크립트를 작성해 결과를 `data/`에 저장합니다. 추출할 때마다 `data/sources_manifest.csv`에 한 행을 기록합니다.
-5. `experiment/`에서 식별자 정규화 → 근거표 작성 → 네트워크 구성 → 후보 조합 평가 → 그림 생성을 수행합니다.
-6. `skill/evidence-report/`를 `.agents/skills/evidence-report/`로 복사하고, 저장소 루트에서 에이전트를 열어 스킬을 설치합니다.
-7. Solar Pro 4에 [`skill/SKILL.md`](skill/SKILL.md)를 제공해 `report/final_report.docx` 또는 `.pdf`를 생성합니다.
-8. 깨끗한 폴더에서 **GitHub 링크만** 에이전트에 전달해 결론이 비슷하게 재현되는지 확인합니다([`docs/reproduction_test.md`](docs/reproduction_test.md)).
+| # | 필수 내용 | 보고서 | 근거 파일 |
+|---:|---|---|---|
+| 1 | 추출한 정보 설명 | §2 | `data/sources_manifest.csv` |
+| 2 | 데이터 연결 방법 | §3 + Figure 1 | `experiment/results/mapping_audit.csv` |
+| 3 | 최종 조합과 그 이유 | §4 | `experiment/results/pair_scores.csv` |
+| 4 | DB 밖 논문·기관 자료 | §9 | `data/literature_refs.csv` (12편, 저자·연도·DOI) |
+| 5 | 시도·실수·개선 | §7 | `experiment/attempt_log.md` |
 
-## 결과 해석의 전제
+---
 
-- 공통 유전자·pathway·KE를 공유한다는 사실은 **상호작용 가능성의 근거**이지 상승작용의 증명이 아닙니다.
-- 혼합 실험 데이터가 없으면 "검증된 상승작용"이 아니라 **잠재적 혼합독성 가설**로 표기합니다.
-- 상승·상가·길항 분류는 선택 심화 과제입니다. 기본 지표는 **상호작용의 정도(공통 노드 연결 수)** 입니다.
-- 같은 논문을 인용한 DB 두 곳은 독립 실험 두 건이 아닙니다.
-- 관측(DB가 기록한 방향성 관계)과 추론(분석자가 제안한 연결)을 그림과 표에서 구분합니다.
+## 그림
 
-## 제출 전 확인
+| 그림 | 무엇을 보여주나 |
+|---|---|
+| `fig1_target_network.png` | 물질–단백질 연결. **전체가 하나로 이어지며 다리는 CYP 효소.** CYP3A4가 Midazolam과 Codeine·Oxycodone 사이에 놓임 |
+| `fig2_pair_heatmap.png` | 물질쌍 공통 표적 수. 계열 블록이 뚜렷하고, 비벤조인 **Zolpidem이 벤조 블록과 같은 패턴** |
+| `fig3_evidence_counts.png` | 물질별 근거량(로그 축). Diazepam 1,347 vs Phentermine 1 — **자료가 매우 치우쳐 있음** |
+| `fig4_psychiatric.png` | 정신질환·인지 결과. `therapeutic` 117행 제외 |
+| `fig5_pharmacogenomics.png` | 약물유전체 주석을 근거 수준별로 쌓은 막대 |
 
-- [ ] 스킬만으로 보고서 필수 내용 5가지가 빠짐없이 나오는가
-- [ ] GitHub 링크만으로 비슷한 결론의 보고서가 재현되는가
-- [ ] 시도·실수·개선이 보고서에 표 한 장으로 정리되어 있는가
-- [ ] 그림·표를 `experiment/`의 코드로 다시 만들 수 있는가
-- [ ] 연결마다 식별자·종(species)·측정 조건이 적혀 있는가
-- [ ] 관측(실선)과 추론(점선)이 구분되는가
-- [ ] 출처 불명 자료·블로그를 쓰지 않았는가
-- [ ] 보고서가 영문이고 20쪽 이하인가
-- [ ] 상호작용 판단 기준(공통 노드)을 설명했는가
-- [ ] 정신질환·개인차 분석을 시도했는가
-
-## 보안 및 대용량 파일
-
-API 키, 토큰, DB 원본 벌크 파일은 커밋하지 않습니다. 재현에 필요한 **출처 URL·추출일·질의 조건·파일 해시**만 문서와 매니페스트에 기록합니다.
+---
 
 ## 재현 실행
 
 ```bash
-python -m venv .venv && .venv\Scripts\activate
-pip install -r requirements.txt          # 고정 버전: requirements.lock.txt
-python scripts/03_fetch_aopwiki.py         # AOP 사건·KER·network 수집
-python scripts/01_resolve_identifiers.py   # 물질 식별자 해석 (작성 예정)
-python experiment/build_network.py         # 표와 그림을 만든다
-python report/build_report.py              # 보고서를 만든다
+git clone https://github.com/tjdbf061106-sketch/2026_DSWU_DM.git
+cd 2026_DSWU_DM
+python -m venv .venv && .venv\Scripts\pip install -r requirements.txt
+
+# 분석 (오프라인. data/raw/ 가 커밋돼 있다)
+python experiment/build_network.py
+python experiment/build_evidence_table.py
+python experiment/build_s10_analysis.py
+python experiment/make_figures.py
+python experiment/build_run_metadata.py
+
+# 점검
+python scripts/check_repo.py
+python skill/evidence-report/scripts/check_provenance.py
+python skill/evidence-report/scripts/check_report_length.py
 ```
 
-각 스크립트는 저장소 루트에서 실행합니다. 절대 경로를 쓰지 않습니다.
-환경과 버전은 [`docs/environment.md`](docs/environment.md)에 있습니다.
-`03_fetch_aopwiki.py` 는 작성·검증을 마쳤고 대상 AOP ID만 정해지면 바로 실행됩니다.
-나머지 수집 스크립트는 물질 리스트 확정 후 추가합니다.
+**수집 단계**(`scripts/01`~`07`)는 외부 DB를 호출합니다. 결과가 `data/raw/`에 커밋돼 있어 분석은 오프라인으로 재현됩니다.
+
+**보고서 재생성**은 `BAZE_API_KEY`를 `.env`에 넣고 `python report/build_report.py`. 절차와 생성 이력은 [`report/generation_log.md`](report/generation_log.md).
+
+재현 시험 결과: 핵심 산출물 전부 **바이트 단위 동일**, 다른 것은 `run_metadata.json`의 `git_commit` 한 줄뿐. 기록은 [`docs/reproduction_test.md`](docs/reproduction_test.md).
+
+---
+
+## 결과 해석의 전제
+
+- 공통 노드를 공유한다는 사실은 **상호작용 가능성의 근거**이지 상승작용의 증명이 아닙니다.
+- 혼합 실험 데이터가 없으므로 **잠재적 혼합독성 가설**로만 표기합니다.
+- 층별 점수(표적·유해결과·약동학)를 **합치지 않습니다.** 합치면 서로 다른 종류의 위험이 상쇄되어 사라집니다.
+- 같은 논문을 인용한 DB 두 곳은 독립 근거 두 건이 아닙니다.
+- 관측(DB 기록)과 추론(분석자 제안)을 표와 그림에서 구분합니다. `relation = proposed_link` 225행만 추론입니다.
+- 결합만 측정된 관계는 `binds`로 두고 `inhibits`로 승격하지 않습니다.
+- CTD의 연관 수는 **얼마나 연구되었는지**를 반영하지 얼마나 위험한지를 반영하지 않습니다.
+
+## 알려진 한계
+
+- AOP-Wiki에 이 부작용에 해당하는 AOP가 없어 근거로 쓰지 못했습니다.
+- ChEMBL은 약동학 층을 지탱하지 못합니다 — "X가 Y에 작용한다"를 기록할 뿐 "Y가 X를 대사한다"를 기록하지 않습니다. ClinPGx·CTD로 대체했습니다.
+- ClinPGx 주석 대부분이 Level 3(낮음)입니다. 결론은 여기에 기대지 않습니다.
+- `ETHINAMATE` (CHEMBL1576)는 ChEMBL 장애 때 수집하지 못했습니다.
+- 다른 AI 모델로는 재현 시험을 하지 못했습니다.
+
+## 보안
+
+API 키·토큰은 커밋하지 않습니다. `.env`만 사용하며 `.gitignore`에 있습니다. `scripts/check_repo.py`가 매 실행 시 비밀값 유출을 점검합니다.
+
+수업 제공 자료(작업지침서, 파이프라인 PDF, 제출 예시)는 재배포하지 않기 위해 저장소에 올리지 않았습니다.
 
 ## 참고 문서
 
-과제 공지(`기말프로젝트_작업지침서.md`), 수업 리뷰 슬라이드(`기말프로젝트_파이프라인.pdf`), 제출 예시(`final_project_example.zip`)는 수업 제공 자료이므로 **저장소에 올리지 않고 로컬에만** 둡니다. 필요한 내용은 아래 문서에 정리했습니다.
-
-- [`docs/project_requirements.md`](docs/project_requirements.md) — 제출물, 채점 기준, 필수 내용, 재현성 체크리스트
-- [`docs/project_plan.md`](docs/project_plan.md) — 미확정 항목과 단계별 계획
-- [`docs/database_survey.md`](docs/database_survey.md) — 후보 DB와 각 DB가 답하는 질문
-- [`docs/ao_candidate_survey.md`](docs/ao_candidate_survey.md) — 대상 AO·물질군 후보 조사와 권고
-- [`docs/evidence_table_spec.md`](docs/evidence_table_spec.md) — 근거표 열 정의와 합치기 규칙
-- [`docs/reproduction_test.md`](docs/reproduction_test.md) — 채점자 재현 시험 절차
-- [`docs/environment.md`](docs/environment.md) — 실행 환경, 패키지 버전, DB 접근 확인 결과
+- [`docs/analysis_decisions.md`](docs/analysis_decisions.md) — 대상 AO·종 선택의 근거
+- [`docs/evidence_table_spec.md`](docs/evidence_table_spec.md) — 근거표 22열 정의
+- [`docs/reproduction_test.md`](docs/reproduction_test.md) — 재현 시험 절차와 결과
+- [`docs/references.md`](docs/references.md) — 외부 문헌 12편
+- [`docs/ao_candidate_survey.md`](docs/ao_candidate_survey.md) — AO 후보 조사
+- [`docs/project_requirements.md`](docs/project_requirements.md) — 과제 요구사항
+- [`experiment/attempt_log.md`](experiment/attempt_log.md) — 시도·실수·개선 61항목

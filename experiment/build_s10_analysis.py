@@ -99,20 +99,37 @@ def main() -> int:
         "evidence_type": "db_recorded"} for r in pgx if r["gene_symbol"]]
     write(RES / "s10_pharmacogenomics.csv", pgx_rows)
 
+    # 축에 넣기엔 긴 이름만 줄인다. 글자 수로 자르면 말이 끊긴다.
+    SHORT_DIS = {
+        "Sleep Initiation and Maintenance Disorders": "Insomnia (sleep initiation/maintenance)",
+        "Psychoses, Substance-Induced": "Substance-induced psychoses",
+        "Substance Withdrawal Syndrome": "Substance withdrawal",
+        "Substance-Related Disorders": "Substance-related disorders",
+    }
+
     # ---------------- 그림 4: 정신질환 ----------------
     bysub = defaultdict(set)
     for r in psy:
         bysub[r["input_name"]].add(r["disease_name"])
     top_dis = [d for d, _ in Counter(r["disease_name"] for r in psy).most_common(14)]
     subs = sorted(bysub, key=lambda s: (cls.get(s, ""), -len(bysub[s])))
-    M = np.zeros((len(subs), len(top_dis)))
+    # 칸을 계열 색으로 칠한다. 전부 같은 파랑으로 칠하면서 범례에만 계열 색을
+    # 보여주면 범례가 거짓말이 된다. 색을 칠하면 계열별 기록 양상이 바로 보인다.
+    from matplotlib.colors import to_rgb
+    M = np.ones((len(subs), len(top_dis), 3))
     for i, s in enumerate(subs):
+        col = to_rgb(CLASS_COLOR.get(cls.get(s, ""), "#999999"))
         for j, d in enumerate(top_dis):
-            M[i, j] = 1 if d in bysub[s] else 0
+            if d in bysub[s]:
+                M[i, j] = col
+            else:
+                M[i, j] = (0.96, 0.97, 0.99)   # 빈 칸은 아주 옅은 회색
     fig, ax = plt.subplots(figsize=(11, max(6, len(subs) * 0.28)))
-    ax.imshow(M, cmap="Blues", vmin=0, vmax=1.4, aspect="auto")
+    ax.imshow(M, aspect="auto", interpolation="nearest")
     ax.set_xticks(range(len(top_dis)))
-    ax.set_xticklabels([d[:34] for d in top_dis], rotation=42, ha="right", fontsize=7.5)
+    # 자르지 않는다. 자르면 'Sleep Initiation and Maintenance D' 처럼 말이 끊긴다.
+    ax.set_xticklabels([SHORT_DIS.get(d, d) for d in top_dis],
+                       rotation=42, ha="right", fontsize=7.5)
     ax.set_yticks(range(len(subs)))
     ax.set_yticklabels([s.title() for s in subs], fontsize=7)
     for lbl, s in zip(ax.get_yticklabels(), subs):
@@ -174,11 +191,18 @@ def main() -> int:
         f"- 연관 **{len(psy)}행** · 질환 **{len({r['disease_name'] for r in psy})}종** · "
         f"물질 **{len(bysub)}개**",
         f"- `therapeutic` **{len(th)}행 제외** — 치료에 쓰이는 관계는 유해 결과가 아니다", "",
-        "| 질환 | 해당 물질 수 |", "|---|---:|",
+        # 행 수와 고유 물질 수는 다르다. 열 이름만 '물질 수' 로 달고 행을 세면
+        # 보고서가 "65개 화합물" 이라고 쓴다 — 전체 물질이 42개인데 불가능한 수다.
+        "| 질환 | 연관 행 수 | 고유 물질 수 |", "|---|---:|---:|",
     ]
-    for d, n in Counter(r["disease_name"] for r in psy).most_common(14):
-        L.append(f"| {d} | {n} |")
-    L += ["", "> 금단증후군이 29개 물질로 가장 넓다. 모든 계열에 걸쳐 나타난다.",
+    by_dis = Counter(r["disease_name"] for r in psy)
+    for d, n in by_dis.most_common(14):
+        subs = len({r["input_name"] for r in psy if r["disease_name"] == d})
+        L.append(f"| {d} | {n} | {subs} |")
+    top_d, top_n = by_dis.most_common(1)[0]
+    top_s = len({r["input_name"] for r in psy if r["disease_name"] == top_d})
+    L += ["", f"> {top_d} 가 {top_s}개 물질로 가장 넓다 (연관 행은 {top_n}행). "
+          "모든 계열에 걸쳐 나타난다.",
           "> 환각·인지장애·기억장애는 계열을 가리지 않고 기록된다.", "",
           "## 2. 개인차 — 약물유전체 (ClinPGx)", "",
           f"- 주석 **{len(pgx_rows)}행** · 유전자 **{len(gene_sub)}개**",
