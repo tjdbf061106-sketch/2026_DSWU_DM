@@ -14,6 +14,7 @@ import csv
 import datetime
 import hashlib
 import json
+import re
 import platform
 import subprocess
 import sys
@@ -43,6 +44,14 @@ def git(*args: str) -> str:
                               text=True, timeout=30).stdout.strip()
     except Exception:
         return ""
+
+
+def count_attempts() -> int:
+    """시행착오 항목 수. 표 행과 제목 두 형식을 모두 센다."""
+    text = (ROOT / "experiment" / "attempt_log.md").read_text(encoding="utf-8")
+    ids = set(re.findall(r"^\|\s*(\d+)\s*\|", text, re.M))
+    ids |= set(re.findall(r"^##\s*(\d+)\.", text, re.M))
+    return len(ids)
 
 
 def main() -> int:
@@ -191,9 +200,16 @@ def main() -> int:
 
     # ---------------- 실행 메타데이터 ----------------
     hs = [r for r in pairs if r.get("scope") == "human_only"]
-    hidden = [r for r in hs if int(r.get("shared_adverse_outcomes") or 0) > 0
-              and int(r.get("shared_genes_specific") or 0) == 0
+    # 호흡 유해결과를 공유하는 쌍이 올바른 분모다. '아무 노드나 공유하는 쌍'
+    # 을 분모로 쓰면 정신질환·변이 노드를 더하면서 분모만 커져 숫자가 흐려진다.
+    share_ao = [r for r in hs if int(r.get("shared_adverse_outcomes") or 0) > 0]
+    hidden = [r for r in share_ao
+              if int(r.get("shared_genes_specific") or 0) == 0
               and int(r.get("shared_genes_group") or 0) == 0]
+    # 정신질환·변이 노드를 더하기 전의 쌍 수. 변경 전후를 대조할 수 있게 남긴다.
+    legacy = [r for r in hs if any(int(r.get(k) or 0) > 0 for k in
+              ("shared_genes_specific", "shared_genes_group",
+               "shared_pathways", "shared_pk", "shared_adverse_outcomes"))]
     meta = {
         "generated": TODAY.isoformat(),
         "git_commit": git("rev-parse", "HEAD")[:12],
@@ -231,21 +247,54 @@ def main() -> int:
             "evidence_db_recorded": sum(1 for r in ev if r.get("evidence_type") == "db_recorded"),
             "evidence_analyst_inferred": sum(1 for r in ev if r.get("evidence_type") == "analyst_inferred"),
             "substance_pairs_human": len(hs),
+            "substance_pairs_human_excluding_psych_and_variant": len(legacy),
+            "pairs_sharing_respiratory_outcome": len(share_ao),
             "pairs_sharing_outcome_but_no_target": len(hidden),
-            "attempt_log_entries": sum(
-                1 for ln in (ROOT / "experiment" / "attempt_log.md").read_text(
-                    encoding="utf-8").splitlines() if ln.startswith("| ") and ln[2:3].isdigit()),
+            "pairs_sharing_psychiatric_outcome": sum(
+                1 for r in hs if int(r.get("shared_psychiatric") or 0) > 0),
+            "pairs_sharing_a_variant": sum(
+                1 for r in hs if int(r.get("shared_variants") or 0) > 0),
+            # 초기 항목은 표 행(| 38 | ...), 나중 항목은 제목(## 62. ...) 이다.
+            # 표 행만 세면 61 에서 멈춘다. 둘 다 센다.
+            "attempt_log_entries": count_attempts(),
         },
         "node_types": dict(Counter(r["node_type"] for r in nodes)),
         "evidence_by_source": dict(Counter(r["source_db"] for r in ev)),
+        # 최상급을 쓰지 않는다. 이 분석은 조합들의 절대 위험도를 비교한 적이
+        # 없으므로 '가장 위험한' 을 데이터로 뒷받침할 수 없다. 임상적 위험은
+        # 외부 문헌(R5)에서 온 것이므로 그렇게 밝혀 적는다.
         "key_finding": {
-            "statement": "The most dangerous combination is invisible to shared-target counting.",
-            "detail": "Benzodiazepines and opioids share zero target proteins. "
-                      "Counting shared nodes ranks them last. They are visible only when "
-                      "outcome convergence and pharmacokinetic interference are added.",
+            "statement": "Counting shared target proteins misses pairs that "
+                         "reach the same adverse outcome by different routes.",
+            "detail": f"Of the {len(share_ao)} human substance pairs that share "
+                      f"at least one respiratory adverse outcome in CTD, "
+                      f"{len(hidden)} "
+                      f"({100 * len(hidden) // max(1, len(share_ao))}%) share "
+                      "zero target proteins, at either the specific or the "
+                      "group level, under this analysis's filters (human "
+                      "records, pChEMBL >= 6.0, assay type B or F). Ranking "
+                      "pairs by shared targets alone places them last. They "
+                      "become visible only when outcome convergence and shared "
+                      "pharmacokinetic genes are counted as separate layers.",
             "example_pair": "FENTANYL + MIDAZOLAM",
             "example_scores": {"shared_target_genes": 0, "shared_adverse_outcomes": 3,
                                "shared_pk_genes": 2},
+            "why_this_matters": "Benzodiazepine-opioid co-prescription carries a "
+                                "documented clinical risk that this target-based "
+                                "ranking does not reproduce. That risk is reported "
+                                "by external literature (literature_refs.csv R5: "
+                                "Domzaridou 2023, weighted RR 1.45, 95% CI "
+                                "1.26-1.67) and is NOT derived from this analysis.",
+            "not_claimed": [
+                "This analysis did not compare absolute risk between combinations.",
+                "Sharing a pharmacokinetic gene is a shared annotation, not an "
+                "observed pharmacokinetic interaction.",
+                "Sharing an adverse outcome is co-annotation in CTD, not evidence "
+                "of synergy. No mixture experiment was performed.",
+                "Zero shared targets is a statement about this filtered dataset, "
+                "not about biology: a target absent from ChEMBL under these "
+                "filters is not thereby absent in vivo.",
+            ],
             "consequence": "Layer scores are reported separately and never summed.",
         },
         "known_gaps": [
