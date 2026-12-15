@@ -35,3 +35,7 @@ data/raw/_bulk/
 final_project_example.zip
 final_project_example/
 .cache/
+
+# 수업 제공 자료는 재배포하지 않는다. 교수자가 만든 강의 자료이고
+# 저장소가 공개이므로 올리면 재배포가 된다. 읽고 참고하되 커밋하지 않는다.
+교안/
