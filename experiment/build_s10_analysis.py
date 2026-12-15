@@ -51,9 +51,10 @@ CLASS_COLOR = {
 LEVEL_COLOR = {"1A": "#B22222", "1B": "#CD5C5C", "2A": "#E08214",
                "2B": "#F0A860", "3": "#9ECAE1", "4": "#D9D9D9"}
 
-PSY = re.compile(r"depress|anxiet|psychos|psychot|schizo|bipolar|mood|suicid|"
-                 r"substance.related|substance.withdraw|drug.*depend|addict|"
-                 r"cogniti|memory|amnesia|delirium|hallucin|sleep|insomnia", re.I)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# 정신질환 패턴은 build_network.py 에 한 번만 둔다. 양쪽에 적어 두면
+# 한쪽만 고쳐져 네트워크의 정신질환 노드와 이 분석의 모집단이 어긋난다.
+from build_network import PSY_PATTERN as PSY
 
 
 def read(p: Path) -> list[dict]:

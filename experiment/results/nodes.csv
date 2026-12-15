@@ -525,6 +525,327 @@ UGT1A9,pk_gene,UGT1A9,,,Homo sapiens,yes
 UGT2B15,pk_gene,UGT2B15,,,Homo sapiens,yes
 UGT2B7,pk_gene,UGT2B7,,,Homo sapiens,yes
 VDR,pk_gene,VDR,,,Homo sapiens,yes
+MESH:D000077260,psychiatric_outcome,Sleepiness,,,Homo sapiens,
+MESH:D000647,psychiatric_outcome,Amnesia,,,Homo sapiens,
+MESH:D000648,psychiatric_outcome,"Amnesia, Retrograde",,,Homo sapiens,
+MESH:D001008,psychiatric_outcome,Anxiety Disorders,,,Homo sapiens,
+MESH:D001714,psychiatric_outcome,Bipolar Disorder,,,Homo sapiens,
+MESH:D003072,psychiatric_outcome,Cognition Disorders,,,Homo sapiens,
+MESH:D003693,psychiatric_outcome,Delirium,,,Homo sapiens,
+MESH:D003865,psychiatric_outcome,Major Depressive Disorder,,,Homo sapiens,
+MESH:D003866,psychiatric_outcome,Depressive Disorder,,,Homo sapiens,
+MESH:D006212,psychiatric_outcome,Hallucinations,,,Homo sapiens,
+MESH:D007319,psychiatric_outcome,Sleep Initiation and Maintenance Disorders,,,Homo sapiens,
+MESH:D008569,psychiatric_outcome,Memory Disorders,,,Homo sapiens,
+MESH:D011605,psychiatric_outcome,"Psychoses, Substance-Induced",,,Homo sapiens,
+MESH:D011618,psychiatric_outcome,Psychotic Disorders,,,Homo sapiens,
+MESH:D012559,psychiatric_outcome,Schizophrenia,,,Homo sapiens,
+MESH:D012563,psychiatric_outcome,"Schizophrenia, Paranoid",,,Homo sapiens,
+MESH:D012891,psychiatric_outcome,Sleep Apnea Syndromes,,,Homo sapiens,
+MESH:D012892,psychiatric_outcome,Sleep Deprivation,,,Homo sapiens,
+MESH:D012893,psychiatric_outcome,Sleep Wake Disorders,,,Homo sapiens,
+MESH:D013375,psychiatric_outcome,Substance Withdrawal Syndrome,,,Homo sapiens,
+MESH:D019964,psychiatric_outcome,Mood Disorders,,,Homo sapiens,
+MESH:D019966,psychiatric_outcome,Substance-Related Disorders,,,Homo sapiens,
+MESH:D020181,psychiatric_outcome,"Sleep Apnea, Obstructive",,,Homo sapiens,
+MESH:D020182,psychiatric_outcome,"Sleep Apnea, Central",,,Homo sapiens,
+MESH:D020186,psychiatric_outcome,Sleep Bruxism,,,Homo sapiens,
+MESH:D020187,psychiatric_outcome,REM Sleep Behavior Disorder,,,Homo sapiens,
+MESH:D020236,psychiatric_outcome,"Amnesia, Transient Global",,,Homo sapiens,
+MESH:D020324,psychiatric_outcome,"Amnesia, Anterograde",,,Homo sapiens,
+ABCB1 1236T=,variant,ABCB1 1236T=,,,Homo sapiens,ABCB1
+ABCB1 1236T>C,variant,ABCB1 1236T>C,,,Homo sapiens,ABCB1
+ABCB1 2677T=,variant,ABCB1 2677T=,,,Homo sapiens,ABCB1
+ABCB1 2677T>A,variant,ABCB1 2677T>A,,,Homo sapiens,ABCB1
+ABCB1 2677T>G,variant,ABCB1 2677T>G,,,Homo sapiens,ABCB1
+ABCB1 3435T=,variant,ABCB1 3435T=,,,Homo sapiens,ABCB1
+ABCB1 3435T>C,variant,ABCB1 3435T>C,,,Homo sapiens,ABCB1
+ABCB1 61A=,variant,ABCB1 61A=,,,Homo sapiens,ABCB1
+ABCB1 61A>G,variant,ABCB1 61A>G,,,Homo sapiens,ABCB1
+ADGRL3 1481-13829T=,variant,ADGRL3 1481-13829T=,,,Homo sapiens,ADGRL3
+ADGRL3 1481-13829T>C,variant,ADGRL3 1481-13829T>C,,,Homo sapiens,ADGRL3
+ADGRL3 1481-18833G=,variant,ADGRL3 1481-18833G=,,,Homo sapiens,ADGRL3
+ADGRL3 1481-18833G>A,variant,ADGRL3 1481-18833G>A,,,Homo sapiens,ADGRL3
+ADGRL3 1888-6147G=,variant,ADGRL3 1888-6147G=,,,Homo sapiens,ADGRL3
+ADGRL3 1888-6147G>C,variant,ADGRL3 1888-6147G>C,,,Homo sapiens,ADGRL3
+ADGRL3 2112+1347A=,variant,ADGRL3 2112+1347A=,,,Homo sapiens,ADGRL3
+ADGRL3 2112+1347A>G,variant,ADGRL3 2112+1347A>G,,,Homo sapiens,ADGRL3
+ADGRL3 2283T=,variant,ADGRL3 2283T=,,,Homo sapiens,ADGRL3
+ADGRL3 2283T>C,variant,ADGRL3 2283T>C,,,Homo sapiens,ADGRL3
+ADRB2 523C=,variant,ADRB2 523C=,,,Homo sapiens,ADRB2
+ADRB2 523C>A,variant,ADRB2 523C>A,,,Homo sapiens,ADRB2
+ALDH1L1 988G=,variant,ALDH1L1 988G=,,,Homo sapiens,ALDH1L1
+ALDH1L1 988G>T,variant,ALDH1L1 988G>T,,,Homo sapiens,ALDH1L1
+ARHGAP12 -110-2578G=,variant,ARHGAP12 -110-2578G=,,,Homo sapiens,ARHGAP12
+ARHGAP12 -110-2578G>A,variant,ARHGAP12 -110-2578G>A,,,Homo sapiens,ARHGAP12
+ARHGAP12 -110-2578G>C,variant,ARHGAP12 -110-2578G>C,,,Homo sapiens,ARHGAP12
+ARRB2 840C=,variant,ARRB2 840C=,,,Homo sapiens,ARRB2
+ARRB2 840C>T,variant,ARRB2 840C>T,,,Homo sapiens,ARRB2
+ARSA 1055A=,variant,ARSA 1055A=,,,Homo sapiens,ARSA
+ARSA 1055A>G,variant,ARSA 1055A>G,,,Homo sapiens,ARSA
+ASTN2 1015+17784A=,variant,ASTN2 1015+17784A=,,,Homo sapiens,ASTN2
+ASTN2 1015+17784A>G,variant,ASTN2 1015+17784A>G,,,Homo sapiens,ASTN2
+ASTN2 1015+20349A=,variant,ASTN2 1015+20349A=,,,Homo sapiens,ASTN2
+ASTN2 1015+20349A>G,variant,ASTN2 1015+20349A>G,,,Homo sapiens,ASTN2
+BCHE 1699G=,variant,BCHE 1699G=,,,Homo sapiens,BCHE
+BCHE 1699G>A,variant,BCHE 1699G>A,,,Homo sapiens,BCHE
+CACNA1E 6399+443T=,variant,CACNA1E 6399+443T=,,,Homo sapiens,CACNA1E
+CACNA1E 6399+443T>C,variant,CACNA1E 6399+443T>C,,,Homo sapiens,CACNA1E
+CALCA 197T=,variant,CALCA 197T=,,,Homo sapiens,CALCA
+CALCA 197T>C,variant,CALCA 197T>C,,,Homo sapiens,CALCA
+CD68 1048G=,variant,CD68 1048G=,,,Homo sapiens,CD68
+CD68 1048G>A,variant,CD68 1048G>A,,,Homo sapiens,CD68
+CDH23 5023G=,variant,CDH23 5023G=,,,Homo sapiens,CDH23
+CDH23 5023G>A,variant,CDH23 5023G>A,,,Homo sapiens,CDH23
+CES1 431G=,variant,CES1 431G=,,,Homo sapiens,CES1
+CES1 431G>A,variant,CES1 431G>A,,,Homo sapiens,CES1
+CHRNA5 106+233C=,variant,CHRNA5 106+233C=,,,Homo sapiens,CHRNA5
+CHRNA5 106+233C>G,variant,CHRNA5 106+233C>G,,,Homo sapiens,CHRNA5
+CHRNA5 106+7258T=,variant,CHRNA5 106+7258T=,,,Homo sapiens,CHRNA5
+CHRNA5 106+7258T>C,variant,CHRNA5 106+7258T>C,,,Homo sapiens,CHRNA5
+CHRNA5 1192G=,variant,CHRNA5 1192G=,,,Homo sapiens,CHRNA5
+CHRNA5 1192G>A,variant,CHRNA5 1192G>A,,,Homo sapiens,CHRNA5
+CLDN7 590T=,variant,CLDN7 590T=,,,Homo sapiens,CLDN7
+CLDN7 590T>C,variant,CLDN7 590T>C,,,Homo sapiens,CLDN7
+CMTM8 147+20741T=,variant,CMTM8 147+20741T=,,,Homo sapiens,CMTM8
+CMTM8 147+20741T>C,variant,CMTM8 147+20741T>C,,,Homo sapiens,CMTM8
+CNR1 *3475A=,variant,CNR1 *3475A=,,,Homo sapiens,CNR1
+CNR1 *3475A>G,variant,CNR1 *3475A>G,,,Homo sapiens,CNR1
+CNR1 -64+2592A=,variant,CNR1 -64+2592A=,,,Homo sapiens,CNR1
+CNR1 -64+2592A>C,variant,CNR1 -64+2592A>C,,,Homo sapiens,CNR1
+COMT 1-98A=,variant,COMT 1-98A=,,,Homo sapiens,COMT
+COMT 1-98A>G,variant,COMT 1-98A>G,,,Homo sapiens,COMT
+COMT 472G=,variant,COMT 472G=,,,Homo sapiens,COMT
+COMT 472G>A,variant,COMT 472G>A,,,Homo sapiens,COMT
+CYP1A1 -30+606G=,variant,CYP1A1 -30+606G=,,,Homo sapiens,CYP1A1
+CYP1A1 -30+606G>T,variant,CYP1A1 -30+606G>T,,,Homo sapiens,CYP1A1
+CYP2B6 516G=,variant,CYP2B6 516G=,,,Homo sapiens,CYP2B6
+CYP2B6 516G>T,variant,CYP2B6 516G>T,,,Homo sapiens,CYP2B6
+CYP2C19*1,variant,CYP2C19*1,,,Homo sapiens,CYP2C19
+CYP2C19*17,variant,CYP2C19*17,,,Homo sapiens,CYP2C19
+CYP2C19*2,variant,CYP2C19*2,,,Homo sapiens,CYP2C19
+CYP2C19*3,variant,CYP2C19*3,,,Homo sapiens,CYP2C19
+CYP2D6*1,variant,CYP2D6*1,,,Homo sapiens,CYP2D6
+CYP2D6*10,variant,CYP2D6*10,,,Homo sapiens,CYP2D6
+CYP2D6*17,variant,CYP2D6*17,,,Homo sapiens,CYP2D6
+CYP2D6*1xN,variant,CYP2D6*1xN,,,Homo sapiens,CYP2D6
+CYP2D6*2,variant,CYP2D6*2,,,Homo sapiens,CYP2D6
+CYP2D6*24,variant,CYP2D6*24,,,Homo sapiens,CYP2D6
+CYP2D6*29,variant,CYP2D6*29,,,Homo sapiens,CYP2D6
+CYP2D6*2xN,variant,CYP2D6*2xN,,,Homo sapiens,CYP2D6
+CYP2D6*3,variant,CYP2D6*3,,,Homo sapiens,CYP2D6
+CYP2D6*36,variant,CYP2D6*36,,,Homo sapiens,CYP2D6
+CYP2D6*4,variant,CYP2D6*4,,,Homo sapiens,CYP2D6
+CYP2D6*40,variant,CYP2D6*40,,,Homo sapiens,CYP2D6
+CYP2D6*41,variant,CYP2D6*41,,,Homo sapiens,CYP2D6
+CYP2D6*5,variant,CYP2D6*5,,,Homo sapiens,CYP2D6
+CYP2D6*6,variant,CYP2D6*6,,,Homo sapiens,CYP2D6
+CYP2D6*7,variant,CYP2D6*7,,,Homo sapiens,CYP2D6
+CYP2D6*9,variant,CYP2D6*9,,,Homo sapiens,CYP2D6
+CYP3A4 1026+12G=,variant,CYP3A4 1026+12G=,,,Homo sapiens,CYP3A4
+CYP3A4 1026+12G>A,variant,CYP3A4 1026+12G>A,,,Homo sapiens,CYP3A4
+CYP3A4 522-191C=,variant,CYP3A4 522-191C=,,,Homo sapiens,CYP3A4
+CYP3A4 522-191C>T,variant,CYP3A4 522-191C>T,,,Homo sapiens,CYP3A4
+CYP3A4 554C=,variant,CYP3A4 554C=,,,Homo sapiens,CYP3A4
+CYP3A4 554C>G,variant,CYP3A4 554C>G,,,Homo sapiens,CYP3A4
+CYP3A4*1,variant,CYP3A4*1,,,Homo sapiens,CYP3A4
+CYP3A4*10,variant,CYP3A4*10,,,Homo sapiens,CYP3A4
+CYP3A4*11,variant,CYP3A4*11,,,Homo sapiens,CYP3A4
+CYP3A4*12,variant,CYP3A4*12,,,Homo sapiens,CYP3A4
+CYP3A4*13,variant,CYP3A4*13,,,Homo sapiens,CYP3A4
+CYP3A4*14,variant,CYP3A4*14,,,Homo sapiens,CYP3A4
+CYP3A4*15,variant,CYP3A4*15,,,Homo sapiens,CYP3A4
+CYP3A4*16,variant,CYP3A4*16,,,Homo sapiens,CYP3A4
+CYP3A4*17,variant,CYP3A4*17,,,Homo sapiens,CYP3A4
+CYP3A4*18,variant,CYP3A4*18,,,Homo sapiens,CYP3A4
+CYP3A4*19,variant,CYP3A4*19,,,Homo sapiens,CYP3A4
+CYP3A4*2,variant,CYP3A4*2,,,Homo sapiens,CYP3A4
+CYP3A4*20,variant,CYP3A4*20,,,Homo sapiens,CYP3A4
+CYP3A4*21,variant,CYP3A4*21,,,Homo sapiens,CYP3A4
+CYP3A4*22,variant,CYP3A4*22,,,Homo sapiens,CYP3A4
+CYP3A4*3,variant,CYP3A4*3,,,Homo sapiens,CYP3A4
+CYP3A4*4,variant,CYP3A4*4,,,Homo sapiens,CYP3A4
+CYP3A4*5,variant,CYP3A4*5,,,Homo sapiens,CYP3A4
+CYP3A4*6,variant,CYP3A4*6,,,Homo sapiens,CYP3A4
+CYP3A4*7,variant,CYP3A4*7,,,Homo sapiens,CYP3A4
+CYP3A4*8,variant,CYP3A4*8,,,Homo sapiens,CYP3A4
+CYP3A4*9,variant,CYP3A4*9,,,Homo sapiens,CYP3A4
+CYP3A5*1,variant,CYP3A5*1,,,Homo sapiens,CYP3A5
+CYP3A5*3,variant,CYP3A5*3,,,Homo sapiens,CYP3A5
+CYP3A5*6,variant,CYP3A5*6,,,Homo sapiens,CYP3A5
+DRD1 -48G=,variant,DRD1 -48G=,,,Homo sapiens,DRD1
+DRD1 -48G>A,variant,DRD1 -48G>A,,,Homo sapiens,DRD1
+DRD2 -31-1781A=,variant,DRD2 -31-1781A=,,,Homo sapiens,DRD2
+DRD2 -31-1781A>G,variant,DRD2 -31-1781A>G,,,Homo sapiens,DRD2
+DRD2 724-353G=,variant,DRD2 724-353G=,,,Homo sapiens,DRD2
+DRD2 724-353G>T,variant,DRD2 724-353G>T,,,Homo sapiens,DRD2
+DRD2 811-83G=,variant,DRD2 811-83G=,,,Homo sapiens,DRD2
+DRD2 811-83G>T,variant,DRD2 811-83G>T,,,Homo sapiens,DRD2
+DRD3 25G=,variant,DRD3 25G=,,,Homo sapiens,DRD3
+DRD3 25G>A,variant,DRD3 25G>A,,,Homo sapiens,DRD3
+ESYT2 *443C=,variant,ESYT2 *443C=,,,Homo sapiens,ESYT2
+ESYT2 *443C>A,variant,ESYT2 *443C>A,,,Homo sapiens,ESYT2
+ETFDH 92C=,variant,ETFDH 92C=,,,Homo sapiens,ETFDH
+ETFDH 92C>T,variant,ETFDH 92C>T,,,Homo sapiens,ETFDH
+FAAH 196-2092A=,variant,FAAH 196-2092A=,,,Homo sapiens,FAAH
+FAAH 196-2092A>G,variant,FAAH 196-2092A>G,,,Homo sapiens,FAAH
+FAAH 196-2723T=,variant,FAAH 196-2723T=,,,Homo sapiens,FAAH
+FAAH 196-2723T>C,variant,FAAH 196-2723T>C,,,Homo sapiens,FAAH
+FAAH 385C=,variant,FAAH 385C=,,,Homo sapiens,FAAH
+FAAH 385C>A,variant,FAAH 385C>A,,,Homo sapiens,FAAH
+FARP2 779C=,variant,FARP2 779C=,,,Homo sapiens,FARP2
+FARP2 779C>A,variant,FARP2 779C>A,,,Homo sapiens,FARP2
+FARP2 779C>T,variant,FARP2 779C>T,,,Homo sapiens,FARP2
+GABRA2 -10-132G=,variant,GABRA2 -10-132G=,,,Homo sapiens,GABRA2
+GABRA2 -10-132G>C,variant,GABRA2 -10-132G>C,,,Homo sapiens,GABRA2
+GGH *145A=,variant,GGH *145A=,,,Homo sapiens,GGH
+GGH *145A>G,variant,GGH *145A>G,,,Homo sapiens,GGH
+HLA-B*51:01,variant,HLA-B*51:01,,,Homo sapiens,HLA-B
+HPS1 *272C=,variant,HPS1 *272C=,,,Homo sapiens,HPS1
+HPS1 *272C>T,variant,HPS1 *272C>T,,,Homo sapiens,HPS1
+HTT 8356G=,variant,HTT 8356G=,,,Homo sapiens,HTT
+HTT 8356G>A,variant,HTT 8356G>A,,,Homo sapiens,HTT
+HTT 8356G>T,variant,HTT 8356G>T,,,Homo sapiens,HTT
+IL1B 315C=,variant,IL1B 315C=,,,Homo sapiens,IL1B
+IL1B 315C>T,variant,IL1B 315C>T,,,Homo sapiens,IL1B
+IPCEF1 *2523G=,variant,IPCEF1 *2523G=,,,Homo sapiens,IPCEF1
+IPCEF1 *2523G>T,variant,IPCEF1 *2523G>T,,,Homo sapiens,IPCEF1
+IPCEF1 1104+1634G=,variant,IPCEF1 1104+1634G=,,,Homo sapiens,IPCEF1
+IPCEF1 1104+1634G>A,variant,IPCEF1 1104+1634G>A,,,Homo sapiens,IPCEF1
+KAT2B 1750-962C=,variant,KAT2B 1750-962C=,,,Homo sapiens,KAT2B
+KAT2B 1750-962C>A,variant,KAT2B 1750-962C>A,,,Homo sapiens,KAT2B
+KCNJ6 947-20376A=,variant,KCNJ6 947-20376A=,,,Homo sapiens,KCNJ6
+KCNJ6 947-20376A>G,variant,KCNJ6 947-20376A>G,,,Homo sapiens,KCNJ6
+MTHFR 665C=,variant,MTHFR 665C=,,,Homo sapiens,MTHFR
+MTHFR 665C>T,variant,MTHFR 665C>T,,,Homo sapiens,MTHFR
+MYD88 *1593A=,variant,MYD88 *1593A=,,,Homo sapiens,MYD88
+MYD88 *1593A>G,variant,MYD88 *1593A>G,,,Homo sapiens,MYD88
+NFIB *539G=,variant,NFIB *539G=,,,Homo sapiens,NFIB
+NFIB *539G>A,variant,NFIB *539G>A,,,Homo sapiens,NFIB
+OPCML 379+33487G=,variant,OPCML 379+33487G=,,,Homo sapiens,OPCML
+OPCML 379+33487G>A,variant,OPCML 379+33487G>A,,,Homo sapiens,OPCML
+OPRD1 227+6066C=,variant,OPRD1 227+6066C=,,,Homo sapiens,OPRD1
+OPRD1 227+6066C>T,variant,OPRD1 227+6066C>T,,,Homo sapiens,OPRD1
+OPRD1 228-10093A=,variant,OPRD1 228-10093A=,,,Homo sapiens,OPRD1
+OPRD1 228-10093A>G,variant,OPRD1 228-10093A>G,,,Homo sapiens,OPRD1
+OPRD1 921C=,variant,OPRD1 921C=,,,Homo sapiens,OPRD1
+OPRD1 921C>T,variant,OPRD1 921C>T,,,Homo sapiens,OPRD1
+OPRK1 257+3249G=,variant,OPRK1 257+3249G=,,,Homo sapiens,OPRK1
+OPRK1 257+3249G>A,variant,OPRK1 257+3249G>A,,,Homo sapiens,OPRK1
+OPRK1 258-4707A=,variant,OPRK1 258-4707A=,,,Homo sapiens,OPRK1
+OPRK1 258-4707A>G,variant,OPRK1 258-4707A>G,,,Homo sapiens,OPRK1
+OPRK1 36G=,variant,OPRK1 36G=,,,Homo sapiens,OPRK1
+OPRK1 36G>T,variant,OPRK1 36G>T,,,Homo sapiens,OPRK1
+OPRM1 1164+1839A=,variant,OPRM1 1164+1839A=,,,Homo sapiens,OPRM1
+OPRM1 1164+1839A>T,variant,OPRM1 1164+1839A>T,,,Homo sapiens,OPRM1
+OPRM1 1165-6584A=,variant,OPRM1 1165-6584A=,,,Homo sapiens,OPRM1
+OPRM1 1165-6584A>G,variant,OPRM1 1165-6584A>G,,,Homo sapiens,OPRM1
+OPRM1 118A=,variant,OPRM1 118A=,,,Homo sapiens,OPRM1
+OPRM1 118A>G,variant,OPRM1 118A>G,,,Homo sapiens,OPRM1
+OPRM1 17C=,variant,OPRM1 17C=,,,Homo sapiens,OPRM1
+OPRM1 17C>T,variant,OPRM1 17C>T,,,Homo sapiens,OPRM1
+OPRM1 290+1050C=,variant,OPRM1 290+1050C=,,,Homo sapiens,OPRM1
+OPRM1 290+1050C>T,variant,OPRM1 290+1050C>T,,,Homo sapiens,OPRM1
+OPRM1 290+14123C=,variant,OPRM1 290+14123C=,,,Homo sapiens,OPRM1
+OPRM1 290+14123C>A,variant,OPRM1 290+14123C>A,,,Homo sapiens,OPRM1
+OPRM1 290+18183G=,variant,OPRM1 290+18183G=,,,Homo sapiens,OPRM1
+OPRM1 290+18183G>A,variant,OPRM1 290+18183G>A,,,Homo sapiens,OPRM1
+OPRM1 290+21573A=,variant,OPRM1 290+21573A=,,,Homo sapiens,OPRM1
+OPRM1 290+21573A>G,variant,OPRM1 290+21573A>G,,,Homo sapiens,OPRM1
+OPRM1 291-20354C=,variant,OPRM1 291-20354C=,,,Homo sapiens,OPRM1
+OPRM1 291-20354C>T,variant,OPRM1 291-20354C>T,,,Homo sapiens,OPRM1
+OPRM1 291-6648A=,variant,OPRM1 291-6648A=,,,Homo sapiens,OPRM1
+OPRM1 291-6648A>G,variant,OPRM1 291-6648A>G,,,Homo sapiens,OPRM1
+OPRM1 541C=,variant,OPRM1 541C=,,,Homo sapiens,OPRM1
+OPRM1 541C>T,variant,OPRM1 541C>T,,,Homo sapiens,OPRM1
+OPRM1 575G=,variant,OPRM1 575G=,,,Homo sapiens,OPRM1
+OPRM1 575G>T,variant,OPRM1 575G>T,,,Homo sapiens,OPRM1
+P2RX7 294+263C=,variant,P2RX7 294+263C=,,,Homo sapiens,P2RX7
+P2RX7 294+263C>T,variant,P2RX7 294+263C>T,,,Homo sapiens,P2RX7
+PDIA2 1504C=,variant,PDIA2 1504C=,,,Homo sapiens,PDIA2
+PDIA2 1504C>T,variant,PDIA2 1504C>T,,,Homo sapiens,PDIA2
+PEBP4 -72G=,variant,PEBP4 -72G=,,,Homo sapiens,PEBP4
+PEBP4 -72G>A,variant,PEBP4 -72G>A,,,Homo sapiens,PEBP4
+PIGM 1095T=,variant,PIGM 1095T=,,,Homo sapiens,PIGM
+PIGM 1095T>A,variant,PIGM 1095T>A,,,Homo sapiens,PIGM
+POR 1499C=,variant,POR 1499C=,,,Homo sapiens,POR
+POR 1499C>T,variant,POR 1499C>T,,,Homo sapiens,POR
+PURA *2870T=,variant,PURA *2870T=,,,Homo sapiens,PURA
+PURA *2870T>A,variant,PURA *2870T>A,,,Homo sapiens,PURA
+RABGAP1 *1280C=,variant,RABGAP1 *1280C=,,,Homo sapiens,RABGAP1
+RABGAP1 *1280C>G,variant,RABGAP1 *1280C>G,,,Homo sapiens,RABGAP1
+RRP7A 262G=,variant,RRP7A 262G=,,,Homo sapiens,RRP7A
+RRP7A 262G>A,variant,RRP7A 262G>A,,,Homo sapiens,RRP7A
+RRP7A 262G>C,variant,RRP7A 262G>C,,,Homo sapiens,RRP7A
+SCN1A 3199G=,variant,SCN1A 3199G=,,,Homo sapiens,SCN1A
+SCN1A 3199G>A,variant,SCN1A 3199G>A,,,Homo sapiens,SCN1A
+SCN2A 56G=,variant,SCN2A 56G=,,,Homo sapiens,SCN2A
+SCN2A 56G>A,variant,SCN2A 56G>A,,,Homo sapiens,SCN2A
+SEPTIN3 2360-346G=,variant,SEPTIN3 2360-346G=,,,Homo sapiens,SEPTIN3
+SEPTIN3 2360-346G>A,variant,SEPTIN3 2360-346G>A,,,Homo sapiens,SEPTIN3
+SLC6A2 -51-131C=,variant,SLC6A2 -51-131C=,,,Homo sapiens,SLC6A2
+SLC6A2 -51-131C>T,variant,SLC6A2 -51-131C>T,,,Homo sapiens,SLC6A2
+SLC6A2 1022+381G=,variant,SLC6A2 1022+381G=,,,Homo sapiens,SLC6A2
+SLC6A2 1022+381G>A,variant,SLC6A2 1022+381G>A,,,Homo sapiens,SLC6A2
+SLC6A2 1287G=,variant,SLC6A2 1287G=,,,Homo sapiens,SLC6A2
+SLC6A2 1287G>A,variant,SLC6A2 1287G>A,,,Homo sapiens,SLC6A2
+SLC6A2 274+5876A=,variant,SLC6A2 274+5876A=,,,Homo sapiens,SLC6A2
+SLC6A2 274+5876A>G,variant,SLC6A2 274+5876A>G,,,Homo sapiens,SLC6A2
+SLC6A4 *463T=,variant,SLC6A4 *463T=,,,Homo sapiens,SLC6A4
+SLC6A4 *463T>G,variant,SLC6A4 *463T>G,,,Homo sapiens,SLC6A4
+SULT1A3 25C=,variant,SULT1A3 25C=,,,Homo sapiens,SULT1A3
+SULT1A3 25C>T,variant,SULT1A3 25C>T,,,Homo sapiens,SULT1A3
+SULT1A3 302C=,variant,SULT1A3 302C=,,,Homo sapiens,SULT1A3
+SULT1A3 302C>A,variant,SULT1A3 302C>A,,,Homo sapiens,SULT1A3
+SULT1A3 430C=,variant,SULT1A3 430C=,,,Homo sapiens,SULT1A3
+SULT1A3 430C>T,variant,SULT1A3 430C>T,,,Homo sapiens,SULT1A3
+SULT1A3 52G=,variant,SULT1A3 52G=,,,Homo sapiens,SULT1A3
+SULT1A3 52G>T,variant,SULT1A3 52G>T,,,Homo sapiens,SULT1A3
+SULT1A3 702G=,variant,SULT1A3 702G=,,,Homo sapiens,SULT1A3
+SULT1A3 702G>T,variant,SULT1A3 702G>T,,,Homo sapiens,SULT1A3
+SULT1A4 22T=,variant,SULT1A4 22T=,,,Homo sapiens,SULT1A4
+SULT1A4 22T>C,variant,SULT1A4 22T>C,,,Homo sapiens,SULT1A4
+SULT1A4 29C=,variant,SULT1A4 29C=,,,Homo sapiens,SULT1A4
+SULT1A4 29C>T,variant,SULT1A4 29C>T,,,Homo sapiens,SULT1A4
+SYT1 929-14002A=,variant,SYT1 929-14002A=,,,Homo sapiens,SYT1
+SYT1 929-14002A>G,variant,SYT1 929-14002A>G,,,Homo sapiens,SYT1
+TAOK3 1899+4273C=,variant,TAOK3 1899+4273C=,,,Homo sapiens,TAOK3
+TAOK3 1899+4273C>T,variant,TAOK3 1899+4273C>T,,,Homo sapiens,TAOK3
+TAOK3 2535+170A=,variant,TAOK3 2535+170A=,,,Homo sapiens,TAOK3
+TAOK3 2535+170A>G,variant,TAOK3 2535+170A>G,,,Homo sapiens,TAOK3
+TH 1334+127T=,variant,TH 1334+127T=,,,Homo sapiens,TH
+TH 1334+127T>C,variant,TH 1334+127T>C,,,Homo sapiens,TH
+TLR2 1350T=,variant,TLR2 1350T=,,,Homo sapiens,TLR2
+TLR2 1350T>C,variant,TLR2 1350T>C,,,Homo sapiens,TLR2
+TNFSF13 199G=,variant,TNFSF13 199G=,,,Homo sapiens,TNFSF13
+TNFSF13 199G>A,variant,TNFSF13 199G>A,,,Homo sapiens,TNFSF13
+TRIB3 251A=,variant,TRIB3 251A=,,,Homo sapiens,TRIB3
+TRIB3 251A>G,variant,TRIB3 251A>G,,,Homo sapiens,TRIB3
+UGT1A8 856-9697A=,variant,UGT1A8 856-9697A=,,,Homo sapiens,UGT1A8
+UGT1A8 856-9697A>G,variant,UGT1A8 856-9697A>G,,,Homo sapiens,UGT1A8
+UGT2B15 253T=,variant,UGT2B15 253T=,,,Homo sapiens,UGT2B15
+UGT2B15 253T>G,variant,UGT2B15 253T>G,,,Homo sapiens,UGT2B15
+UGT2B7 1003-1956A=,variant,UGT2B7 1003-1956A=,,,Homo sapiens,UGT2B7
+UGT2B7 1003-1956A>C,variant,UGT2B7 1003-1956A>C,,,Homo sapiens,UGT2B7
+UGT2B7 802T=,variant,UGT2B7 802T=,,,Homo sapiens,UGT2B7
+UGT2B7 802T>C,variant,UGT2B7 802T>C,,,Homo sapiens,UGT2B7
+VASN 1151A=,variant,VASN 1151A=,,,Homo sapiens,VASN
+VASN 1151A>C,variant,VASN 1151A>C,,,Homo sapiens,VASN
+VASN 1151A>T,variant,VASN 1151A>T,,,Homo sapiens,VASN
+VDR 1024+283G=,variant,VDR 1024+283G=,,,Homo sapiens,VDR
+VDR 1024+283G>A,variant,VDR 1024+283G>A,,,Homo sapiens,VDR
+WBP2NL 63-9658C=,variant,WBP2NL 63-9658C=,,,Homo sapiens,WBP2NL
+WBP2NL 63-9658C>G,variant,WBP2NL 63-9658C>G,,,Homo sapiens,WBP2NL
+ZDHHC7 *486A=,variant,ZDHHC7 *486A=,,,Homo sapiens,ZDHHC7
+ZDHHC7 *486A>G,variant,ZDHHC7 *486A>G,,,Homo sapiens,ZDHHC7
+ZNF134 136G=,variant,ZNF134 136G=,,,Homo sapiens,ZNF134
+ZNF134 136G>A,variant,ZNF134 136G>A,,,Homo sapiens,ZNF134
+ZNF134 136G>T,variant,ZNF134 136G>T,,,Homo sapiens,ZNF134
+ZNF211 -154A=,variant,ZNF211 -154A=,,,Homo sapiens,ZNF211
+ZNF211 -154A>C,variant,ZNF211 -154A>C,,,Homo sapiens,ZNF211
+ZNF211 -154A>G,variant,ZNF211 -154A>G,,,Homo sapiens,ZNF211
+ZNF565 563T=,variant,ZNF565 563T=,,,Homo sapiens,ZNF565
+ZNF565 563T>C,variant,ZNF565 563T>C,,,Homo sapiens,ZNF565
 MESH:D000142,adverse_outcome,"Acidosis, Respiratory",,,Homo sapiens,
 MESH:D001049,adverse_outcome,Apnea,,,Homo sapiens,
 MESH:D007040,adverse_outcome,Hypoventilation,,,Homo sapiens,

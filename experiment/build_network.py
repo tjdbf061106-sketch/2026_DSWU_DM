@@ -53,6 +53,11 @@ PRIMARY_SPECIES = "Homo sapiens"
 
 # 대상 AO. docs/analysis_decisions.md 참조.
 AO_PATTERN = re.compile(r"respirat|apnea|apnoea|hypoventil|asphyx", re.I)
+# 정신질환·인지 결과. build_s10_analysis.py 가 이것을 가져다 쓴다.
+# 두 곳에 각자 적어 두면 한쪽만 고쳐져 두 분석의 모집단이 달라진다.
+PSY_PATTERN = re.compile(r"depress|anxiet|psychos|psychot|schizo|bipolar|mood|suicid|"
+                         r"substance.related|substance.withdraw|drug.*depend|addict|"
+                         r"cogniti|memory|amnesia|delirium|hallucin|sleep|insomnia", re.I)
 
 # CTD 의 DirectEvidence 는 두 가지다. 반드시 분리한다.
 #   marker/mechanism : 물질이 그 질환의 표지자이거나 기전에 관여한다 -> 유해 결과
@@ -276,6 +281,58 @@ def main() -> int:
         ao_edges += 1
     dropped[f"CTD 호흡 질환 중 therapeutic(치료 목적) — 유해 결과가 아님"] = ao_dropped
 
+    # --- 간선 6: 물질 -> 정신질환. 교수자 파이프라인 12쪽이 정신질환을
+    # '노드로 추가해 공통 노드 수에 반영' 하라고 한다. 별도 분석으로 두면
+    # 부록이 되고 공통 노드 수에 들어가지 않는다. 호흡기 AO 와는 구분해
+    # 다른 node_type 으로 둔다. 둘을 한 숫자로 합치지 않는다.
+    psy_edges = 0
+    psy_dropped = 0
+    for r in ctd_dis:
+        if not PSY_PATTERN.search(r["disease_name"]):
+            continue
+        if r["direct_evidence"] != AO_EVIDENCE:
+            psy_dropped += 1
+            continue
+        edges.append({
+            "source": r["input_name"], "source_type": "substance",
+            "target": r["disease_id"], "target_type": "psychiatric_outcome",
+            "relation": "marker_or_mechanism",
+            "evidence_type": "db_recorded_qualitative", "line_style": "solid",
+            "value": "", "value_meaning": r["disease_name"],
+            "assay_species": "Homo sapiens", "protein_species": "",
+            "target_specificity": "yes", "target_type_raw": "MeSH disease",
+            "gene_symbol": "", "target_chembl_id": "",
+            "source_record_id": r["source_record_id"], "source_db": "CTD",
+            "source_url": r["source_url"], "accessed": r["accessed"]})
+        psy_edges += 1
+    dropped["CTD 정신질환 중 therapeutic(치료 목적) — 유해 결과가 아님"] = psy_dropped
+
+    # --- 간선 7: 물질 -> 변이(대립유전자). 파이프라인 12쪽의
+    # '변이 노드로 추가해 사람마다 달라지는 연결을 확인' 에 해당한다.
+    # 변이는 유전자가 아니다. CYP2D6 를 공유하는 것과 CYP2D6*4 를 공유하는
+    # 것은 다른 주장이므로 pk_gene 과 따로 센다.
+    var_edges = 0
+    for r in read(RAW / f"clinpgx_annotations_{STAMP}.csv"):
+        gene = (r.get("gene_symbol") or "").strip()
+        alleles = (r.get("alleles") or "").strip()
+        if not gene or not alleles:
+            continue
+        for al in sorted({a.strip() for a in alleles.split(";") if a.strip()}):
+            edges.append({
+                "source": r["input_name"], "source_type": "substance",
+                "target": al, "target_type": "variant",
+                "relation": "pharmacogenomic_annotation",
+                "evidence_type": "db_recorded_qualitative", "line_style": "solid",
+                "value": r.get("level_of_evidence", ""),
+                "value_meaning": r.get("annotation_types", ""),
+                "assay_species": "Homo sapiens", "protein_species": "",
+                "target_specificity": "yes", "target_type_raw": "allele",
+                "gene_symbol": gene, "target_chembl_id": "",
+                "source_record_id": r.get("source_record_id", ""),
+                "source_db": "ClinPGx", "source_url": r.get("source_url", ""),
+                "accessed": r.get("accessed", "")})
+            var_edges += 1
+
     # --- 노드 ---
     nodes: list[dict] = []
     subs = {e["source"] for e in edges if e["source_type"] == "substance"}
@@ -296,6 +353,18 @@ def main() -> int:
     for g in sorted(pkg):
         nodes.append({"node_id": g, "node_type": "pk_gene", "label": g,
                       "drug_class": "", "schedule": "", "species": "Homo sapiens", "is_pk": "yes"})
+    psys = {e["target"]: e["value_meaning"] for e in edges
+            if e["target_type"] == "psychiatric_outcome"}
+    for a, lab in sorted(psys.items()):
+        nodes.append({"node_id": a, "node_type": "psychiatric_outcome",
+                      "label": lab, "drug_class": "", "schedule": "",
+                      "species": "Homo sapiens", "is_pk": ""})
+    varis = {e["target"]: e["gene_symbol"] for e in edges
+             if e["target_type"] == "variant"}
+    for v, g in sorted(varis.items()):
+        nodes.append({"node_id": v, "node_type": "variant", "label": v,
+                      "drug_class": "", "schedule": "",
+                      "species": "Homo sapiens", "is_pk": g})
     aos = {e["target"]: e["value_meaning"] for e in edges if e["target_type"] == "adverse_outcome"}
     for a, lab in sorted(aos.items()):
         nodes.append({"node_id": a, "node_type": "adverse_outcome", "label": lab,
@@ -309,13 +378,19 @@ def main() -> int:
 
     def collect(human_only: bool):
         """물질별로 닿는 노드를 층별로 모은다. 층을 섞지 않는다."""
-        spec, grp, pw, pk, ao = (defaultdict(set) for _ in range(5))
+        spec, grp, pw, pk, ao, psy, var = (defaultdict(set) for _ in range(7))
         for e in edges:
             if e["source_type"] != "substance":
                 continue
             s = e["source"]
             if e["target_type"] == "adverse_outcome":
                 ao[s].add(e["target"])
+                continue
+            if e["target_type"] == "psychiatric_outcome":
+                psy[s].add(e["target"])
+                continue
+            if e["target_type"] == "variant":
+                var[s].add(e["target"])
                 continue
             if e["target_type"] == "pk_gene":
                 pk[s].add(e["target"])
@@ -332,16 +407,18 @@ def main() -> int:
             else:
                 grp[s].add(g)
             pw[s] |= p2w.get(e["target"], set())
-        return spec, grp, pw, pk, ao
+        return spec, grp, pw, pk, ao, psy, var
 
     rows: list[dict] = []
     for scope, human_only in (("human_only", True), ("all_species", False)):
-        spec, grp, pw, pk, ao = collect(human_only)
-        subs_all = sorted(set(spec) | set(grp) | set(pk) | set(ao))
+        spec, grp, pw, pk, ao, psy, var = collect(human_only)
+        subs_all = sorted(set(spec) | set(grp) | set(pk) | set(ao)
+                          | set(psy) | set(var))
         for a, b in itertools.combinations(subs_all, 2):
             ss, sg = spec[a] & spec[b], grp[a] & grp[b]
             sp, sk, sa = pw[a] & pw[b], pk[a] & pk[b], ao[a] & ao[b]
-            if not (ss or sg or sp or sk or sa):
+            sy, sv = psy[a] & psy[b], var[a] & var[b]
+            if not (ss or sg or sp or sk or sa or sy or sv):
                 continue
             rows.append({
                 "scope": scope, "substance_a": a, "substance_b": b,
@@ -355,6 +432,12 @@ def main() -> int:
                 # 같은 유해 결과로 수렴하는가. 표적을 공유하지 않아도 여기서 만날 수 있다.
                 "shared_adverse_outcomes": len(sa),
                 "shared_ao_list": ";".join(sorted(sa)),
+                # 정신질환은 호흡기 유해결과와 다른 질문이므로 따로 센다
+                "shared_psychiatric": len(sy),
+                "shared_psychiatric_list": ";".join(sorted(sy)),
+                # 변이 공유는 유전자 공유보다 강한 주장이다 (같은 대립유전자)
+                "shared_variants": len(sv),
+                "shared_variant_list": ";".join(sorted(sv)),
                 "shared_specific_list": ";".join(sorted(ss)),
                 "shared_group_list": ";".join(sorted(sg)),
                 "shared_pk_list": ";".join(sorted(sk)),
