@@ -40,7 +40,7 @@
 | S7 근거표 작성 | `experiment/results/evidence_table.csv` | S6 | ✅ **8,836행.** 관측 8,611 / 추론 225. 필수 열 누락 0행 |
 | S8 네트워크 분석 | `experiment/results/pair_scores.csv` | S6 | ✅ 사람 기준 240쌍. 특정/묶음 표적 분리해 계수 |
 | S9 시각화 | `experiment/figures/*.png` | S8 | ✅ 그림 3장 (네트워크·히트맵·근거량). 범례 포함 |
-| S10 추가 분석 | 정신질환·개인차 결과표 1개 + 그림 1개씩 | CTD, ClinicalTrials.gov, ClinPGx | 없으면 "없음"도 근거로 기록 |
+| S10 추가 분석 | `s10_psychiatric.csv`(338행) · `s10_pharmacogenomics.csv`(209행) · fig4 · fig5 | CTD, ClinPGx | ✅ 완료. therapeutic 117행 분리 기록 |
 | S11 스킬 완성 | `skill/` 전체 | S7–S10 | 필수 내용 5가지가 스킬만으로 나오는가 |
 | S12 보고서 생성 | `report/final_report.docx` | Solar Pro 4 + `skill/` | 영문 20쪽 이하 |
 | S13 재현 시험 | `docs/reproduction_test.md` 기록 | GitHub 링크 | 결론이 비슷하게 재현 |

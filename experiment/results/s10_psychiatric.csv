@@ -1,0 +1,339 @@
+﻿input_name,drug_class,disease_name,disease_id,direct_evidence,pubmed_ids,source_url,accessed,evidence_type
+ALPRAZOLAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,3358644,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,9467187,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Anxiety Disorders,MESH:D001008,marker/mechanism,16143734|2307974|2335496|8666573,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Anxiety Disorders,MESH:D001008,marker/mechanism,12388988,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Anxiety Disorders,MESH:D001008,marker/mechanism,12561965,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Bipolar Disorder,MESH:D001714,marker/mechanism,3358644|3680608|3818553|8887708,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Cognition Disorders,MESH:D003072,marker/mechanism,11815692,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Delirium,MESH:D003693,marker/mechanism,11815692|1863727|6141159|9617514,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Depressive Disorder,MESH:D003866,marker/mechanism,2764184|3358644|3578580|7802851|8666573,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Hallucinations,MESH:D006212,marker/mechanism,12923827|2397358,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,14644903|7802851,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,12388988,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Psychotic Disorders,MESH:D011618,marker/mechanism,2300914|2307974,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Sleep Wake Disorders,MESH:D012893,marker/mechanism,2307974|2335496,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Substance-Related Disorders,MESH:D019966,marker/mechanism,3258735,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,12525317|12701671|14644903|1559372|1742638|1863727|2300914|2307974|2335496|2397358|3806075|3826428|6141159|9617514,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,2637682,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+ALPRAZOLAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,9884109,https://ctdbase.org/detail.go?type=chem&acc=D000525&view=disease,2026-12-15,db_recorded
+AMINEPTINE,other,Substance-Related Disorders,MESH:D019966,marker/mechanism,2260032|2265603|2534534,https://ctdbase.org/detail.go?type=chem&acc=C011597&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,15101214|15311730|7760256|7799533,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,11862369,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,15836913|20638943,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Bipolar Disorder,MESH:D001714,marker/mechanism,17512948,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,10088133|10356632|10882838|15731293|16160707|9449023|9649970,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,15820231,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,17299502|21211109,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,15101214|16631296|4105344|8472089,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,12211093|12842308,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Hallucinations,MESH:D006212,marker/mechanism,7193730,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Hallucinations,MESH:D006212,marker/mechanism,6052903|9294377,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Hallucinations,MESH:D006212,marker/mechanism,6417669,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,16160707|16195133|9449023|9649970,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,11862369,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,18762914,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,7193730,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,10914291|11552236|15369211|15633070|15764424|16858942|19160215|20193724|2310846|4812699|5459137|6052903|6771813|8485428|9889603,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,11165225,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,10683413,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Psychotic Disorders,MESH:D011618,marker/mechanism,15858833,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Psychotic Disorders,MESH:D011618,marker/mechanism,8717341,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Schizophrenia,MESH:D012559,marker/mechanism,24739405,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Schizophrenia,MESH:D012559,marker/mechanism,14613675,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Sleep Wake Disorders,MESH:D012893,marker/mechanism,9294377,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,10611609,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,19996296,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,2482105,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,23791835,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,16471094|16631296|8472089|9543652,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+AMFETAMINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10744342|11140337,https://ctdbase.org/detail.go?type=chem&acc=D000661&view=disease,2026-12-15,db_recorded
+BROMAZEPAM,benzodiazepine,Delirium,MESH:D003693,marker/mechanism,6113557,https://ctdbase.org/detail.go?type=chem&acc=D001960&view=disease,2026-12-15,db_recorded
+BROMAZEPAM,benzodiazepine,Depressive Disorder,MESH:D003866,marker/mechanism,2764184,https://ctdbase.org/detail.go?type=chem&acc=D001960&view=disease,2026-12-15,db_recorded
+BROMAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,6113557,https://ctdbase.org/detail.go?type=chem&acc=D001960&view=disease,2026-12-15,db_recorded
+CARISOPRODOL,sedative_other,Amnesia,MESH:D000647,marker/mechanism,18792430,https://ctdbase.org/detail.go?type=chem&acc=D002328&view=disease,2026-12-15,db_recorded
+CARISOPRODOL,sedative_other,Substance-Related Disorders,MESH:D019966,marker/mechanism,15086035|18792430|8438828,https://ctdbase.org/detail.go?type=chem&acc=D002328&view=disease,2026-12-15,db_recorded
+CARISOPRODOL,sedative_other,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,12622352,https://ctdbase.org/detail.go?type=chem&acc=D002328&view=disease,2026-12-15,db_recorded
+CLOBAZAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,9579909,https://ctdbase.org/detail.go?type=chem&acc=D000078306&view=disease,2026-12-15,db_recorded
+CLONAZEPAM,benzodiazepine,Bipolar Disorder,MESH:D001714,marker/mechanism,1949970|9727730,https://ctdbase.org/detail.go?type=chem&acc=D002998&view=disease,2026-12-15,db_recorded
+CLONAZEPAM,benzodiazepine,Hallucinations,MESH:D006212,marker/mechanism,7057171,https://ctdbase.org/detail.go?type=chem&acc=D002998&view=disease,2026-12-15,db_recorded
+CLONAZEPAM,benzodiazepine,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,20220444|7057171,https://ctdbase.org/detail.go?type=chem&acc=D002998&view=disease,2026-12-15,db_recorded
+CLONAZEPAM,benzodiazepine,"Sleep Apnea, Obstructive",MESH:D020181,marker/mechanism,10646174,https://ctdbase.org/detail.go?type=chem&acc=D002998&view=disease,2026-12-15,db_recorded
+CLONAZEPAM,benzodiazepine,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,1949970,https://ctdbase.org/detail.go?type=chem&acc=D002998&view=disease,2026-12-15,db_recorded
+CLONAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,3080762,https://ctdbase.org/detail.go?type=chem&acc=D002998&view=disease,2026-12-15,db_recorded
+CLONAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,19567771|2502386|2508139|2730383|2883903|3170494|7894837|8243361,https://ctdbase.org/detail.go?type=chem&acc=D002998&view=disease,2026-12-15,db_recorded
+CLONAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,3435838,https://ctdbase.org/detail.go?type=chem&acc=D002998&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,16597571|17150310|17405756|19653786|3963255|7555128|7663321|8514313|9543646,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,1584846|18083142|18690112,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,12409990|12445702|15338105|17064759|18045627|18502317|19830839|20226229|20412821|20459657|21108959|2770423|7796157|8021807,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Bipolar Disorder,MESH:D001714,marker/mechanism,1486093|1816700,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,10395167|10440013|10826040|10881254|11831501|15095563|15161895|15517061|15561451|15903150|15956868|15970730|16019965|16320435|17196732|17299505|17582746|17650535|17765877|18161649|18555537|18571546|18,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,18096561,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,19901826,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,10959532|11711247|18305460|19513699|7623735,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Delirium,MESH:D003693,marker/mechanism,11284850|12064476|16033719|19785904|2590695|7555128|8074116|8134208|8768172|8988571,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,10484960|10815846|11906804|12726795|15805324|15925122|1821227|19263559|20736014|7555128|8407743,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,12691787|18045627|20226229,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Hallucinations,MESH:D006212,marker/mechanism,11054142|15894433|17196067|1752853|18393050|1880755,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,10699225|10989779|12220044|17450963|17453830|18605824|19037812|19578729|19699795|24015828|7796719|9581634|9892260,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,16414242|19932146,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,11574943|11711247|15451042|17609932|18033234|18266554|18590801|20477932,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Mood Disorders,MESH:D019964,marker/mechanism,10365197|12505801|17445519|7884020,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,10914291|11331147|1224190|12411264|1486093|15725428|15763743|15764424|15894433|1752853|1816700|18199307|7177254|7313740|7718680|9645173,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Psychotic Disorders,MESH:D011618,marker/mechanism,16048728|16134406|17314673|7555128,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Schizophrenia,MESH:D012559,marker/mechanism,7718680,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Sleep Deprivation,MESH:D012892,marker/mechanism,18855824,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,15925122,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Sleep Wake Disorders,MESH:D012893,marker/mechanism,10609968|15672273|1595633|17361073|19099117|19379771|19653786|20080983|6625009|8835189,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,12425888|15805324|2070623|3044045|3537786|3953405|4061303|9181711,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,9668407,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,12062567|12122080,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,26888056,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10023610|10657535|10812287|10873923|10989779|11316375|11417946|11817766|11850056|12042199|12062775|12425888|15010698|15091306|15223093|17081954|17122286|17276626|17314673|1749406|17513029|17765877|193,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,12721372|17652583,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,14622900,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10880685|11032893|11072100|11270508|11275000|11449260|12363403|12377391|12409990|12511956|12574402|12716959|12931970|15355331|15856078|15866561|15941493|15950784|16005579|16138316|16184376|17161392|17,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,26803499,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+COCAINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,9742166,https://ctdbase.org/detail.go?type=chem&acc=D003042&view=disease,2026-12-15,db_recorded
+CODEINE,opioid,Delirium,MESH:D003693,marker/mechanism,15857733,https://ctdbase.org/detail.go?type=chem&acc=D003061&view=disease,2026-12-15,db_recorded
+CODEINE,opioid,Depressive Disorder,MESH:D003866,marker/mechanism,10440467,https://ctdbase.org/detail.go?type=chem&acc=D003061&view=disease,2026-12-15,db_recorded
+CODEINE,opioid,Sleep Apnea Syndromes,MESH:D012891,marker/mechanism,17564651,https://ctdbase.org/detail.go?type=chem&acc=D003061&view=disease,2026-12-15,db_recorded
+CODEINE,opioid,Substance-Related Disorders,MESH:D019966,marker/mechanism,10440467|1473547,https://ctdbase.org/detail.go?type=chem&acc=D003061&view=disease,2026-12-15,db_recorded
+CODEINE,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,1473547|2057015|3233593,https://ctdbase.org/detail.go?type=chem&acc=D003061&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,18474395,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,12783153|18195452,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,11478934,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Bipolar Disorder,MESH:D001714,marker/mechanism,6725221|7724716,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Bipolar Disorder,MESH:D001714,marker/mechanism,16460767|19939866|21281661|2163063,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,17035931,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,4562464,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,11862349|6781010,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Hallucinations,MESH:D006212,marker/mechanism,6834023,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,6834023,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,3501597|3933028|4562464|6134661,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,45537,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Psychotic Disorders,MESH:D011618,marker/mechanism,6802100,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Sleep Deprivation,MESH:D012892,marker/mechanism,17484308,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Sleep Deprivation,MESH:D012892,marker/mechanism,5938424,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,4562464|7202238|9310521|9455325,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Sleep Wake Disorders,MESH:D012893,marker/mechanism,6950128,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,6848027,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,7824548,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,18315457,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXAMFETAMINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,15765258,https://ctdbase.org/detail.go?type=chem&acc=D003913&view=disease,2026-12-15,db_recorded
+DEXTROPROPOXYPHENE,opioid,Substance-Related Disorders,MESH:D019966,marker/mechanism,6167247,https://ctdbase.org/detail.go?type=chem&acc=D011431&view=disease,2026-12-15,db_recorded
+DEXTROPROPOXYPHENE,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,3804694,https://ctdbase.org/detail.go?type=chem&acc=D011431&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,1053647|1286497|16237384|2619791|2979684|3120485|4458762|4528957|4569819|5096877|5105102|5429665|5440529|5485133|5540791|5645756|5791061|6108778|7229637|7862843|9725758,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,18814488,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,11778459|15120462|15671690|16579738|16755009|16860552|17196405|17343883|2900011|3362958|7473164|8762467,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,14975695|17917427|20600432|7566520|9521815,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,"Amnesia, Anterograde",MESH:D020324,marker/mechanism,3300755|3799835,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,"Amnesia, Anterograde",MESH:D020324,marker/mechanism,18193203|18585439|20882408,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,"Amnesia, Anterograde",MESH:D020324,marker/mechanism,2090955,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,"Amnesia, Retrograde",MESH:D000648,marker/mechanism,10377715,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Anxiety Disorders,MESH:D001008,marker/mechanism,12818372,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Cognition Disorders,MESH:D003072,marker/mechanism,15738630|2025471|5095411,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Delirium,MESH:D003693,marker/mechanism,2807502|4182518|559431|6962677,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Depressive Disorder,MESH:D003866,marker/mechanism,2870641|4638724|4851053|6130065|6941708,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Hallucinations,MESH:D006212,marker/mechanism,6941708|6962677,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,2025471|2508161|4638724|6387529|7122662,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,17209454,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Mood Disorders,MESH:D019964,marker/mechanism,5095411,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,103443|14746425|6941708,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,4638724|6941708,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Substance-Related Disorders,MESH:D019966,marker/mechanism,14665804|3153710|3234245|5536046,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,1946580,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,103443|1821239|2268841|2603456|3731304|3746332|3924275|6111632|6963915|7139456|7899256|8433409|8826545|993650,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,16226742|18466897|2871173|6809488|7862907|7901790|8095551|8938660|9570443|9754883,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,1523281,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10973513|1771225|19939879|3093182|9644553,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+DIAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,9586852,https://ctdbase.org/detail.go?type=chem&acc=D003975&view=disease,2026-12-15,db_recorded
+FENTANYL,opioid,Amnesia,MESH:D000647,marker/mechanism,5131458,https://ctdbase.org/detail.go?type=chem&acc=D005283&view=disease,2026-12-15,db_recorded
+FENTANYL,opioid,Cognition Disorders,MESH:D003072,marker/mechanism,18761243|6838742,https://ctdbase.org/detail.go?type=chem&acc=D005283&view=disease,2026-12-15,db_recorded
+FENTANYL,opioid,Delirium,MESH:D003693,marker/mechanism,11303498|12911367|1443681|18222628|18757161|21112467|7416527|7574070,https://ctdbase.org/detail.go?type=chem&acc=D005283&view=disease,2026-12-15,db_recorded
+FENTANYL,opioid,Hallucinations,MESH:D006212,marker/mechanism,9060031,https://ctdbase.org/detail.go?type=chem&acc=D005283&view=disease,2026-12-15,db_recorded
+FENTANYL,opioid,Psychotic Disorders,MESH:D011618,marker/mechanism,18486797,https://ctdbase.org/detail.go?type=chem&acc=D005283&view=disease,2026-12-15,db_recorded
+FENTANYL,opioid,Substance-Related Disorders,MESH:D019966,marker/mechanism,9695458,https://ctdbase.org/detail.go?type=chem&acc=D005283&view=disease,2026-12-15,db_recorded
+FENTANYL,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,11765307|12659598|12793936|15298249|15861929|16634729|20005913|8570440,https://ctdbase.org/detail.go?type=chem&acc=D005283&view=disease,2026-12-15,db_recorded
+FENTANYL,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,11779671|6625240,https://ctdbase.org/detail.go?type=chem&acc=D005283&view=disease,2026-12-15,db_recorded
+FLUNITRAZEPAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,34412|6108778|7093,https://ctdbase.org/detail.go?type=chem&acc=D005445&view=disease,2026-12-15,db_recorded
+FLUNITRAZEPAM,benzodiazepine,"Amnesia, Anterograde",MESH:D020324,marker/mechanism,12108561|14550609|16087387,https://ctdbase.org/detail.go?type=chem&acc=D005445&view=disease,2026-12-15,db_recorded
+FLUNITRAZEPAM,benzodiazepine,Sleep Wake Disorders,MESH:D012893,marker/mechanism,15298663|430730,https://ctdbase.org/detail.go?type=chem&acc=D005445&view=disease,2026-12-15,db_recorded
+FLUNITRAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,1946580,https://ctdbase.org/detail.go?type=chem&acc=D005445&view=disease,2026-12-15,db_recorded
+FLUNITRAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10706979|430730|8773293,https://ctdbase.org/detail.go?type=chem&acc=D005445&view=disease,2026-12-15,db_recorded
+FLUNITRAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,1327709|3241876,https://ctdbase.org/detail.go?type=chem&acc=D005445&view=disease,2026-12-15,db_recorded
+FLUNITRAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10690749,https://ctdbase.org/detail.go?type=chem&acc=D005445&view=disease,2026-12-15,db_recorded
+GLUTETHIMIDE,sedative_other,Hallucinations,MESH:D006212,marker/mechanism,5709841,https://ctdbase.org/detail.go?type=chem&acc=D005984&view=disease,2026-12-15,db_recorded
+GLUTETHIMIDE,sedative_other,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,3348460|6822484,https://ctdbase.org/detail.go?type=chem&acc=D005984&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,11468032|19025|1934919|1974070|22339|3607717|4040158|4042082|4589716|6108778|6120058|6141161,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,"Amnesia, Anterograde",MESH:D020324,marker/mechanism,11960|2195602|3980452|4156481|6643396|9838,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Anxiety Disorders,MESH:D001008,marker/mechanism,10933337|1592843,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Bipolar Disorder,MESH:D001714,marker/mechanism,3680608,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Cognition Disorders,MESH:D003072,marker/mechanism,15451046|20887370,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Delirium,MESH:D003693,marker/mechanism,12609649|16394685|18073360|18460520|21184391|241267|3360819|8646274,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Depressive Disorder,MESH:D003866,marker/mechanism,2870641,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Hallucinations,MESH:D006212,marker/mechanism,3963345|8882268,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Major Depressive Disorder,MESH:D003865,marker/mechanism,2764184,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,3960963,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Substance-Related Disorders,MESH:D019966,marker/mechanism,3932642,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Substance-Related Disorders,MESH:D019966,marker/mechanism,12552220|3234245,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Substance-Related Disorders,MESH:D019966,marker/mechanism,10744342|11526976|8707372,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,6809488,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10706979|11700998|1544008|1678830|16956088|2525581|3194652|3448444|3571942|3690487|3960963|6131080|6465357|6617072|8422095|8773293|9063046,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+LORAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10225031|10744342|11526976|8707372,https://ctdbase.org/detail.go?type=chem&acc=D008140&view=disease,2026-12-15,db_recorded
+MAZINDOL,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,363631|6496806,https://ctdbase.org/detail.go?type=chem&acc=D008454&view=disease,2026-12-15,db_recorded
+MAZINDOL,stimulant,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,363631,https://ctdbase.org/detail.go?type=chem&acc=D008454&view=disease,2026-12-15,db_recorded
+MEPROBAMATE,sedative_other,Amnesia,MESH:D000647,marker/mechanism,2900011,https://ctdbase.org/detail.go?type=chem&acc=D008620&view=disease,2026-12-15,db_recorded
+MEPROBAMATE,sedative_other,Sleep Wake Disorders,MESH:D012893,marker/mechanism,17033575,https://ctdbase.org/detail.go?type=chem&acc=D008620&view=disease,2026-12-15,db_recorded
+MEPROBAMATE,sedative_other,Substance-Related Disorders,MESH:D019966,marker/mechanism,18792430|8438828,https://ctdbase.org/detail.go?type=chem&acc=D008620&view=disease,2026-12-15,db_recorded
+MEPROBAMATE,sedative_other,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,5092569|5714910|5714911,https://ctdbase.org/detail.go?type=chem&acc=D008620&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Amnesia,MESH:D000647,marker/mechanism,106402,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,33647392,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Bipolar Disorder,MESH:D001714,marker/mechanism,16816217|20298736|3771504,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,3018047,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,17544718|19116174,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,7807070,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Hallucinations,MESH:D006212,marker/mechanism,15326264|16816217|17667474|19011457|19502578|20097145|20648469|3880287|5025527|5109429|7263866,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,17544718|19116174,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,16816217|7807070,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Sleep Bruxism,MESH:D020186,marker/mechanism,18928420,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,14595084|15319017|15843773|16768642|19745210|2196520|5109429|6132628|8502509|9100429,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Sleep Wake Disorders,MESH:D012893,marker/mechanism,15381895|17028508,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,15056504|15370936|15829645|17202559,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,15908830|760559,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+METHYLPHENIDATE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,20557282,https://ctdbase.org/detail.go?type=chem&acc=D008774&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,11092773|12762176|12845417|14616644|15596721|16006177|16423438|16546038|1803833|1811430|19733366|2021203|2223335|2619791|2979684|3112263|3800022|8235775|8373576|8668567|9054704,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,15698896,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,"Amnesia, Anterograde",MESH:D020324,marker/mechanism,12790253|14604717|14642292|15290003|16866739|17694911|17697220|2502317|3092849|3105566|3300755,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,"Amnesia, Retrograde",MESH:D000648,marker/mechanism,10036895,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Cognition Disorders,MESH:D003072,marker/mechanism,12496752|15552071|17697220|2116156,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Cognition Disorders,MESH:D003072,marker/mechanism,37330271,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Delirium,MESH:D003693,marker/mechanism,17175823|7978604,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Delirium,MESH:D003693,marker/mechanism,37330271,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Hallucinations,MESH:D006212,marker/mechanism,18095969|18716494|2800580,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,9357875,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,12574416,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,2800580,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Psychotic Disorders,MESH:D011618,marker/mechanism,18486797,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Sleepiness,MESH:D000077260,marker/mechanism,34265354,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MIDAZOLAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10583354|15298249|15714323|17373722|1996748|2728505|2920569|7775702|7841736|8347907|8570440,https://ctdbase.org/detail.go?type=chem&acc=D008874&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Amnesia,MESH:D000647,marker/mechanism,11350863|15306205|16174677|16631214|16753898|16893575|16946625|17638127|18086480|19770639,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Amnesia,MESH:D000647,marker/mechanism,15913802|16319519|17565710|18316071|18440834|20226816|20875463|21130846|21194259|24309294,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Anxiety Disorders,MESH:D001008,marker/mechanism,17507919,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Bipolar Disorder,MESH:D001714,marker/mechanism,13688671|4402472,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Cognition Disorders,MESH:D003072,marker/mechanism,12351285|15893155|16971632|7644248|8686825,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Cognition Disorders,MESH:D003072,marker/mechanism,14750654,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Delirium,MESH:D003693,marker/mechanism,10853216|15857733|16043013|19786862|8803381,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Hallucinations,MESH:D006212,marker/mechanism,12535471|15857731|15954974|20062554|2886842|2889016|2902362|4073432|4832250|6107628|6176094,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Memory Disorders,MESH:D008569,marker/mechanism,12351285,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Memory Disorders,MESH:D008569,marker/mechanism,16598705,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,959325,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,8250329,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,"Sleep Apnea, Central",MESH:D020182,marker/mechanism,2334618,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,"Sleep Apnea, Obstructive",MESH:D020181,marker/mechanism,2334618,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Sleep Deprivation,MESH:D012892,marker/mechanism,9620513,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Sleep Wake Disorders,MESH:D012893,marker/mechanism,10559705,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Substance-Related Disorders,MESH:D019966,marker/mechanism,12552220|15893155|9384844,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Substance-Related Disorders,MESH:D019966,marker/mechanism,12721372|16210775|16473939|18176854|24756886,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Substance-Related Disorders,MESH:D019966,marker/mechanism,15245499,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,11829123|988178,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,1487626|16598705|18042887|19418264|21270789|3136361|9495411,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,26937020|3720824|6794076,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10323593|10448923|10495006|10867961|11027224|11274713|11359533|11404432|11413242|11483380|11817512|11849821|11880531|12065195|12065198|12154229|12220967|12351280|12567959|12921910|1327709|14598306|147,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+MORPHINE,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,10096766|10330710|10680585|10910860|10921076|11090647|11274701|11429366|11498714|12062589|12098584|12175466|12427855|12431775|12911621|14532913|15083563|15164157|1528400|1533339|15380837|15541421|1556,https://ctdbase.org/detail.go?type=chem&acc=D009020&view=disease,2026-12-15,db_recorded
+NITRAZEPAM,benzodiazepine,Cognition Disorders,MESH:D003072,marker/mechanism,4653884,https://ctdbase.org/detail.go?type=chem&acc=D009567&view=disease,2026-12-15,db_recorded
+NITRAZEPAM,benzodiazepine,Delirium,MESH:D003693,marker/mechanism,2902678,https://ctdbase.org/detail.go?type=chem&acc=D009567&view=disease,2026-12-15,db_recorded
+NITRAZEPAM,benzodiazepine,Hallucinations,MESH:D006212,marker/mechanism,2902678,https://ctdbase.org/detail.go?type=chem&acc=D009567&view=disease,2026-12-15,db_recorded
+NITRAZEPAM,benzodiazepine,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,9014234,https://ctdbase.org/detail.go?type=chem&acc=D009567&view=disease,2026-12-15,db_recorded
+NITRAZEPAM,benzodiazepine,Sleep Wake Disorders,MESH:D012893,marker/mechanism,430730,https://ctdbase.org/detail.go?type=chem&acc=D009567&view=disease,2026-12-15,db_recorded
+NITRAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,1737083|2877254|2902678|430730,https://ctdbase.org/detail.go?type=chem&acc=D009567&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,15101214|15225472|16128720|16510488|16574716|18524499|20673888,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,15225472|15561451|16128720|16155817|16191672|16425060|16510488|16574712|17082969|17960556|19263559,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,17035931,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Delirium,MESH:D003693,marker/mechanism,1346952,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,14533132|15101214|16510488|16574716|18187532|19263559|24114426|24190587,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Major Depressive Disorder,MESH:D003865,marker/mechanism,17853269,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,11600108|14533139|14870950|15668817|16272186|16510488|16574711|16574713|17082969|18512857|18661256|19631624|20521322|24015828|24595967,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,18582864,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Mood Disorders,MESH:D019964,marker/mechanism,16128720|16174668|19878141,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,17853269|20688801,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,19874164,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Sleep Wake Disorders,MESH:D012893,marker/mechanism,19928391|24595967,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Substance-Related Disorders,MESH:D019966,marker/mechanism,24015828|24114426|24190587,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+MDMA,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,17853269,https://ctdbase.org/detail.go?type=chem&acc=D018817&view=disease,2026-12-15,db_recorded
+OXAZEPAM,benzodiazepine,Anxiety Disorders,MESH:D001008,marker/mechanism,7769598,https://ctdbase.org/detail.go?type=chem&acc=D010076&view=disease,2026-12-15,db_recorded
+OXAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,3365642|6418370|6806585|6810073|6871816|7132871,https://ctdbase.org/detail.go?type=chem&acc=D010076&view=disease,2026-12-15,db_recorded
+OXYCODONE,opioid,Cognition Disorders,MESH:D003072,marker/mechanism,19729346,https://ctdbase.org/detail.go?type=chem&acc=D010098&view=disease,2026-12-15,db_recorded
+OXYCODONE,opioid,Delirium,MESH:D003693,marker/mechanism,19838028,https://ctdbase.org/detail.go?type=chem&acc=D010098&view=disease,2026-12-15,db_recorded
+OXYCODONE,opioid,Hallucinations,MESH:D006212,marker/mechanism,11210406|12837679|15859444,https://ctdbase.org/detail.go?type=chem&acc=D010098&view=disease,2026-12-15,db_recorded
+OXYCODONE,opioid,Memory Disorders,MESH:D008569,marker/mechanism,19729346,https://ctdbase.org/detail.go?type=chem&acc=D010098&view=disease,2026-12-15,db_recorded
+OXYCODONE,opioid,Substance-Related Disorders,MESH:D019966,marker/mechanism,12203209|26377394,https://ctdbase.org/detail.go?type=chem&acc=D010098&view=disease,2026-12-15,db_recorded
+OXYCODONE,opioid,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,16669750|20440598,https://ctdbase.org/detail.go?type=chem&acc=D010098&view=disease,2026-12-15,db_recorded
+PEMOLINE,stimulant,Bipolar Disorder,MESH:D001714,marker/mechanism,6796134,https://ctdbase.org/detail.go?type=chem&acc=D010389&view=disease,2026-12-15,db_recorded
+PEMOLINE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,6630594,https://ctdbase.org/detail.go?type=chem&acc=D010389&view=disease,2026-12-15,db_recorded
+PEMOLINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,4021028,https://ctdbase.org/detail.go?type=chem&acc=D010389&view=disease,2026-12-15,db_recorded
+PEMOLINE,stimulant,"Schizophrenia, Paranoid",MESH:D012563,marker/mechanism,4021028,https://ctdbase.org/detail.go?type=chem&acc=D010389&view=disease,2026-12-15,db_recorded
+PEMOLINE,stimulant,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,6630594|6796134,https://ctdbase.org/detail.go?type=chem&acc=D010389&view=disease,2026-12-15,db_recorded
+PEMOLINE,stimulant,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,3971647,https://ctdbase.org/detail.go?type=chem&acc=D010389&view=disease,2026-12-15,db_recorded
+PENTOBARBITAL,barbiturate,Amnesia,MESH:D000647,marker/mechanism,1616457,https://ctdbase.org/detail.go?type=chem&acc=D010424&view=disease,2026-12-15,db_recorded
+PENTOBARBITAL,barbiturate,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,6683313,https://ctdbase.org/detail.go?type=chem&acc=D010424&view=disease,2026-12-15,db_recorded
+PENTOBARBITAL,barbiturate,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,8433409,https://ctdbase.org/detail.go?type=chem&acc=D010424&view=disease,2026-12-15,db_recorded
+PENTOBARBITAL,barbiturate,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,11529278|7862907|9754883,https://ctdbase.org/detail.go?type=chem&acc=D010424&view=disease,2026-12-15,db_recorded
+PHENCYCLIDINE,dissociative,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,18720672|6112883|7795658|9179395,https://ctdbase.org/detail.go?type=chem&acc=D010622&view=disease,2026-12-15,db_recorded
+PHENCYCLIDINE,dissociative,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,10840127,https://ctdbase.org/detail.go?type=chem&acc=D010622&view=disease,2026-12-15,db_recorded
+PHENCYCLIDINE,dissociative,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,12680739,https://ctdbase.org/detail.go?type=chem&acc=D010622&view=disease,2026-12-15,db_recorded
+PHENCYCLIDINE,dissociative,Schizophrenia,MESH:D012559,marker/mechanism,29037473,https://ctdbase.org/detail.go?type=chem&acc=D010622&view=disease,2026-12-15,db_recorded
+PHENCYCLIDINE,dissociative,Schizophrenia,MESH:D012559,marker/mechanism,20659557|28648819,https://ctdbase.org/detail.go?type=chem&acc=D010622&view=disease,2026-12-15,db_recorded
+PHENCYCLIDINE,dissociative,Schizophrenia,MESH:D012559,marker/mechanism,10840127,https://ctdbase.org/detail.go?type=chem&acc=D010622&view=disease,2026-12-15,db_recorded
+PHENCYCLIDINE,dissociative,Schizophrenia,MESH:D012559,marker/mechanism,18751516,https://ctdbase.org/detail.go?type=chem&acc=D010622&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Cognition Disorders,MESH:D003072,marker/mechanism,18760938|19398681|19507301|2492459|381616|4836373|8652013,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Cognition Disorders,MESH:D003072,marker/mechanism,20667451,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Depressive Disorder,MESH:D003866,marker/mechanism,17987732|2339032,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Memory Disorders,MESH:D008569,marker/mechanism,381616|8652013,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Memory Disorders,MESH:D008569,marker/mechanism,15521558|8080250,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,"Sleep Apnea, Obstructive",MESH:D020181,marker/mechanism,11022396,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Sleep Wake Disorders,MESH:D012893,marker/mechanism,381616,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,18676160|3426170|3665395,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,2560590|3395463,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENOBARBITAL,barbiturate,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,2721568,https://ctdbase.org/detail.go?type=chem&acc=D010634&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,Anxiety Disorders,MESH:D001008,marker/mechanism,9829290,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,Bipolar Disorder,MESH:D001714,marker/mechanism,9714271|9829290,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,Cognition Disorders,MESH:D003072,marker/mechanism,9829290,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,Depressive Disorder,MESH:D003866,marker/mechanism,9829290,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,Hallucinations,MESH:D006212,marker/mechanism,9829290,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,Memory Disorders,MESH:D008569,marker/mechanism,9829290,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,2346853|9509692|9829290,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,Schizophrenia,MESH:D012559,marker/mechanism,9509692,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+PHENTERMINE,stimulant,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,9829290,https://ctdbase.org/detail.go?type=chem&acc=D010645&view=disease,2026-12-15,db_recorded
+TEMAZEPAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,1929688,https://ctdbase.org/detail.go?type=chem&acc=D013693&view=disease,2026-12-15,db_recorded
+TEMAZEPAM,benzodiazepine,Hallucinations,MESH:D006212,marker/mechanism,17038091|1929688,https://ctdbase.org/detail.go?type=chem&acc=D013693&view=disease,2026-12-15,db_recorded
+TEMAZEPAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,2884682,https://ctdbase.org/detail.go?type=chem&acc=D013693&view=disease,2026-12-15,db_recorded
+TEMAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,2015735,https://ctdbase.org/detail.go?type=chem&acc=D013693&view=disease,2026-12-15,db_recorded
+TEMAZEPAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,16226742,https://ctdbase.org/detail.go?type=chem&acc=D013693&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,10029963|1672921|1929688|2892212|8091361,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Amnesia,MESH:D000647,marker/mechanism,2900011,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,"Amnesia, Anterograde",MESH:D020324,marker/mechanism,1392807|1642627|2661672|2895761|3612069|3686146,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,"Amnesia, Transient Global",MESH:D020236,marker/mechanism,1301517|3613025,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Anxiety Disorders,MESH:D001008,marker/mechanism,1392807|4073326|6121606,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Bipolar Disorder,MESH:D001714,marker/mechanism,3693336,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Cognition Disorders,MESH:D003072,marker/mechanism,2892212,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Delirium,MESH:D003693,marker/mechanism,3686146,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Hallucinations,MESH:D006212,marker/mechanism,15859444|1929688|2902678|4042860,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Memory Disorders,MESH:D008569,marker/mechanism,27489535,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,9014234,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Sleep Initiation and Maintenance Disorders,MESH:D007319,marker/mechanism,9099463,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Sleep Wake Disorders,MESH:D012893,marker/mechanism,1770156|2712085|430730,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,6809488,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,11697572|1770156|2015735|2355105|2889721|2892212|2902678|3306380|3558332|4073326|430730|6121606|7901174|8428895|8773293|9099463,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,16088250,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+TRIAZOLAM,benzodiazepine,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,1523281,https://ctdbase.org/detail.go?type=chem&acc=D014229&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,Amnesia,MESH:D000647,marker/mechanism,17026779|8840378,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,Amnesia,MESH:D000647,marker/mechanism,15698896,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,Cognition Disorders,MESH:D003072,marker/mechanism,17225476,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,Delirium,MESH:D003693,marker/mechanism,7485639,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,Hallucinations,MESH:D006212,marker/mechanism,14677799|15027567|15066092|17026779|7485639,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,"Psychoses, Substance-Induced",MESH:D011605,marker/mechanism,7786333,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,REM Sleep Behavior Disorder,MESH:D020187,marker/mechanism,19395429,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,Substance-Related Disorders,MESH:D019966,marker/mechanism,10627964,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,11154097|16950552|7786333,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
+ZOLPIDEM,sedative_other,Substance Withdrawal Syndrome,MESH:D013375,marker/mechanism,9754883,https://ctdbase.org/detail.go?type=chem&acc=D000077334&view=disease,2026-12-15,db_recorded
