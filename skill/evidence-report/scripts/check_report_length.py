@@ -16,6 +16,34 @@ MAX_PAGES = 20
 BODY_PT = 11
 
 
+def word_page_count(path):
+    """Word 가 설치돼 있으면 실제 쪽 수를 센다.
+
+    어림식(단어/450 + 표*0.35 + 그림*0.4)은 16쪽이라고 했는데 Word 로
+    연 실제 쪽 수는 19쪽이었다. 그림 높이는 가로세로비에 따라 다르고
+    표는 쪽 경계에서 잘리며 여백이 생긴다. 어림으로는 맞출 수 없다.
+    제출 조건이 쪽 수이므로 셀 수 있으면 세어야 한다.
+    Word 가 없는 환경에서는 None 을 돌려주고 어림값을 쓴다.
+    """
+    import subprocess
+    ps = (
+        "$ErrorActionPreference='Stop';"
+        "try{$w=New-Object -ComObject Word.Application;"
+        "$w.Visible=$false;$w.DisplayAlerts=0;"
+        f"$d=$w.Documents.Open('{path}',$false,$true);"
+        "Write-Output $d.ComputeStatistics(2);"
+        "Write-Output $d.ComputeStatistics(0);"
+        "$d.Close($false);$w.Quit()}catch{Write-Output 'NA'}"
+    )
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive",
+                              "-Command", ps], capture_output=True, text=True,
+                             timeout=180).stdout.split()
+        return (int(out[0]), int(out[1])) if out and out[0].isdigit() else None
+    except Exception:
+        return None
+
+
 def check_docx(path):
     """docx 는 쪽 수가 파일에 없다. 쪽 수는 Word 가 열 때 정해진다.
     그래서 단어 수로 어림잡고, 글꼴 크기는 직접 읽는다."""
@@ -43,10 +71,14 @@ def check_docx(path):
     except KeyError:
         pass
 
+    exact = word_page_count(str(pathlib.Path(path).resolve()))
     return {
-        "words": words, "paragraphs": len(paras), "tables": tables,
-        "images": images, "est_pages": est_pages, "font_sizes": sorted(sizes),
-        "pages_exact": None,
+        "words": exact[1] if exact else words,
+        "paragraphs": len(paras), "tables": tables,
+        "images": images,
+        "est_pages": exact[0] if exact else est_pages,
+        "font_sizes": sorted(sizes),
+        "pages_exact": exact[0] if exact else None,
     }
 
 

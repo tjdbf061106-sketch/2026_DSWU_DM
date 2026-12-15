@@ -127,6 +127,33 @@ def check_overclaim(problems, notes):
                     f"{raw.strip()[:110]}")
 
 
+def check_report_paths(problems, notes):
+    """보고서가 적은 저장소 경로가 실제로 있는가.
+
+    모델이 experiment/results/coverage_table.csv 라고 적은 적이 있다.
+    실제 파일은 s12_data_coverage.csv 다. 없는 파일을 근거로 가리키면
+    재현하려는 사람이 막힌다. 조용히 틀리는 종류라 검사로 막는다.
+    """
+    md = ROOT / "report" / "final_report.md"
+    if not md.exists():
+        return
+    text = md.read_text(encoding="utf-8")
+    pat = re.compile(r"(?:experiment|data|docs|scripts|skill)/"
+                     r"[A-Za-z0-9_./-]+\.(?:csv|json|png|md|py)")
+    seen, missing = set(), []
+    for m in pat.finditer(text):
+        q = m.group(0)
+        if q in seen:
+            continue
+        seen.add(q)
+        if not (ROOT / q).exists():
+            missing.append(q)
+    for q in missing:
+        problems.append(f"보고서가 없는 파일을 가리킨다: {q}")
+    if seen and not missing:
+        notes.append(f"보고서가 가리킨 저장소 경로 {len(seen)}개 모두 존재한다.")
+
+
 def main():
     problems = []
     notes = []
@@ -213,6 +240,7 @@ def main():
 
     # 10. 근거 없는 최상급·인과 단정 표현
     check_overclaim(problems, notes)
+    check_report_paths(problems, notes)
 
     for n in notes:
         print("  ", n)
