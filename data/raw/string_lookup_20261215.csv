@@ -1,0 +1,19 @@
+﻿query,string_id,preferred_name,taxon,annotation,exact_match
+OPRM1,9606.ENSP00000394624,OPRM1,9606,"Mu-type opioid receptor; Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, ",yes
+GABRA1,9606.ENSP00000393097,GABRA1,9606,"Gamma-aminobutyric acid receptor subunit alpha-1; Ligand-gated chloride channel which is a component of the heteropentameric receptor for GABA, the major inhibi",yes
+GABRA2,9606.ENSP00000427603,GABRA2,9606,"Gamma-aminobutyric acid receptor subunit alpha-2; Ligand-gated chloride channel which is a component of the heteropentameric receptor for GABA, the major inhibi",yes
+GABRA3,9606.ENSP00000359337,GABRA3,9606,"Gamma-aminobutyric acid receptor subunit alpha-3; GABA, the major inhibitory neurotransmitter in the vertebrate brain, mediates neuronal inhibition by binding t",yes
+GABRA5,9606.ENSP00000382953,GABRA5,9606,"Gamma-aminobutyric acid receptor subunit alpha-5; GABA, the major inhibitory neurotransmitter in the vertebrate brain, mediates neuronal inhibition by binding t",yes
+GABRB3,9606.ENSP00000308725,GABRB3,9606,"Gamma-aminobutyric acid receptor subunit beta-3; Ligand-gated chloride channel which is a component of the heteropentameric receptor for GABA, the major inhibit",yes
+GABRG2,9606.ENSP00000410732,GABRG2,9606,"Gamma-aminobutyric acid receptor subunit gamma-2; Ligand-gated chloride channel which is a component of the heteropentameric receptor for GABA, the major inhibi",yes
+OPRD1,9606.ENSP00000234961,OPRD1,9606,Delta-type opioid receptor; G-protein coupled receptor that functions as receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding c,yes
+SLC6A2,9606.ENSP00000219833,SLC6A2,9606,Sodium-dependent noradrenaline transporter; Amine transporter. Terminates the action of noradrenaline by its high affinity sodium-dependent reuptake into presyn,yes
+SLC6A3,9606.ENSP00000270349,SLC6A3,9606,Sodium-dependent dopamine transporter; Amine transporter. Terminates the action of dopamine by its high affinity sodium-dependent reuptake into presynaptic term,yes
+ADRA2A,9606.ENSP00000280155,ADRA2A,9606,Alpha-2A adrenergic receptor; Alpha-2 adrenergic receptors mediate the catecholamine- induced inhibition of adenylate cyclase through the action of G proteins. ,yes
+ADRB1,9606.ENSP00000358301,ADRB1,9606,Beta-1 adrenergic receptor; Beta-adrenergic receptors mediate the catecholamine-induced activation of adenylate cyclase through the action of G proteins. This r,yes
+DRD4,9606.ENSP00000176183,DRD4,9606,"D(4) dopamine receptor; Dopamine receptor responsible for neuronal signaling in the mesolimbic system of the brain, an area of the brain that regulates emotion ",yes
+GABRB1,9606.ENSP00000295454,GABRB1,9606,"Gamma-aminobutyric acid receptor subunit beta-1; Component of the heteropentameric receptor for GABA, the major inhibitory neurotransmitter in the vertebrate br",yes
+GABRB2,9606.ENSP00000274547,GABRB2,9606,"Gamma-aminobutyric acid receptor subunit beta-2; Ligand-gated chloride channel which is a component of the heteropentameric receptor for GABA, the major inhibit",yes
+KCNH2,9606.ENSP00000262186,KCNH2,9606,Potassium voltage-gated channel subfamily H member 2; Pore-forming (alpha) subunit of voltage-gated inwardly rectifying potassium channel. Channel properties ar,yes
+SIGMAR1,9606.ENSP00000277010,SIGMAR1,9606,Sigma non-opioid intracellular receptor 1; Functions in lipid transport from the endoplasmic reticulum and is involved in a wide array of cellular functions pro,yes
+SLC6A4,9606.ENSP00000261707,SLC6A4,9606,Sodium-dependent serotonin transporter; Serotonin transporter whose primary function in the central nervous system involves the regulation of serotonergic signa,yes
