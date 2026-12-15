@@ -1,38 +1,156 @@
 # 재현 시험 기록
 
-채점자는 깨끗한 폴더에서 **GitHub 링크만** 코딩 에이전트에 전달합니다. 제출 전에 같은 조건으로 직접 시험합니다.
+채점자는 깨끗한 폴더에서 **GitHub 링크만** 코딩 에이전트에 전달합니다.
+제출 전에 같은 조건으로 직접 시험했습니다.
 
-## 절차
+---
 
-1. 새 폴더에서 에이전트를 연다. 로컬 작업 기록을 전달하지 않는다.
-2. 저장소 링크와 아래 지시만 준다.
-   > "이 저장소의 스킬을 읽고 영문 보고서를 작성하라. 근거를 추적할 수 없는 결과는 추가하지 마라."
-3. 생성된 보고서를 원본과 아래 기준으로 대조한다.
-4. 달라지면 **결과 문장이 아니라 `skill/`의 프롬프트·코드를 고쳐** 다시 생성한다.
+## 1회차 — 2026-12-15
 
-## 판정 기준
-
-| 기준 | 확인 | 결과 |
-|---|---|---|
-| 후보 조합 | 같은 조합이거나 비슷한 순위인가 | ⬜ |
-| 근거 방향 | 지지·반례가 비슷한가 | ⬜ |
-| 핵심 결론 | 상호작용 판단이 비슷한가 | ⬜ |
-| 필수 내용 | 5가지가 빠짐없이 있는가 | ⬜ |
-| 분량 | 20쪽 이하인가 | ⬜ |
-
-## 기록할 것
+### 조건
 
 | 항목 | 값 |
 |---|---|
-| 시험 날짜 | |
-| 사용한 에이전트 / 모델 버전 | |
-| 전달한 프롬프트 전문 | |
-| 생성 결과 파일 | |
-| 원본과 달랐던 점 | |
-| `skill/`에 반영한 수정 | |
+| 방법 | GitHub 에서 새로 `git clone` (로컬 작업 폴더를 쓰지 않음) |
+| 대상 커밋 | `5ebf3fc` → 수정 후 `b5da50a` 로 재시험 |
+| 환경 | Python 3.10.11 · Windows 11 · `requirements.txt` 고정 판본 |
+| 실행 | `experiment/` 분석 5단계 전부 |
+
+수집 단계(`scripts/01`~`07`)는 외부 DB 를 호출하므로 재실행하지 않았습니다.
+수집 결과는 `data/raw/` 에 커밋돼 있어 분석은 **오프라인으로 재현됩니다.**
+
+### 결과: 드러난 문제 3건
+
+#### (1) 생성기가 영문 열을 날린다 — 보고서에 한글이 돌아옴
+
+`build_run_metadata.py` 가 `mapping_audit.csv` 를 다시 만들면서 `stage_en` ·
+`reason_en` · `join_key_en` 을 지웠습니다. 영문 열을 CSV 에 직접 써 넣었을 뿐
+**생성기를 고치지 않았기** 때문입니다.
+
+채점자가 파이프라인을 재실행한 뒤 보고서를 재생성하면 2·3절에 한글이
+돌아옵니다. 생성기가 영문을 함께 내보내도록 고쳤습니다.
+
+#### (2) 그림 2장이 비결정적
+
+같은 데이터로 두 번 그려도 다른 그림이 나왔습니다.
+
+| 그림 | 차이 | 원인 |
+|---|---:|---|
+| `fig1_target_network.png` | 픽셀 5.8% | `subs` · `genes` 가 **집합**인데 그대로 순회하며 노드를 넣었다. 삽입 순서가 `PYTHONHASHSEED` 에 따라 매번 달라지고, `spring_layout` 은 노드 순서대로 초기 좌표를 뽑으므로 `seed=7` 을 줘도 배치가 바뀐다 |
+| `fig3_evidence_counts.png` | 크기까지 변함 | 근거 수가 같은 물질들의 정렬 순서가 집합 순회에 좌우됐다 |
+
+`seed` 를 고정했다고 재현되는 것이 아닙니다. **집합을 순회하는 모든 지점**을
+정렬해야 합니다. 고친 뒤 5장 전부 연속 실행 차이 **0.000%** 입니다.
+
+#### (3) fig1 부제가 사실과 달랐다
+
+부제에 "GABA-A 소단위가 한 덩어리, 오피오이드 수용체·SIGMAR1·모노아민
+수송체가 다른 덩어리" 라고 **손으로 적혀** 있었습니다. CTD·ClinPGx 를 통합한
+뒤 두 덩어리는 **하나로 합쳐졌는데** 문장만 남아 있었습니다.
+
+연결고리는 **CYP 효소**입니다. CYP3A4 가 Midazolam 과 Codeine·Oxycodone
+사이에 놓여 있습니다. 이는 보고서의 핵심 주장(표적을 공유하지 않는 두 계열이
+대사효소로 이어진다)을 **그림으로 뒷받침**합니다.
+
+부제를 데이터에서 계산하도록 바꿨습니다: *"All substances fall in one connected
+component. 15 proteins are shared across drug classes (e.g. CYP2B6, CYP2C19,
+CYP2C9, CYP2D6)"*.
+
+### 수정 후 재시험
+
+`b5da50a` 를 새로 클론해 분석 5단계를 재실행했습니다.
+
+```
+build_network          OK      evidence_table.csv    바이트 동일
+build_evidence_table   OK      pair_scores.csv       바이트 동일
+build_s10_analysis     OK      nodes.csv / edges.csv 바이트 동일
+make_figures           OK      그림 5장              바이트 동일
+build_run_metadata     OK      mapping_audit.csv     바이트 동일
+```
+
+**다른 파일: `run_metadata.json` 한 개.** 차이는 `git_commit` 한 줄뿐입니다.
+메타데이터가 자기를 만든 커밋 해시를 기록하는데, 그 해시를 담은 커밋이 자기
+해시를 미리 알 수는 없습니다. **구조적으로 불가피한 차이**이며 분석 결과와
+무관합니다.
+
+### 판정
+
+| 기준 | 확인 | 결과 |
+|---|---|---|
+| 후보 조합 | 같은 조합·같은 순위인가 | **통과** — `pair_scores.csv` 바이트 동일 |
+| 근거 방향 | 지지·반례가 같은가 | **통과** — `evidence_table.csv` 8,836행 바이트 동일 |
+| 핵심 결론 | 상호작용 판단이 같은가 | **통과** — 표적 비공유 수렴 쌍 48개 동일 |
+| 필수 내용 | 6가지가 빠짐없이 있는가 | **통과** — 아래 대응표 |
+| 분량 | 20쪽 이하인가 | **통과** — 약 10.7쪽 |
+| 그림 | 다시 그려도 같은가 | **통과** — 5장 모두 0.000% |
+
+### 자동 점검
+
+깨끗한 클론에서 셋 다 통과합니다.
+
+```
+python scripts/check_repo.py                                 저장소 일관성
+python skill/evidence-report/scripts/check_provenance.py     근거 출처
+python skill/evidence-report/scripts/check_report_length.py  제출 조건
+```
+
+`check_repo.py` 는 스킬이 가리키는 경로 49개를 전부 대조합니다. 스킬 문서는
+실행되지 않아 틀려도 조용하기 때문입니다. 실제로 이 점검이 없던 때
+`mapping_audit.csv` · `run_metadata.json` · `configs/project.local.yaml`
+세 파일이 **없는데도 스킬이 읽으라고 지시하고** 있었습니다.
+
+---
+
+## 보고서 필수 내용 대응표
+
+| # | 필수 내용 | 보고서 위치 | 근거 파일 |
+|---:|---|---|---|
+| 1 | 사용한 DB 에서 추출한 정보 | §2 Databases used | `data/sources_manifest.csv` (13행) |
+| 2 | 서로 다른 데이터를 연결한 방법 | §3 Linking method + Figure 1 | `experiment/results/mapping_audit.csv` (9단계) |
+| 3 | 최종 조합과 상호작용이 높다고 본 이유 | §4 Results | `experiment/results/pair_scores.csv` |
+| 4 | DB 밖 논문·공신력 기관 자료 | §9 References | `data/literature_refs.csv` (12편, 저자·연도·DOI) |
+| 5 | 시도·실수·배운 점·개선 결과 | §7 Attempts | `experiment/attempt_log.md` (58항목 중 8개 선별) |
+| 6 | 영문 · 20쪽 이하 | 전체 | 한글 0자 · 약 10.7쪽 |
+
+추가 점수 항목도 수행했습니다: 정신질환 연관성 §5, 개인별 차이 §6.
+
+---
+
+## 재현 절차
+
+```bash
+git clone https://github.com/tjdbf061106-sketch/2026_DSWU_DM.git
+cd 2026_DSWU_DM
+python -m venv .venv && .venv\Scripts\pip install -r requirements.txt
+
+python experiment/build_network.py
+python experiment/build_evidence_table.py
+python experiment/build_s10_analysis.py
+python experiment/make_figures.py
+python experiment/build_run_metadata.py
+
+python scripts/check_repo.py
+python skill/evidence-report/scripts/check_provenance.py
+```
+
+보고서를 다시 생성하려면 `BAZE_API_KEY` 를 `.env` 에 넣고
+`python report/build_report.py` 를 실행합니다. `.env` 는 커밋하지 않으므로
+클론에는 없습니다. 절차는 `report/generation_log.md`.
+
+---
+
+## 남은 한계
+
+- **수집 단계는 재현 시험에 포함하지 않았습니다.** 외부 DB 가 바뀌면 결과도
+  바뀝니다. 접근일과 판본을 `data/sources_manifest.csv` 에 기록해 두었습니다.
+- **다른 에이전트로는 시험하지 못했습니다.** 스킬이 가리키는 파일이 모두
+  존재하고 점검 스크립트가 도는 것까지 확인했지만, 다른 모델이 같은 결론에
+  이르는지는 확인하지 못했습니다.
+- `ETHINAMATE` (CHEMBL1576) 는 ChEMBL 장애 때 수집하지 못한 그대로입니다.
 
 ## 회차 기록
 
-| 회차 | 날짜 | 결과 | skill 수정 내용 |
+| 회차 | 날짜 | 결과 | 수정 내용 |
 |---:|---|---|---|
-| 1 | | | |
+| 1 | 2026-12-15 | 문제 3건 | 생성기 영문 열 · 그림 비결정성 2건 · 낡은 부제 |
+| 1 재시험 | 2026-12-15 | **통과** | `git_commit` 외 전부 바이트 동일 |

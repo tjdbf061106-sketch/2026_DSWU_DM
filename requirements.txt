@@ -1,18 +1,27 @@
-# 재현 실행에 실제로 사용한 패키지만 남긴다.
-# 환경이 확정되면 == 로 버전을 고정한다.
+# 재현 실행에 실제로 사용한 패키지와 판본.
+# Python 3.10.11 / Windows 11. 2026-12-15 재현 시험에서 이 조합으로 확인했다.
+#
+#   python -m venv .venv
+#   .venv\Scripts\pip install -r requirements.txt
+#
+# 판본을 고정한 이유: numpy 2.x 와 matplotlib 3.10 은 정렬·렌더링 동작이
+# 이전 판본과 달라 그림이 바이트 단위로 재현되지 않는다.
 
 # 수집
-requests
-beautifulsoup4
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.2.1
 
 # 분석
-pandas
-numpy
-networkx
-PyYAML
+pandas==2.3.3
+numpy==2.2.6
+networkx==3.4.2
+PyYAML==6.0.4
+openpyxl==3.1.5
 
 # 시각화
-matplotlib
+matplotlib==3.10.9
+pillow==12.3.0
 
-# 보고서 생성 (report/build_report.py)
-python-docx
+# 보고서 생성 (report/build_report.py, report/md_to_docx.py)
+python-docx==1.2.0
