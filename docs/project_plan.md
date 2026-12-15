@@ -36,10 +36,10 @@
 | S3 AOP 역추적 | `data/raw/aopwiki_*.csv` | AOP-Wiki | 🔶 **보조 역할로 축소.** 호흡 억제 AOP 가 존재하지 않음을 확인했고 그 공백 자체를 결과로 기록 (`05_fetch_aopwiki.py`) |
 | S4 물질 중심 수집 | `data/raw/chembl_*.csv` | PubChem, ChEMBL, CTD | 🔶 ChEMBL 활성 1,811건·기전 37건 완료. 표적→UniProt 매핑은 ChEMBL 장애로 대기 |
 | S5 질환 중심 수집 | `data/disease/*.csv` | CTD, Open Targets, ClinicalTrials.gov 등 | 신경·정신질환 관련 유전자·단백질 확보 |
-| S6 식별자 정규화 | `experiment/results/nodes.csv`, `edges.csv` | S3–S5 | 동의어 충돌·종 불일치·중복 처리 규칙 기록 |
+| S6 식별자 정규화 | `experiment/results/nodes.csv`, `edges.csv` | S4 | ✅ 노드 502 / 간선 3,703. UniProt 매핑 유무로 단백질 판정 |
 | S7 근거표 작성 | `experiment/results/evidence_table.csv` | S6 | 1행 = 1주장. [`evidence_table_spec.md`](evidence_table_spec.md) 준수 |
-| S8 네트워크 분석 | `experiment/results/pair_scores.csv` | S7 | 물질쌍별 공통 노드 수·지지·반례 |
-| S9 시각화 | `experiment/figures/*.png` | S7–S8 | matplotlib, 실선/점선 구분, 범례 포함 |
+| S8 네트워크 분석 | `experiment/results/pair_scores.csv` | S6 | ✅ 사람 기준 240쌍. 특정/묶음 표적 분리해 계수 |
+| S9 시각화 | `experiment/figures/*.png` | S8 | ✅ 그림 3장 (네트워크·히트맵·근거량). 범례 포함 |
 | S10 추가 분석 | 정신질환·개인차 결과표 1개 + 그림 1개씩 | CTD, ClinicalTrials.gov, ClinPGx | 없으면 "없음"도 근거로 기록 |
 | S11 스킬 완성 | `skill/` 전체 | S7–S10 | 필수 내용 5가지가 스킬만으로 나오는가 |
 | S12 보고서 생성 | `report/final_report.docx` | Solar Pro 4 + `skill/` | 영문 20쪽 이하 |
