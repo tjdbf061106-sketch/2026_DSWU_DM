@@ -1,0 +1,503 @@
+﻿node_id,node_type,label,drug_class,schedule,species,is_pk
+ALPRAZOLAM,substance,ALPRAZOLAM,benzodiazepine,Schedule IV,,
+AMFETAMINE,substance,AMFETAMINE,stimulant,Schedule II,,
+AMINEPTINE,substance,AMINEPTINE,other,Schedule II,,
+BROMAZEPAM,substance,BROMAZEPAM,benzodiazepine,Schedule IV,,
+BUTALBITAL,substance,BUTALBITAL,barbiturate,Schedule III,,
+CLOBAZAM,substance,CLOBAZAM,benzodiazepine,Schedule IV,,
+CLONAZEPAM,substance,CLONAZEPAM,benzodiazepine,Schedule IV,,
+COCAINE,substance,COCAINE,stimulant,Schedule I,,
+CODEINE,substance,CODEINE,opioid,Schedule II,,
+DEXAMFETAMINE,substance,DEXAMFETAMINE,stimulant,Schedule II,,
+DEXTROPROPOXYPHENE,substance,DEXTROPROPOXYPHENE,opioid,Schedule II,,
+DIAZEPAM,substance,DIAZEPAM,benzodiazepine,Schedule IV,,
+ESTAZOLAM,substance,ESTAZOLAM,benzodiazepine,Schedule IV,,
+FENTANYL,substance,FENTANYL,opioid,Schedule I,,
+FLUNITRAZEPAM,substance,FLUNITRAZEPAM,benzodiazepine,Schedule III,,
+GLUTETHIMIDE,substance,GLUTETHIMIDE,sedative_other,Schedule III,,
+HALAZEPAM,substance,HALAZEPAM,benzodiazepine,Schedule IV,,
+LORAZEPAM,substance,LORAZEPAM,benzodiazepine,Schedule IV,,
+MAZINDOL,substance,MAZINDOL,stimulant,Schedule IV,,
+MDMA,substance,MDMA,stimulant,Schedule I,,
+MEPROBAMATE,substance,MEPROBAMATE,sedative_other,Schedule IV,,
+METHAQUALONE,substance,METHAQUALONE,sedative_other,Schedule II,,
+METHYLPHENIDATE,substance,METHYLPHENIDATE,stimulant,Schedule II,,
+METHYPRYLON,substance,METHYPRYLON,sedative_other,Schedule IV,,
+MIDAZOLAM,substance,MIDAZOLAM,benzodiazepine,Schedule IV,,
+MORPHINE,substance,MORPHINE,opioid,Schedule I,,
+NITRAZEPAM,substance,NITRAZEPAM,benzodiazepine,Schedule IV,,
+OXAZEPAM,substance,OXAZEPAM,benzodiazepine,Schedule IV,,
+OXYCODONE,substance,OXYCODONE,opioid,Schedule I,,
+PEMOLINE,substance,PEMOLINE,stimulant,Schedule IV,,
+PENTOBARBITAL,substance,PENTOBARBITAL,barbiturate,Schedule III,,
+PHENCYCLIDINE,substance,PHENCYCLIDINE,dissociative,Schedule II,,
+PHENTERMINE,substance,PHENTERMINE,stimulant,Schedule IV,,
+TEMAZEPAM,substance,TEMAZEPAM,benzodiazepine,Schedule IV,,
+TRIAZOLAM,substance,TRIAZOLAM,benzodiazepine,Schedule IV,,
+ZOLPIDEM,substance,ZOLPIDEM,sedative_other,Schedule IV,,
+A2AMW3,protein,Gabre,,,Mus musculus (Mouse),no
+A3QJX7,protein,oprd1a,,,Danio rerio (Zebrafish) (Brachydanio rerio),no
+B2RXH2,protein,KDM4E,,,Homo sapiens (Human),no
+B3DH72,protein,oprd1b,,,Danio rerio (Zebrafish) (Brachydanio rerio),no
+B8JHS2,protein,oprm1,,,Danio rerio (Zebrafish) (Brachydanio rerio),no
+O00255,protein,MEN1,,,Homo sapiens (Human),no
+O00591,protein,GABRP,,,Homo sapiens (Human),no
+O09028,protein,Gabrp,,,Rattus norvegicus (Rat),no
+O14764,protein,GABRD,,,Homo sapiens (Human),no
+O15245,protein,SLC22A1,,,Homo sapiens (Human),yes
+O15399,protein,GRIN2D,,,Homo sapiens (Human),no
+O42275,protein,ache,,,Electrophorus electricus (Electric eel) (Gymnotus electricus),no
+O55192,protein,Slc6a2,,,Mus musculus (Mouse),no
+O60391,protein,GRIN3B,,,Homo sapiens (Human),no
+O60840,protein,CACNA1F,,,Homo sapiens (Human),no
+O60885,protein,BRD4,,,Homo sapiens (Human),no
+O75469,protein,NR1I2,,,Homo sapiens (Human),yes
+O88446,protein,Slc22a3,,,Rattus norvegicus (Rat),yes
+O95342,protein,ABCB11,,,Homo sapiens (Human),yes
+P00352,protein,ALDH1A1,,,Homo sapiens (Human),no
+P02545,protein,LMNA,,,Homo sapiens (Human),no
+P02692,protein,Fabp1,,,Rattus norvegicus (Rat),no
+P02710,protein,CHRNA1,,,Tetronarce californica (Pacific electric ray) (Torpedo californica),no
+P02768,protein,ALB,,,Homo sapiens (Human),no
+P02770,protein,Alb,,,Rattus norvegicus (Rat),no
+P04774,protein,Scn1a,,,Rattus norvegicus (Rat),no
+P04775,protein,Scn2a,,,Rattus norvegicus (Rat),no
+P06401,protein,PGR,,,Homo sapiens (Human),no
+P06795,protein,Abcb1b,,,Mus musculus (Mouse),no
+P08104,protein,Scn3a,,,Rattus norvegicus (Rat),no
+P08183,protein,ABCB1,,,Homo sapiens (Human),yes
+P08219,protein,GABRA1,,,Bos taurus (Bovine),no
+P08220,protein,GABRB1,,,Bos taurus (Bovine),no
+P08482,protein,Chrm1,,,Rattus norvegicus (Rat),no
+P08588,protein,ADRB1,,,Homo sapiens (Human),no
+P08684,protein,CYP3A4,,,Homo sapiens (Human),yes
+P08909,protein,Htr2c,,,Rattus norvegicus (Rat),no
+P08913,protein,ADRA2A,,,Homo sapiens (Human),no
+P09483,protein,Chrna4,,,Rattus norvegicus (Rat),no
+P0DMS8,protein,ADORA3,,,Homo sapiens (Human),no
+P10063,protein,GABRA2,,,Bos taurus (Bovine),no
+P10064,protein,GABRA3,,,Bos taurus (Bovine),no
+P10635,protein,CYP2D6,,,Homo sapiens (Human),yes
+P11229,protein,CHRM1,,,Homo sapiens (Human),no
+P11509,protein,CYP2A6,,,Homo sapiens (Human),yes
+P12390,protein,Chrnb2,,,Rattus norvegicus (Rat),no
+P12657,protein,Chrm1,,,Mus musculus (Mouse),no
+P14416,protein,DRD2,,,Homo sapiens (Human),no
+P14780,protein,MMP9,,,Homo sapiens (Human),no
+P14842,protein,Htr2a,,,Rattus norvegicus (Rat),no
+P14867,protein,GABRA1,,,Homo sapiens (Human),no
+P15428,protein,HPGD,,,Homo sapiens (Human),no
+P15431,protein,Gabrb1,,,Rattus norvegicus (Rat),no
+P16257,protein,Tspo,,,Rattus norvegicus (Rat),no
+P16305,protein,Gabra6,,,Mus musculus (Mouse),no
+P16473,protein,TSHR,,,Homo sapiens (Human),no
+P18089,protein,ADRA2B,,,Homo sapiens (Human),no
+P18505,protein,GABRB1,,,Homo sapiens (Human),no
+P18506,protein,Gabrd,,,Rattus norvegicus (Rat),no
+P18507,protein,GABRG2,,,Homo sapiens (Human),no
+P18508,protein,Gabrg2,,,Rattus norvegicus (Rat),no
+P18825,protein,ADRA2C,,,Homo sapiens (Human),no
+P19327,protein,Htr1a,,,Rattus norvegicus (Rat),no
+P19838,protein,NFKB1,,,Homo sapiens (Human),no
+P19969,protein,Gabra5,,,Rattus norvegicus (Rat),no
+P20236,protein,Gabra3,,,Rattus norvegicus (Rat),no
+P20237,protein,GABRA4,,,Bos taurus (Bovine),no
+P20309,protein,CHRM3,,,Homo sapiens (Human),no
+P20813,protein,CYP2B6,,,Homo sapiens (Human),yes
+P20852,protein,Cyp2a5,,,Mus musculus (Mouse),yes
+P21396,protein,Maoa,,,Rattus norvegicus (Rat),no
+P21397,protein,MAOA,,,Homo sapiens (Human),no
+P21554,protein,CNR1,,,Homo sapiens (Human),no
+P21556,protein,PTAFR,,,Cavia porcellus (Guinea pig),no
+P21728,protein,DRD1,,,Homo sapiens (Human),no
+P21917,protein,DRD4,,,Homo sapiens (Human),no
+P22300,protein,GABRG2,,,Bos taurus (Bovine),no
+P22723,protein,Gabrg2,,,Mus musculus (Mouse),no
+P22933,protein,Gabrd,,,Mus musculus (Mouse),no
+P23574,protein,Gabrg1,,,Rattus norvegicus (Rat),no
+P23576,protein,Gabra2,,,Rattus norvegicus (Rat),no
+P23975,protein,SLC6A2,,,Homo sapiens (Human),no
+P23977,protein,Slc6a3,,,Rattus norvegicus (Rat),no
+P24530,protein,EDNRB,,,Homo sapiens (Human),no
+P25021,protein,HRH2,,,Homo sapiens (Human),no
+P26048,protein,Gabra2,,,Mus musculus (Mouse),no
+P26049,protein,Gabra3,,,Mus musculus (Mouse),no
+P27338,protein,MAOB,,,Homo sapiens (Human),no
+P27681,protein,Gabrg3,,,Mus musculus (Mouse),no
+P27922,protein,SLC6A3,,,Bos taurus (Bovine),no
+P28223,protein,HTR2A,,,Homo sapiens (Human),no
+P28335,protein,HTR2C,,,Homo sapiens (Human),no
+P28471,protein,Gabra4,,,Rattus norvegicus (Rat),no
+P28472,protein,GABRB3,,,Homo sapiens (Human),no
+P28473,protein,Gabrg3,,,Rattus norvegicus (Rat),no
+P28564,protein,Htr1b,,,Rattus norvegicus (Rat),no
+P28565,protein,Htr1d,,,Rattus norvegicus (Rat),no
+P29274,protein,ADORA2A,,,Homo sapiens (Human),no
+P30191,protein,Gabra6,,,Rattus norvegicus (Rat),no
+P30535,protein,TSPO,,,Bos taurus (Bovine),no
+P30542,protein,ADORA1,,,Homo sapiens (Human),no
+P30551,protein,Cckar,,,Rattus norvegicus (Rat),no
+P30940,protein,Htr1f,,,Rattus norvegicus (Rat),no
+P30994,protein,Htr2b,,,Rattus norvegicus (Rat),no
+P31388,protein,Htr6,,,Rattus norvegicus (Rat),no
+P31390,protein,Hrh1,,,Rattus norvegicus (Rat),no
+P31644,protein,GABRA5,,,Homo sapiens (Human),no
+P31645,protein,SLC6A4,,,Homo sapiens (Human),no
+P31652,protein,Slc6a4,,,Rattus norvegicus (Rat),no
+P32211,protein,Chrm4,,,Mus musculus (Mouse),no
+P32239,protein,CCKBR,,,Homo sapiens (Human),no
+P32300,protein,Oprd1,,,Mus musculus (Mouse),no
+P32305,protein,Htr7,,,Rattus norvegicus (Rat),no
+P33533,protein,Oprd1,,,Rattus norvegicus (Rat),no
+P33534,protein,Oprk1,,,Mus musculus (Mouse),no
+P33535,protein,Oprm1,,,Rattus norvegicus (Rat),no
+P34903,protein,GABRA3,,,Homo sapiens (Human),no
+P34975,protein,Oprk1,,,Rattus norvegicus (Rat),no
+P35348,protein,ADRA1A,,,Homo sapiens (Human),no
+P35364,protein,Htr5a,,,Rattus norvegicus (Rat),no
+P35365,protein,Htr5b,,,Rattus norvegicus (Rat),no
+P35367,protein,HRH1,,,Homo sapiens (Human),no
+P35368,protein,ADRA1B,,,Homo sapiens (Human),no
+P35372,protein,OPRM1,,,Homo sapiens (Human),no
+P35439,protein,Grin1,,,Rattus norvegicus (Rat),no
+P35462,protein,DRD3,,,Homo sapiens (Human),no
+P35498,protein,SCN1A,,,Homo sapiens (Human),no
+P35563,protein,Htr3a,,,Rattus norvegicus (Rat),no
+P41143,protein,OPRD1,,,Homo sapiens (Human),no
+P41144,protein,OPRK1,,,Cavia porcellus (Guinea pig),no
+P41145,protein,OPRK1,,,Homo sapiens (Human),no
+P41595,protein,HTR2B,,,Homo sapiens (Human),no
+P41968,protein,MC3R,,,Homo sapiens (Human),no
+P42330,protein,AKR1C3,,,Homo sapiens (Human),no
+P42785,protein,PRCP,,,Homo sapiens (Human),no
+P42866,protein,Oprm1,,,Mus musculus (Mouse),no
+P43681,protein,CHRNA4,,,Homo sapiens (Human),no
+P47748,protein,OPRL1,,,Cavia porcellus (Guinea pig),no
+P47869,protein,GABRA2,,,Homo sapiens (Human),no
+P47870,protein,GABRB2,,,Homo sapiens (Human),no
+P48169,protein,GABRA4,,,Homo sapiens (Human),no
+P50571,protein,Gabrb1,,,Mus musculus (Mouse),no
+P51151,protein,RAB9A,,,Homo sapiens (Human),no
+P51450,protein,Rorc,,,Mus musculus (Mouse),no
+P52895,protein,AKR1C2,,,Homo sapiens (Human),no
+P62812,protein,Gabra1,,,Mus musculus (Mouse),no
+P62813,protein,Gabra1,,,Rattus norvegicus (Rat),no
+P63079,protein,Gabrb3,,,Rattus norvegicus (Rat),no
+P63080,protein,Gabrb3,,,Mus musculus (Mouse),no
+P63138,protein,Gabrb2,,,Rattus norvegicus (Rat),no
+P78334,protein,GABRE,,,Homo sapiens (Human),no
+P79350,protein,OPRM1,,,Bos taurus (Bovine),no
+P81908,protein,BCHE,,,Equus caballus (Horse),no
+P97266,protein,OPRM1,,,Cavia porcellus (Guinea pig),no
+Q00959,protein,Grin2a,,,Rattus norvegicus (Rat),no
+Q00960,protein,Grin2b,,,Rattus norvegicus (Rat),no
+Q00961,protein,Grin2c,,,Rattus norvegicus (Rat),no
+Q01668,protein,CACNA1D,,,Homo sapiens (Human),no
+Q01959,protein,SLC6A3,,,Homo sapiens (Human),no
+Q03164,protein,KMT2A,,,Homo sapiens (Human),no
+Q03311,protein,Bche,,,Mus musculus (Mouse),no
+Q04828,protein,AKR1C1,,,Homo sapiens (Human),no
+Q05586,protein,GRIN1,,,Homo sapiens (Human),no
+Q05940,protein,SLC18A2,,,Homo sapiens (Human),no
+Q08499,protein,PDE4D,,,Homo sapiens (Human),no
+Q12809,protein,KCNH2,,,Homo sapiens (Human),no
+Q12879,protein,GRIN2A,,,Homo sapiens (Human),no
+Q13224,protein,GRIN2B,,,Homo sapiens (Human),no
+Q13698,protein,CACNA1S,,,Homo sapiens (Human),no
+Q13936,protein,CACNA1C,,,Homo sapiens (Human),no
+Q14432,protein,PDE3A,,,Homo sapiens (Human),no
+Q14957,protein,GRIN2C,,,Homo sapiens (Human),no
+Q16445,protein,GABRA6,,,Homo sapiens (Human),no
+Q60492,protein,SIGMAR1,,,Cavia porcellus (Guinea pig),no
+Q60857,protein,Slc6a4,,,Mus musculus (Mouse),no
+Q61327,protein,Slc6a3,,,Mus musculus (Mouse),no
+Q62645,protein,Grin2d,,,Rattus norvegicus (Rat),no
+Q62758,protein,Htr4,,,Rattus norvegicus (Rat),no
+Q63380,protein,Slc6a2,,,Rattus norvegicus (Rat),no
+Q8BHJ7,protein,Gabra5,,,Mus musculus (Mouse),no
+Q8HZ64,protein,TAAR1,,,Macaca mulatta (Rhesus macaque),no
+Q8N1C3,protein,GABRG1,,,Homo sapiens (Human),no
+Q8QZW7,protein,Gabrp,,,Mus musculus (Mouse),no
+Q8TCU5,protein,GRIN3A,,,Homo sapiens (Human),no
+Q8VHN2,protein,Grin3b,,,Rattus norvegicus (Rat),no
+Q91ZM7,protein,Gabrq,,,Rattus norvegicus (Rat),no
+Q920H4,protein,Chrm5,,,Mus musculus (Mouse),no
+Q923Y8,protein,Taar1,,,Mus musculus (Mouse),no
+Q923Y9,protein,Taar1,,,Rattus norvegicus (Rat),no
+Q92847,protein,GHSR,,,Homo sapiens (Human),no
+Q96LB1,protein,MRGPRX2,,,Homo sapiens (Human),no
+Q96RJ0,protein,TAAR1,,,Homo sapiens (Human),no
+Q99250,protein,SCN2A,,,Homo sapiens (Human),no
+Q99714,protein,HSD17B10,,,Homo sapiens (Human),no
+Q99720,protein,SIGMAR1,,,Homo sapiens (Human),no
+Q99928,protein,GABRG3,,,Homo sapiens (Human),no
+Q9D6F4,protein,Gabra4,,,Mus musculus (Mouse),no
+Q9ERZ3,protein,Chrm3,,,Mus musculus (Mouse),no
+Q9ERZ4,protein,Chrm2,,,Mus musculus (Mouse),no
+Q9ES14,protein,Gabre,,,Rattus norvegicus (Rat),no
+Q9GJT6,protein,SLC6A3,,,Macaca fascicularis (Crab-eating macaque) (Cynomolgus monkey),no
+Q9JJ16,protein,Htr3b,,,Rattus norvegicus (Rat),no
+Q9JLF1,protein,Gabrq,,,Mus musculus (Mouse),no
+Q9NUW8,protein,TDP1,,,Homo sapiens (Human),no
+Q9NY46,protein,SCN3A,,,Homo sapiens (Human),no
+Q9R0C9,protein,Sigmar1,,,Rattus norvegicus (Rat),no
+Q9R0Y8,protein,Gabrg1,,,Mus musculus (Mouse),no
+Q9R1M7,protein,Grin3a,,,Rattus norvegicus (Rat),no
+Q9UN88,protein,GABRQ,,,Homo sapiens (Human),no
+Q9WTR4,protein,Slc6a2,,,Rattus norvegicus (Rat),no
+Q9Y468,protein,L3MBTL1,,,Homo sapiens (Human),no
+R-BTA-977443,pathway,R-BTA-977443,,,,
+R-DRE-111885,pathway,R-DRE-111885,,,,
+R-DRE-202040,pathway,R-DRE-202040,,,,
+R-DRE-375276,pathway,R-DRE-375276,,,,
+R-DRE-418594,pathway,R-DRE-418594,,,,
+R-HSA-111885,pathway,R-HSA-111885,,,,
+R-HSA-112311,pathway,R-HSA-112311,,,,
+R-HSA-114608,pathway,R-HSA-114608,,,,
+R-HSA-1169091,pathway,R-HSA-1169091,,,,
+R-HSA-1221632 [P02545-2],pathway,R-HSA-1221632 [P02545-2],,,,
+R-HSA-1236394,pathway,R-HSA-1236394,,,,
+R-HSA-1251985,pathway,R-HSA-1251985,,,,
+R-HSA-1296072,pathway,R-HSA-1296072,,,,
+R-HSA-141333,pathway,R-HSA-141333,,,,
+R-HSA-1433557,pathway,R-HSA-1433557,,,,
+R-HSA-1442490,pathway,R-HSA-1442490,,,,
+R-HSA-1474228,pathway,R-HSA-1474228,,,,
+R-HSA-1592389,pathway,R-HSA-1592389,,,,
+R-HSA-159418,pathway,R-HSA-159418,,,,
+R-HSA-180024,pathway,R-HSA-180024,,,,
+R-HSA-1810476,pathway,R-HSA-1810476,,,,
+R-HSA-181429,pathway,R-HSA-181429,,,,
+R-HSA-181430,pathway,R-HSA-181430,,,,
+R-HSA-187024,pathway,R-HSA-187024,,,,
+R-HSA-189451,pathway,R-HSA-189451,,,,
+R-HSA-189483,pathway,R-HSA-189483,,,,
+R-HSA-193368,pathway,R-HSA-193368,,,,
+R-HSA-193692,pathway,R-HSA-193692,,,,
+R-HSA-193775,pathway,R-HSA-193775,,,,
+R-HSA-193807,pathway,R-HSA-193807,,,,
+R-HSA-201722,pathway,R-HSA-201722,,,,
+R-HSA-202040,pathway,R-HSA-202040,,,,
+R-HSA-2022090,pathway,R-HSA-2022090,,,,
+R-HSA-202424,pathway,R-HSA-202424,,,,
+R-HSA-209560,pathway,R-HSA-209560,,,,
+R-HSA-211935,pathway,R-HSA-211935,,,,
+R-HSA-211945,pathway,R-HSA-211945,,,,
+R-HSA-211958,pathway,R-HSA-211958,,,,
+R-HSA-211981,pathway,R-HSA-211981,,,,
+R-HSA-211999,pathway,R-HSA-211999,,,,
+R-HSA-212676,pathway,R-HSA-212676,,,,
+R-HSA-2142700,pathway,R-HSA-2142700,,,,
+R-HSA-2161517,pathway,R-HSA-2161517,,,,
+R-HSA-2162123,pathway,R-HSA-2162123,,,,
+R-HSA-2168880,pathway,R-HSA-2168880,,,,
+R-HSA-2173796,pathway,R-HSA-2173796,,,,
+R-HSA-2559582,pathway,R-HSA-2559582,,,,
+R-HSA-2871837,pathway,R-HSA-2871837,,,,
+R-HSA-2980766,pathway,R-HSA-2980766,,,,
+R-HSA-2995383,pathway,R-HSA-2995383,,,,
+R-HSA-3134963,pathway,R-HSA-3134963,,,,
+R-HSA-3214841,pathway,R-HSA-3214841,,,,
+R-HSA-3371497,pathway,R-HSA-3371497,,,,
+R-HSA-352238 [P02545-1],pathway,R-HSA-352238 [P02545-1],,,,
+R-HSA-373076,pathway,R-HSA-373076,,,,
+R-HSA-375276,pathway,R-HSA-375276,,,,
+R-HSA-375280,pathway,R-HSA-375280,,,,
+R-HSA-375281,pathway,R-HSA-375281,,,,
+R-HSA-3769402,pathway,R-HSA-3769402,,,,
+R-HSA-379397,pathway,R-HSA-379397,,,,
+R-HSA-379398,pathway,R-HSA-379398,,,,
+R-HSA-379401,pathway,R-HSA-379401,,,,
+R-HSA-380612,pathway,R-HSA-380612,,,,
+R-HSA-380615,pathway,R-HSA-380615,,,,
+R-HSA-381038,pathway,R-HSA-381038,,,,
+R-HSA-381340,pathway,R-HSA-381340,,,,
+R-HSA-381426,pathway,R-HSA-381426,,,,
+R-HSA-382556,pathway,R-HSA-382556,,,,
+R-HSA-383280,pathway,R-HSA-383280,,,,
+R-HSA-390648,pathway,R-HSA-390648,,,,
+R-HSA-390650,pathway,R-HSA-390650,,,,
+R-HSA-390651,pathway,R-HSA-390651,,,,
+R-HSA-390666,pathway,R-HSA-390666,,,,
+R-HSA-390696,pathway,R-HSA-390696,,,,
+R-HSA-392023,pathway,R-HSA-392023,,,,
+R-HSA-3928662,pathway,R-HSA-3928662,,,,
+R-HSA-3928665,pathway,R-HSA-3928665,,,,
+R-HSA-399997,pathway,R-HSA-399997,,,,
+R-HSA-400042,pathway,R-HSA-400042,,,,
+R-HSA-4090294,pathway,R-HSA-4090294,,,,
+R-HSA-4090294 [O75469-1],pathway,R-HSA-4090294 [O75469-1],,,,
+R-HSA-416476,pathway,R-HSA-416476,,,,
+R-HSA-416482,pathway,R-HSA-416482,,,,
+R-HSA-417973,pathway,R-HSA-417973,,,,
+R-HSA-418555,pathway,R-HSA-418555,,,,
+R-HSA-418594,pathway,R-HSA-418594,,,,
+R-HSA-418597,pathway,R-HSA-418597,,,,
+R-HSA-419037,pathway,R-HSA-419037,,,,
+R-HSA-422356,pathway,R-HSA-422356,,,,
+R-HSA-438066,pathway,R-HSA-438066,,,,
+R-HSA-4419969,pathway,R-HSA-4419969,,,,
+R-HSA-442660,pathway,R-HSA-442660,,,,
+R-HSA-442982,pathway,R-HSA-442982,,,,
+R-HSA-445095,pathway,R-HSA-445095,,,,
+R-HSA-445989,pathway,R-HSA-445989,,,,
+R-HSA-448706,pathway,R-HSA-448706,,,,
+R-HSA-5365859,pathway,R-HSA-5365859,,,,
+R-HSA-5423646,pathway,R-HSA-5423646,,,,
+R-HSA-549127,pathway,R-HSA-549127,,,,
+R-HSA-5576890,pathway,R-HSA-5576890,,,,
+R-HSA-5576892,pathway,R-HSA-5576892,,,,
+R-HSA-5576893,pathway,R-HSA-5576893,,,,
+R-HSA-5579012,pathway,R-HSA-5579012,,,,
+R-HSA-5603029,pathway,R-HSA-5603029,,,,
+R-HSA-5607764,pathway,R-HSA-5607764,,,,
+R-HSA-5619081,pathway,R-HSA-5619081,,,,
+R-HSA-5619109,pathway,R-HSA-5619109,,,,
+R-HSA-5621575,pathway,R-HSA-5621575,,,,
+R-HSA-5626467,pathway,R-HSA-5626467,,,,
+R-HSA-5660668,pathway,R-HSA-5660668,,,,
+R-HSA-5660724,pathway,R-HSA-5660724,,,,
+R-HSA-5673001,pathway,R-HSA-5673001,,,,
+R-HSA-5678520,pathway,R-HSA-5678520,,,,
+R-HSA-5683826,pathway,R-HSA-5683826,,,,
+R-HSA-5684264,pathway,R-HSA-5684264,,,,
+R-HSA-5693571,pathway,R-HSA-5693571,,,,
+R-HSA-629587,pathway,R-HSA-629587,,,,
+R-HSA-629594,pathway,R-HSA-629594,,,,
+R-HSA-629597,pathway,R-HSA-629597,,,,
+R-HSA-6785470,pathway,R-HSA-6785470,,,,
+R-HSA-6785807,pathway,R-HSA-6785807,,,,
+R-HSA-6787450,pathway,R-HSA-6787450,,,,
+R-HSA-6794361,pathway,R-HSA-6794361,,,,
+R-HSA-6798695,pathway,R-HSA-6798695,,,,
+R-HSA-6802952,pathway,R-HSA-6802952,,,,
+R-HSA-6804760,pathway,R-HSA-6804760,,,,
+R-HSA-6811440,pathway,R-HSA-6811440,,,,
+R-HSA-70350,pathway,R-HSA-70350,,,,
+R-HSA-70895,pathway,R-HSA-70895,,,,
+R-HSA-71384,pathway,R-HSA-71384,,,,
+R-HSA-844456,pathway,R-HSA-844456,,,,
+R-HSA-881907,pathway,R-HSA-881907,,,,
+R-HSA-8849932,pathway,R-HSA-8849932,,,,
+R-HSA-8853884,pathway,R-HSA-8853884,,,,
+R-HSA-8862803 [P02545-1],pathway,R-HSA-8862803 [P02545-1],,,,
+R-HSA-8868766,pathway,R-HSA-8868766,,,,
+R-HSA-8873719,pathway,R-HSA-8873719,,,,
+R-HSA-8876198,pathway,R-HSA-8876198,,,,
+R-HSA-8936459,pathway,R-HSA-8936459,,,,
+R-HSA-8939236,pathway,R-HSA-8939236,,,,
+R-HSA-8957275,pathway,R-HSA-8957275,,,,
+R-HSA-8964058,pathway,R-HSA-8964058,,,,
+R-HSA-9009391,pathway,R-HSA-9009391,,,,
+R-HSA-9018519,pathway,R-HSA-9018519,,,,
+R-HSA-9018676,pathway,R-HSA-9018676,,,,
+R-HSA-9018896,pathway,R-HSA-9018896,,,,
+R-HSA-9020702,pathway,R-HSA-9020702,,,,
+R-HSA-9022699,pathway,R-HSA-9022699,,,,
+R-HSA-9027307,pathway,R-HSA-9027307,,,,
+R-HSA-9032500,pathway,R-HSA-9032500,,,,
+R-HSA-933542,pathway,R-HSA-933542,,,,
+R-HSA-9609690,pathway,R-HSA-9609690,,,,
+R-HSA-9609736,pathway,R-HSA-9609736,,,,
+R-HSA-9616222,pathway,R-HSA-9616222,,,,
+R-HSA-9617324,pathway,R-HSA-9617324,,,,
+R-HSA-9620244,pathway,R-HSA-9620244,,,,
+R-HSA-9660826,pathway,R-HSA-9660826,,,,
+R-HSA-9662360,pathway,R-HSA-9662360,,,,
+R-HSA-9679191,pathway,R-HSA-9679191,,,,
+R-HSA-9692916,pathway,R-HSA-9692916,,,,
+R-HSA-9706019,pathway,R-HSA-9706019,,,,
+R-HSA-9707564,pathway,R-HSA-9707564,,,,
+R-HSA-9717207,pathway,R-HSA-9717207,,,,
+R-HSA-9749641,pathway,R-HSA-9749641,,,,
+R-HSA-9754706,pathway,R-HSA-9754706,,,,
+R-HSA-975634,pathway,R-HSA-975634,,,,
+R-HSA-9757110,pathway,R-HSA-9757110,,,,
+R-HSA-9772755,pathway,R-HSA-9772755,,,,
+R-HSA-977443,pathway,R-HSA-977443,,,,
+R-HSA-9793528,pathway,R-HSA-9793528,,,,
+R-HSA-9818749,pathway,R-HSA-9818749,,,,
+R-HSA-9819196,pathway,R-HSA-9819196,,,,
+R-HSA-9837999,pathway,R-HSA-9837999,,,,
+R-HSA-9856649,pathway,R-HSA-9856649,,,,
+R-HSA-9860927,pathway,R-HSA-9860927,,,,
+R-HSA-9860927 [Q08499-6],pathway,R-HSA-9860927 [Q08499-6],,,,
+R-HSA-9909649,pathway,R-HSA-9909649,,,,
+R-HSA-9918481,pathway,R-HSA-9918481,,,,
+R-HSA-9927418,pathway,R-HSA-9927418,,,,
+R-HSA-9927426,pathway,R-HSA-9927426,,,,
+R-HSA-9927432,pathway,R-HSA-9927432,,,,
+R-HSA-9931510,pathway,R-HSA-9931510,,,,
+R-HSA-9931512,pathway,R-HSA-9931512,,,,
+R-HSA-9931521,pathway,R-HSA-9931521,,,,
+R-HSA-9938024,pathway,R-HSA-9938024,,,,
+R-HSA-9938206,pathway,R-HSA-9938206,,,,
+R-HSA-9958825,pathway,R-HSA-9958825,,,,
+R-HSA-9970672,pathway,R-HSA-9970672,,,,
+R-HSA-9976102,pathway,R-HSA-9976102,,,,
+R-MMU-111885,pathway,R-MMU-111885,,,,
+R-MMU-202040,pathway,R-MMU-202040,,,,
+R-MMU-211935,pathway,R-MMU-211935,,,,
+R-MMU-211981,pathway,R-MMU-211981,,,,
+R-MMU-211999,pathway,R-MMU-211999,,,,
+R-MMU-375276,pathway,R-MMU-375276,,,,
+R-MMU-375280,pathway,R-MMU-375280,,,,
+R-MMU-379401,pathway,R-MMU-379401,,,,
+R-MMU-380615,pathway,R-MMU-380615,,,,
+R-MMU-383280 [P51450-2],pathway,R-MMU-383280 [P51450-2],,,,
+R-MMU-390648,pathway,R-MMU-390648,,,,
+R-MMU-416476,pathway,R-MMU-416476,,,,
+R-MMU-418555,pathway,R-MMU-418555,,,,
+R-MMU-418594,pathway,R-MMU-418594,,,,
+R-MMU-422085,pathway,R-MMU-422085,,,,
+R-MMU-442660,pathway,R-MMU-442660,,,,
+R-MMU-5423646,pathway,R-MMU-5423646,,,,
+R-MMU-8856825,pathway,R-MMU-8856825,,,,
+R-MMU-8856828,pathway,R-MMU-8856828,,,,
+R-MMU-9749641,pathway,R-MMU-9749641,,,,
+R-MMU-977443,pathway,R-MMU-977443,,,,
+R-RNO-111885,pathway,R-RNO-111885,,,,
+R-RNO-112314,pathway,R-RNO-112314,,,,
+R-RNO-114608,pathway,R-RNO-114608,,,,
+R-RNO-141333,pathway,R-RNO-141333,,,,
+R-RNO-159418,pathway,R-RNO-159418,,,,
+R-RNO-163560,pathway,R-RNO-163560,,,,
+R-RNO-181430,pathway,R-RNO-181430,,,,
+R-RNO-189451,pathway,R-RNO-189451,,,,
+R-RNO-189483,pathway,R-RNO-189483,,,,
+R-RNO-196108,pathway,R-RNO-196108,,,,
+R-RNO-202040,pathway,R-RNO-202040,,,,
+R-RNO-2161517,pathway,R-RNO-2161517,,,,
+R-RNO-2168880,pathway,R-RNO-2168880,,,,
+R-RNO-375276,pathway,R-RNO-375276,,,,
+R-RNO-375280,pathway,R-RNO-375280,,,,
+R-RNO-379397,pathway,R-RNO-379397,,,,
+R-RNO-379398,pathway,R-RNO-379398,,,,
+R-RNO-379401,pathway,R-RNO-379401,,,,
+R-RNO-380612,pathway,R-RNO-380612,,,,
+R-RNO-380615,pathway,R-RNO-380615,,,,
+R-RNO-381426,pathway,R-RNO-381426,,,,
+R-RNO-390648,pathway,R-RNO-390648,,,,
+R-RNO-390650,pathway,R-RNO-390650,,,,
+R-RNO-390666,pathway,R-RNO-390666,,,,
+R-RNO-3928662,pathway,R-RNO-3928662,,,,
+R-RNO-400206,pathway,R-RNO-400206,,,,
+R-RNO-416476,pathway,R-RNO-416476,,,,
+R-RNO-418594,pathway,R-RNO-418594,,,,
+R-RNO-438066,pathway,R-RNO-438066,,,,
+R-RNO-442660,pathway,R-RNO-442660,,,,
+R-RNO-549127,pathway,R-RNO-549127,,,,
+R-RNO-5673001,pathway,R-RNO-5673001,,,,
+R-RNO-629587,pathway,R-RNO-629587,,,,
+R-RNO-629594,pathway,R-RNO-629594,,,,
+R-RNO-629597,pathway,R-RNO-629597,,,,
+R-RNO-8849932,pathway,R-RNO-8849932,,,,
+R-RNO-8957275,pathway,R-RNO-8957275,,,,
+R-RNO-8964058,pathway,R-RNO-8964058,,,,
+R-RNO-9609736,pathway,R-RNO-9609736,,,,
+R-RNO-9706019,pathway,R-RNO-9706019,,,,
+R-RNO-9707564,pathway,R-RNO-9707564,,,,
+R-RNO-9749641,pathway,R-RNO-9749641,,,,
+R-RNO-9757110,pathway,R-RNO-9757110,,,,
+R-RNO-977443,pathway,R-RNO-977443,,,,
+R-RNO-9793528,pathway,R-RNO-9793528,,,,
