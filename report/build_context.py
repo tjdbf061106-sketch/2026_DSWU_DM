@@ -24,7 +24,7 @@ def read_csv(path):
         return list(csv.DictReader(fh))
 
 
-def table(rows, cols, limit=None, label="rows"):
+def table(rows, cols, limit=None, label="rows", sorted_by=None):
     """마크다운 표로 만든다. 모델이 숫자를 다시 계산하지 않게 완성된 형태로 준다.
 
     잘린 표에는 잘렸다고 반드시 적는다. 적지 않으면 모델은 보이는 것이
@@ -35,6 +35,11 @@ def table(rows, cols, limit=None, label="rows"):
     head = (f"**This table shows the first {len(rows)} of {total} {label}. "
             f"It is a sample, not the full set. Do not write that these are "
             f"the only ones.**\n\n") if limit and total > limit else ""
+    # 정렬 기준을 적지 않으면 모델이 캡션에 아무 열이나 적는다. 실제로
+    # "by shared specific target genes" 라고 썼는데 첫 행의 값은 0 이었다.
+    if sorted_by:
+        head += (f"**Rows are ordered by {sorted_by}. Any caption describing "
+                 f"this table must state that ordering and no other.**\n\n")
     out = ["| " + " | ".join(cols) + " |",
            "|" + "|".join("---" for _ in cols) + "|"]
     for r in rows:
@@ -117,16 +122,22 @@ def build() -> dict:
         audit, ["stage_en", "from_en", "to_en", "join_key_en",
                 "unit_en", "n_in", "n_out", "n_lost", "reason_en"])
 
+    # 정렬 기준을 적어 주지 않으면 모델이 캡션에 아무 열이나 적는다.
+    # 실제로 "by shared specific target genes" 라고 썼는데 첫 행은 0 이었다.
     ctx["top_pairs_table"] = table(
         ranked, ["substance_a", "substance_b", "class_a", "class_b",
                  "shared_adverse_outcomes", "shared_pk",
                  "shared_genes_specific", "shared_genes_group"], limit=15,
-        label="human substance pairs, ranked")
+        label="human substance pairs, ranked",
+        sorted_by="shared adverse outcomes first, then shared PK genes, "
+                  "then shared specific target genes")
 
     ctx["cross_class_table"] = table(
         cross, ["substance_a", "substance_b", "class_a", "class_b",
                 "shared_adverse_outcomes", "shared_pk",
-                "shared_genes_specific"], limit=12, label="cross-class pairs")
+                "shared_genes_specific"], limit=12, label="cross-class pairs",
+        sorted_by="shared adverse outcomes first, then shared PK genes, "
+                  "then shared specific target genes")
 
     ctx["blind_spot"] = (
         f"{len(blind)} of {len(human)} human substance pairs share at least one "
@@ -135,7 +146,8 @@ def build() -> dict:
         table(sorted(blind, key=lambda p: -num(p, "shared_adverse_outcomes")),
               ["substance_a", "substance_b", "class_a", "class_b",
                "shared_adverse_outcomes", "shared_pk"], limit=10,
-              label="pairs with zero shared targets"))
+              label="pairs with zero shared targets",
+              sorted_by="shared adverse outcomes, descending"))
 
     ctx["psychiatric_table"] = table(
         sorted(psych, key=lambda r: r.get("disease", ""))[:0] or psych,

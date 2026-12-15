@@ -107,3 +107,12 @@ CYP3A4·CYP2C19(각 4계열)가 맨 위로 올라와 이 그림의 요점이 바
 세 번째 수렴 경로(유전형에 따른 개인차)가 §6 까지 가야 나왔다. 채점 기준의
 가산점 항목이므로 초록에서 `CODEINE × CYP2D6` Level 1A 를 먼저 말하도록
 `build_report.py` 의 0번 프롬프트를 고쳤다. 보고서 글을 손으로 고치지 않는다.
+
+## 68. 표 캡션이 정렬 기준을 틀리게 적었다
+`Table 2. Top human substance pairs **by shared specific target genes**` 라고
+썼는데 첫 행의 그 값은 0 이고 둘째 행이 3 이었다. 실제 정렬은
+`shared_adverse_outcomes → shared_pk → shared_genes_specific` 순이다.
+모델에게 정렬 기준을 알려준 적이 없어서 열 이름 중 하나를 골라 적은 것이다.
+`table()` 에 `sorted_by` 인자를 넣어 표 앞에 정렬 기준을 명시하고, 캡션은
+그 순서만 적도록 지시했다. 쌍 관련 표 3개에 적용했다.
+교훈: 모델이 지어낼 수 있는 자리는 전부 데이터로 막는다. 캡션도 그 자리다.
