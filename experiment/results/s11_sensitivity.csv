@@ -1,0 +1,5 @@
+﻿condition,pairs_zero_target,of_which_cross_class,conclusion_holds
+baseline: any shared adverse outcome,48,45,yes
+exclude the 5 broad MeSH categories,48,45,yes
+Apnea or Respiratory Insufficiency only,48,45,yes
+Apnea only (narrowest single term),27,27,yes

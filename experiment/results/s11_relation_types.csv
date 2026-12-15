@@ -1,0 +1,7 @@
+﻿from_type,to_type,n_edges,source_db,join_key,n_relation_values,example_relations
+substance,protein,3194,ChEMBL,InChIKey -> ChEMBL ID -> UniProt acc.,7,agonist; antagonist; binds
+protein,pathway,509,Reactome (via UniProt xrefs),UniProt acc. -> Reactome stable ID,1,participates_in
+substance,variant,489,(this analysis),,1,pharmacogenomic_annotation
+substance,psychiatric_outcome,338,(this analysis),,1,marker_or_mechanism
+substance,pk_gene,139,CTD + ClinPGx,CAS / name -> gene symbol,16,Metabolism/PK; affects^binding|affects^metabolic processing; affects^chemical synthesis|affects^metabolic processing
+substance,adverse_outcome,53,CTD,CAS -> MeSH ChemicalID -> MeSH disease,1,marker_or_mechanism
