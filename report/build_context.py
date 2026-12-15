@@ -251,6 +251,50 @@ def build() -> dict:
         f"{meta['counts'].get('substance_pairs_human_excluding_psych_and_variant', 0)} "
         f"to {meta['counts'].get('substance_pairs_human', 0)}.")
 
+    # W8-2: 두 방향 탐색. endpoint-first 결과를 보고서가 말해야 한다.
+    ef = read_csv(RES / "s12_endpoint_first_genes.csv")
+    ctx["endpoint_first_table"] = table(
+        ef, ["gene_symbol", "n_converging_substances", "n_drug_classes",
+             "drug_classes"], limit=10, label="proteins reached outcome-first",
+        sorted_by="number of converging substances, descending")
+    ctx["endpoint_first_note"] = (
+        meta["search_directions"]["endpoint_first"] + " " +
+        meta["search_directions"]["endpoint_first_result"] + " LIMIT: " +
+        meta["search_directions"]["endpoint_first_limit"])
+
+    # W4-2: '없음' 의 세 종류를 구분한다.
+    cov = read_csv(RES / "s12_data_coverage.csv")
+    bad = [r for r in cov if r["data_status"] != "ok"]
+    ctx["coverage_table"] = table(
+        bad, ["substance", "data_status", "quantitative_edges",
+              "qualitative_edges"],
+        label="substances without a numeric activity value")
+    ctx["coverage_note"] = (
+        f"{len(cov)} substances were selected. "
+        f"{sum(1 for r in cov if r['data_status'] == 'ok')} carry a numeric "
+        f"activity value. {sum(1 for r in cov if r['data_status'] == '1*')} are "
+        "marked 1*: records exist but none carry a numeric value above the "
+        f"pChEMBL cut. {sum(1 for r in cov if r['data_status'] == 'ID?')} are "
+        "marked ID?: identity unresolved at collection time. Neither 1* nor "
+        "ID? means the substance does not act on these targets; both are "
+        "statements about database coverage and about this search. Almost "
+        "every 1* substance is a barbiturate or an older sedative, so the "
+        "quantitative network represents the GABA-A side mainly through "
+        "benzodiazepines.")
+
+    # W12-2: 주석 행을 독립 관측처럼 세지 않는다.
+    pa = read_csv(RES / "s12_pgx_associations.csv")
+    ctx["pgx_association_note"] = (
+        f"The pharmacogenomic layer has {len(read_csv(RES / 's10_pharmacogenomics.csv'))} "
+        f"annotation rows but only {len(pa)} unique drug-gene associations. "
+        "The same association is split across phenotype categories: CODEINE "
+        "and CYP2D6 appear as Metabolism/PK, Toxicity and Efficacy rows at "
+        "level 1A, which is one association recorded three ways, not three "
+        "independent observations. Every record is a ClinPGx clinical "
+        "annotation; no guideline or single-study variant annotations are "
+        "pooled with them. Report the association count when counting "
+        "evidence, and the row count only when describing the table.")
+
     ctx["literature_table"] = table(
         lit, ["ref_id", "authors", "year", "title", "url", "supports_claim"])
     # 완성된 참고문헌 목록. 모델은 이것을 그대로 옮겨 적기만 한다.
@@ -260,6 +304,18 @@ def build() -> dict:
     # 지어내고, 그림과 맞지 않는 설명이 붙는다(fig3 을 "by source database"
     # 라고 쓴 적이 있다. 실제로는 물질별이다).
     FIG_IS = {
+        "fig7_two_directions.png":
+            "Two panels. LEFT: the result of searching outcome-first. A "
+            "horizontal bar per protein, bar length = how many of the 13 "
+            "substances CTD records for a respiratory outcome bind it, bars "
+            "coloured by drug class. Every bar is a single colour, which is "
+            "the point: no protein is reached by more than one drug class. "
+            "RIGHT: one bar per selected substance, length = edges carrying a "
+            "numeric activity value, on a symlog scale, coloured by data "
+            "status. Substance labels are coloured by status too, because "
+            "bars of length zero show no colour. '1*' means records exist but "
+            "none carry a numeric value above the cut; 'ID?' means identity "
+            "unresolved. Neither means the substance is inactive.",
         "fig6_link_map.png":
             "A link map, not a network of individual nodes. Five boxes, one per "
             "node type, each with its identifier and node count. Four solid "

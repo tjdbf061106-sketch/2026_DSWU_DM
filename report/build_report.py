@@ -103,8 +103,8 @@ SECTIONS = [
 
     ("4", "Results: network and candidate combinations", 4,
      ["network_size", "network_summary", "top_pairs_table", "cross_class_table",
-      "blind_spot", "sensitivity_table", "sensitivity_note", "metadata",
-      "figures"],
+      "blind_spot", "sensitivity_table", "sensitivity_note",
+      "metadata", "figures"],
      "This is the core section. Report the network size from EVIDENCE: "
      "network_size, which gives the exact node breakdown and totals. Some "
      "tables below are samples of a larger set and say so in bold; never "
@@ -114,10 +114,10 @@ SECTIONS = [
      "last by shared-target counting, yet converges on the same adverse outcome "
      "and shares pharmacokinetic genes. Give the blind-spot table. State plainly "
      "that layer scores are reported separately and never summed, and why. "
-     "Include three figures, each as its own bold caption line naming its "
-     "source path: fig1_target_network.png, then fig2_pair_heatmap.png, then "
-     "fig3_evidence_counts.png. Write every figure as a caption line, never as "
-     "a markdown image. Finally, give EVIDENCE: "
+     "Include exactly two figures here, each as its own bold caption line "
+     "naming its source path: fig1_target_network.png, then "
+     "fig2_pair_heatmap.png. Write every figure as a caption line, never as "
+     "a markdown image. Do not mention fig3 or fig7 in this part. Finally, give EVIDENCE: "
      "sensitivity_table under a short sub-heading on robustness, and say in at "
      "most three sentences what it tests: the shared adverse outcomes include "
      "both narrow MeSH terms such as Apnea and broad ones such as Respiratory "
@@ -126,7 +126,24 @@ SECTIONS = [
      "metadata.key_finding.not_claimed to state plainly what this analysis "
      "does NOT establish."),
 
-    ("5", "Psychiatric association", 1,
+    # W8-2 교안은 chemical-first 와 endpoint-first 를 모두 탐색하라고 한다.
+    # 4장 끝에 붙였더니 모델이 긴 프롬프트의 마지막 지시(그림)를 계속
+    # 빠뜨렸다. 독립된 기여이므로 절을 따로 둔다.
+    ("5", "Searching from the outcome", 1,
+     ["endpoint_first_table", "endpoint_first_note", "figures"],
+     "This section reports the second search direction. The rest of the "
+     "report starts from substances; this starts from the adverse outcome and "
+     "works back to the proteins. Open with one sentence saying so. Reproduce "
+     "the endpoint-first table exactly, every row. Then state the result: "
+     "every protein reached is bound by one drug class only, so this "
+     "direction reaches the same conclusion as the target-first direction by "
+     "an independent route. State the limit in its own sentence beginning "
+     "'Limit:'. Finish with exactly one figure, written as a bold caption "
+     "line beginning '**Figure.**' and naming the source path "
+     "experiment/figures/fig7_two_directions.png, describing both of its "
+     "panels. Keep the whole section under one page."),
+
+    ("6", "Psychiatric association", 1,
      ["psychiatric_table", "s10_summary", "integration_note", "figures"],
      "Open with integration_note: state that psychiatric outcomes are node "
      "types in the same network, give the node and pair counts, and say "
@@ -139,9 +156,9 @@ SECTIONS = [
      "patient incidence or risk. Include figure fig4_psychiatric.png with a "
      "caption."),
 
-    ("6", "Inter-individual variability", 1,
+    ("7", "Inter-individual variability", 1,
      ["pgx_table", "s10_summary", "literature_table", "integration_note",
-      "figures"],
+      "pgx_association_note", "figures"],
      "Summarise the pharmacogenomic layer. Use integration_note to say that "
      "variant alleles are node types in the same network and how many pairs "
      "share one. Lead with the CODEINE and CYP2D6 Level 1A annotation and "
@@ -154,7 +171,7 @@ SECTIONS = [
      "different outcome in a given person). Include figure "
      "fig5_pharmacogenomics.png with a caption."),
 
-    ("7", "Attempts, mistakes and improvements", 1,
+    ("8", "Attempts, mistakes and improvements", 1,
      ["attempt_log"],
      "Select the EIGHT most instructive entries from the attempt log. Render "
      "them as one table with columns: What was tried, What happened, What it "
@@ -162,8 +179,8 @@ SECTIONS = [
      "corrected over entries that merely record a successful step. Translate "
      "the Korean entries into English. Do not invent entries."),
 
-    ("8", "Limitations and what is not shown", 1,
-     ["metadata", "mapping_audit_table"],
+    ("9", "Limitations and what is not shown", 1,
+     ["metadata", "mapping_audit_table", "coverage_table", "coverage_note"],
      "Use metadata.known_gaps as the backbone. Add: species mismatch, the fact "
      "that CTD association counts reflect how much a substance has been studied "
      "rather than how dangerous it is, that binding-only measurements are not "
@@ -174,7 +191,7 @@ SECTIONS = [
     # 9장은 모델을 거치지 않는다. 서지정보는 생성이 아니라 전사이고,
     # 맡겼더니 10번의 저널을 9번 것으로 바꿔 적었다(Clinical Toxicology ->
     # Forensic Science International). build_context.bibliography() 가 만든다.
-    ("9", "References", 1, ["bibliography"], None),
+    ("10", "References", 1, ["bibliography"], None),
 ]
 
 

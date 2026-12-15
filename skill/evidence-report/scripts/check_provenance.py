@@ -51,11 +51,12 @@ def check_report_citations(lit, problems, notes):
         notes.append("보고서가 아직 없어 인용 대조를 건너뛴다.")
         return
     text = rpt.read_text(encoding="utf-8")
-    sec = text.split("## 9. References", 1)
-    if len(sec) < 2:
-        problems.append("보고서에 '## 9. References' 절이 없다.")
+    # 절 번호를 박아 두지 않는다. 절을 하나 넣으면 뒤 번호가 밀린다.
+    m = re.search(r"^##\s*\d+\.\s*References\s*$", text, re.M)
+    if not m:
+        problems.append("보고서에 References 절이 없다.")
         return
-    body = sec[1]
+    body = text[m.end():]
     for r in lit:
         # DOI 는 본문 어디에 있어도 된다. 저널·제목은 그 DOI 줄에 있어야 한다.
         line = next((ln for ln in body.splitlines() if r["doi"] in ln), None)
