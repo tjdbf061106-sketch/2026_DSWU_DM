@@ -31,7 +31,7 @@ FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약�
 | 사용 DB | ChEMBL · UniProt · Reactome · CTD · ClinPGx · PubChem · PubMed |
 | 네트워크 | 노드 **860** · 간선 **4722** (물질 40 · 단백질 211 · 경로 255 · 변이 293 · 정신질환 28 · 약동학유전자 20 · 호흡유해결과 13) |
 | 근거표 | **8,836행** (관측 8,611 · 추론 225) |
-| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 약 16.0쪽, 표 16 · 그림 8, Solar Pro 4 작성 |
+| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 15쪽 (Word 실측), 표 14 · 그림 8, Solar Pro 4 작성 |
 
 > **상승작용이 증명된 것이 아닙니다.** 혼합 노출 실험은 하지 않았습니다. 공통 노드 수는 **상호작용 가능성의 지표**이며 가설입니다.
 
@@ -106,7 +106,7 @@ flowchart TB
 | [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원본 13개 파일, 매니페스트 13행, 물질 42개, 문헌 12편 |
 | [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 5개, 결과표 10개, 그림 5장, 시도 기록 61항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
-| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (약 16.0쪽) + 생성 코드·기록 |
+| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (15쪽 (Word 실측)) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
 | [`scripts/`](scripts/README.md) | DB 수집 스크립트 (`data/`를 만드는 코드) | 수집 7개 + Solar 클라이언트 + 저장소 점검 |
 | [`configs/`](configs/README.md) | 확정 설정 | `project.local.yaml` (대상 AO·필터 기준·시드) |
@@ -121,7 +121,7 @@ flowchart TB
 | 스킬 재현성 | 20 | [`skill/`](skill/), [`docs/reproduction_test.md`](docs/reproduction_test.md) | 깨끗한 클론에서 재실행해 대조한 기록. 보고서 문장은 사람이 고치지 않음 |
 | 추가 점수 | 20 | 보고서 §5·§6 | 정신질환 338행·28질환, 개인차 209주석·79유전자 |
 
-동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(약 16.0쪽).
+동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(15쪽 (Word 실측)).
 
 ## 보고서 필수 내용이 있는 곳
 
