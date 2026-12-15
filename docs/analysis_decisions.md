@@ -106,7 +106,7 @@ HALAZEPAM      pchembl=4.70  AC50=20000.0 nM  Binding affinity towards human OPR
 
 | 값 | 건수 | 실제로 무엇인가 |
 |---|---:|---|
-| `Unchecked` | 162 | 표적명이 비어 있음. **실제로는 GABA-A 수용체 측정** → `target_chembl_id` 로 복구 예정 (아래) |
+| `Unchecked` | 162 | ChEMBL 이 표적을 **배정하지 않은** 항목(`CHEMBL612545`). 복구 불가 — 아래 보충 참조 |
 | `Rattus norvegicus` | 39 | 종 이름이 표적명 칸에 들어옴. 동물 개체 수준 측정 |
 | `Prelamin-A/C` | 10 | PubChem qHTS 대량 스크리닝 산물. 약리 표적 아님 |
 | `Albumin` | 4 | 혈청 단백 결합 측정 (PAMPA). 표적 아님 |
@@ -138,7 +138,63 @@ AMOBARBITAL, BUTALBITAL, GLUTETHIMIDE, MEPROBAMATE, METHAQUALONE, METHYPRYLON, P
 
 | 할 일 | 이유 |
 |---|---|
-| `Unchecked` 162건을 `target_chembl_id` 로 복구 | 표적명만 비어 있고 실제로는 GABA-A 측정. 버리면 핵심 근거를 잃는다 |
-| ChEMBL 표적 → UniProt → 유전자 매핑 | 2026-12-15 현재 ChEMBL 서버 장애(`status.json` 도 HTTP 500). 복구 후 재실행 |
-| ETHINAMATE (CHEMBL1576) 재시도 | 같은 장애로 수집 실패 |
+| ~~`Unchecked` 162건 복구~~ | **불가로 판명.** 아래 보충 참조 |
+| ~~ChEMBL 표적 → UniProt 매핑~~ | ✅ **완료.** API 우회 경로로 해결 (아래 보충) |
+| ETHINAMATE (CHEMBL1576) 재시도 | ChEMBL API 장애로 수집 실패. 42개 중 1개 |
 | AO 쪽 근거 수집 | AOP-Wiki 공백이므로 CTD·SIDER·ClinicalTrials.gov 로 호흡 억제 근거 확보 |
+
+---
+
+## 보충 (2026-12-15 추가) — 앞의 판단 두 가지를 데이터로 수정했다
+
+### 1. `Unchecked` 162건은 복구할 수 없다
+
+처음에 "표적명만 비어 있고 실제로는 GABA-A 측정이므로 `target_chembl_id` 로 복구하겠다"고 적었으나 **틀렸습니다.**
+162건 전부의 `target_chembl_id` 가 `CHEMBL612545` 이고, 이것은 ChEMBL 이 **표적을 배정하지 않은 상태 자체**를 가리키는 ID입니다.
+복구할 대상이 없습니다.
+
+`assay_description` 에는 "rat GABA-A receptor alpha-5/beta-2/gamma-2 ... HEK293" 이라고 쓰여 있지만,
+그 문장을 읽고 GABA-A 라고 판단하는 것은 **분석자의 해석**이지 DB 기록이 아닙니다.
+지침서의 `관측 vs 추론` 구분에 따라 `db_recorded` 로 쓸 수 없으므로 주 분석에서 제외합니다.
+
+### 2. 표적 제외 기준을 이름 목록에서 UniProt 매핑 유무로 바꿨다
+
+처음에는 `Unchecked`, `Albumin`, `Rattus norvegicus` 같은 **이름을 손으로 나열해** 걸렀습니다.
+UniProt 매핑을 붙여 보니 매핑되지 않는 표적 15개가 정확히 그 부류였습니다:
+
+```
+DG-75 · Saccharomyces cerevisiae · Cavia porcellus · Oryctolagus cuniculus
+Mus musculus · Rattus norvegicus · Monoclonal antibody (mAb) 2E2 · Unchecked
+ADMET · Xenopus laevis · Bos taurus · Aorta · Lymphoblastoid cell · HEK293 · Monkey
+```
+
+전부 종·세포주·조직·미배정 항목이며 **단백질이 아닙니다.**
+따라서 기준을 **"UniProt 매핑이 없으면 단백질 노드로 쓰지 않는다"** 로 바꿨습니다.
+손으로 만든 목록보다 낫습니다. 관리할 필요가 없고, 제외 사유가 데이터에 있으며, 새 물질을 추가해도 그대로 작동합니다.
+제외된 항목은 버리지 않고 `chembl_targets_*.csv` 에 `is_protein=no` 와 사유를 적어 남깁니다.
+
+### 3. ChEMBL `/target` API 장애를 FTP 매핑 파일로 우회했다
+
+2026-12-15 현재 `https://www.ebi.ac.uk/chembl/api/data/target/...` 이 70초 지연 후 HTTP 500 을 반환합니다
+(같은 시각 `molecule` 과 `status` 는 200). 복구를 기다리는 대신 EBI 가 제공하는
+`chembl_uniprot_mapping.txt` (chembl_37, 2026-05-01) 를 썼습니다.
+
+- 같은 기관의 같은 데이터이고 **3.8초에 179개 중 164개(92%)** 를 해결
+- 단백질 복합체가 소단위로 풀려 있어 오히려 유리함:
+  `GABA-A receptor; alpha-1/beta-2/gamma-2` → `GABRA1` + `GABRB2` + `GABRG2`
+  복합체를 노드 하나로 두면 **어느 소단위를 공유하는지** 알 수 없다
+- API 가 복구돼도 이 경로를 계속 쓴다 (빠르고 버전이 고정돼 재현에 유리)
+
+**버전 불일치 기록:** 활성·기전 자료는 live API(ChEMBL 35)에서, 매핑은 FTP(chembl_37)에서 받았습니다.
+표적 ID 는 버전 간 안정적이지만, 재현 시 차이가 날 수 있으므로 매니페스트에 양쪽 버전을 적었습니다.
+
+### 결과
+
+| 산출 | 수 |
+|---|---:|
+| 표적–단백질 연결 | 320행 |
+| 고유 단백질 (UniProt) | 211개 |
+| **고유 유전자** | **174개 (사람 99개)** |
+| Reactome 경로 ID | 255개 |
+
+Reactome ID 를 UniProt 조회에서 함께 받아, **경로 층 연결에 별도 수집이 필요 없게** 됐습니다.
