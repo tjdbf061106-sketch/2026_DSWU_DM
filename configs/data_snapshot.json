@@ -1,0 +1,6 @@
+{
+  "snapshot_date": "20261215",
+  "description": "data/raw 에 들어 있는 원시 파일에 붙은 수집 날짜 (YYYYMMDD). 분석 스크립트는 이 값만 쓰고 실행 당일 날짜를 쓰지 않는다.",
+  "set_by": "scripts/*.py 를 --new-snapshot 으로 실행하면 갱신된다",
+  "updated": "2026-12-16"
+}

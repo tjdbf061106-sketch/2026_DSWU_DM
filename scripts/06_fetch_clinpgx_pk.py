@@ -50,8 +50,17 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 CACHE = ROOT / ".cache"
 MANIFEST = ROOT / "data" / "sources_manifest.csv"
-TODAY = datetime.date.today()
-STAMP = TODAY.strftime("%Y%m%d")
+# 수집 날짜는 configs/data_snapshot.json 이 정한다.
+# --new-snapshot 을 주면 오늘 날짜로 새 스냅샷을 열고 설정을 갱신한다.
+# 그 플래그가 없으면 기존 스냅샷을 채운다. 3단계를 어제 돌리고 4단계를
+# 오늘 돌려도 같은 스냅샷을 읽고 쓴다는 뜻이다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import resolve_stamp, raw_path, read_required  # noqa: E402
+
+STAMP = resolve_stamp()
+# 접근일은 스냅샷에서 파생한다. 파일 이름이 20261215 인데 매니페스트의
+# accessed 가 오늘로 적히면 두 기록이 어긋난다.
+TODAY = datetime.date(int(STAMP[:4]), int(STAMP[4:6]), int(STAMP[6:]))
 
 BASE = "https://api.clinpgx.org/v1/data"
 UA = "Mozilla/5.0 (DSWU data-mining course project; contact via repository)"

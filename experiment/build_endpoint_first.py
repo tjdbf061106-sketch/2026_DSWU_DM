@@ -30,13 +30,21 @@ Metabolism/PK · Toxicity · Efficacy 세 행이지만 연관은 하나다.
 행 수와 고유 연관 수를 나눠 센다.
 """
 import csv
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 RES = ROOT / "experiment" / "results"
-STAMP = "20261215"
+# 스냅샷 날짜는 configs/data_snapshot.json 한 곳에서 온다.
+# 예전에는 datetime.date.today() 로 입력 파일 이름을 만들었다. 수집일과
+# 실행일이 같을 때만 돌아갔고, 하루 지나면 파일을 못 찾았는데 read() 가
+# 조용히 [] 를 돌려줘서 0 이 적힌 보고서가 생성됐다. 두 날짜를 분리한다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import snapshot_date, raw_path, read_required, read_optional  # noqa: E402
+
+STAMP = snapshot_date()
 
 
 def read(p):
@@ -137,7 +145,7 @@ def coverage(nodes, edges, subs_selected):
 
 def pgx_associations():
     """ClinPGx 행 수와 고유 연관 수를 나눠 센다."""
-    raw = read(RAW / f"clinpgx_annotations_{STAMP}.csv")
+    raw = read_required(raw_path("clinpgx_annotations"))
     rows = [r for r in raw if r.get("gene_symbol")]
     pairs = defaultdict(list)
     for r in rows:
@@ -261,7 +269,7 @@ def fig7_two_directions(ep, cov, cls_of):
 def main():
     nodes = read(RES / "nodes.csv")
     edges = read(RES / "edges.csv")
-    sel = {r["input_name"] for r in read(RAW / f"ctd_chemical_map_{STAMP}.csv")}
+    sel = {r["input_name"] for r in read_required(raw_path("ctd_chemical_map"))}
 
     ep, converging, ao_label, sub_of_ao = endpoint_first(nodes, edges)
     write(RES / "s12_endpoint_first_genes.csv", ep, list(ep[0]))

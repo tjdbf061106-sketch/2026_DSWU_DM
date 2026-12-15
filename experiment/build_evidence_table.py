@@ -36,8 +36,20 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 RES = ROOT / "experiment" / "results"
-TODAY = datetime.date.today()
-STAMP = TODAY.strftime("%Y%m%d")
+# 스냅샷 날짜는 configs/data_snapshot.json 한 곳에서 온다.
+# 예전에는 datetime.date.today() 로 입력 파일 이름을 만들었다. 수집일과
+# 실행일이 같을 때만 돌아갔고, 하루 지나면 파일을 못 찾았는데 read() 가
+# 조용히 [] 를 돌려줘서 0 이 적힌 보고서가 생성됐다. 두 날짜를 분리한다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import snapshot_date, raw_path, read_required, read_optional  # noqa: E402
+
+STAMP = snapshot_date()
+
+# 실행 날짜. 생성 시각 표기에만 쓴다. **입력 파일 이름에 쓰지 않는다.**
+RUN_DATE = datetime.date.today()
+# 스냅샷 날짜의 ISO 표기. 자료 접근일·파생 행의 accessed 에 쓴다.
+# 실행일을 쓰면 다시 돌릴 때마다 산출물이 달라져 재현 대조가 깨진다.
+SNAPSHOT_ISO = f"{STAMP[:4]}-{STAMP[4:6]}-{STAMP[6:]}"
 
 FIELDS = ["claim_id", "source_db", "source_record_id", "source_url", "accessed",
           "start_node_type", "start_node_id", "start_node_label",
@@ -113,7 +125,7 @@ def main() -> int:
         rows.append({k: "" for k in FIELDS} | kw | {"claim_id": f"EV{n:05d}"})
 
     # --- ChEMBL 활성: 결합만 측정됐으므로 binds ---
-    for r in read(RAW / f"chembl_activities_{STAMP}.csv"):
+    for r in read_required(raw_path("chembl_activities")):
         add(source_db="ChEMBL", source_record_id=f"CHEMBL_ACT:{r['source_record_id']}",
             source_url=r["source_url"], accessed=r["accessed"],
             start_node_type="chemical", start_node_id=f"CID:{cid.get(r['input_name'],'')}",
@@ -132,7 +144,7 @@ def main() -> int:
     tick("ChEMBL 활성")
 
     # --- ChEMBL 기전: 방향이 있다 ---
-    for r in read(RAW / f"chembl_mechanisms_{STAMP}.csv"):
+    for r in read_required(raw_path("chembl_mechanisms")):
         rel, dirn = ACTION_MAP.get(r["action_type"], ("binds", "unknown"))
         add(source_db="ChEMBL", source_record_id=f"CHEMBL_MEC:{r['source_record_id']}",
             source_url=r["source_url"], accessed=r["accessed"],
@@ -148,7 +160,7 @@ def main() -> int:
     tick("ChEMBL 기전")
 
     # --- UniProt: 표적 -> 유전자 / 단백질 -> 경로 ---
-    for r in read(RAW / f"chembl_targets_{STAMP}.csv"):
+    for r in read_required(raw_path("chembl_targets")):
         if r["is_protein"] != "yes" or not r["uniprot_accession"]:
             continue
         add(source_db="UniProt", source_record_id=f"UNIPROT:{r['uniprot_accession']}",
@@ -181,7 +193,7 @@ def main() -> int:
     tick("UniProt + Reactome")
 
     # --- CTD 유전자 상호작용 ---
-    for r in read(RAW / f"ctd_gene_ixns_{STAMP}.csv"):
+    for r in read_required(raw_path("ctd_gene_ixns")):
         acts = r["interaction_actions"]
         if "metabolic processing" in acts:
             rel, dirn = "metabolized_by", "none"
@@ -207,7 +219,7 @@ def main() -> int:
 
     # --- CTD 질환: marker/mechanism 만. therapeutic 은 유해 결과가 아니다 ---
     skipped_th = 0
-    for r in read(RAW / f"ctd_diseases_{STAMP}.csv"):
+    for r in read_required(raw_path("ctd_diseases")):
         if r["direct_evidence"] == "therapeutic":
             skipped_th += 1
             continue
@@ -227,7 +239,7 @@ def main() -> int:
     tick("CTD 질환")
 
     # --- ClinPGx ---
-    for r in read(RAW / f"clinpgx_annotations_{STAMP}.csv"):
+    for r in read_required(raw_path("clinpgx_annotations")):
         if not r["gene_symbol"]:
             continue
         lvl = r["level_of_evidence"]
@@ -258,7 +270,7 @@ def main() -> int:
                 continue
             add(source_db="(this analysis)",
                 source_record_id=f"PAIR:{r['substance_a']}|{r['substance_b']}|{kind}",
-                source_url="experiment/results/pair_scores.csv", accessed=TODAY.isoformat(),
+                source_url="experiment/results/pair_scores.csv", accessed=SNAPSHOT_ISO,
                 start_node_type="chemical", start_node_id=f"CID:{cid.get(r['substance_a'],'')}",
                 start_node_label=r["substance_a"],
                 relation="proposed_link", direction="none",

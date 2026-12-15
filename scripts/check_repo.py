@@ -12,6 +12,7 @@ configs/project.local.yaml 셋 다 없는데 스킬이 읽으라고 지시했다
 """
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import sys
@@ -101,6 +102,40 @@ def main() -> int:
             if pat in txt and "ENV_KEY" not in txt and ".env" not in txt:
                 problems.append(f"비밀값으로 보이는 문자열: {f.relative_to(ROOT)} ({pat})")
     print("  비밀값 점검 완료")
+
+    # ---- 날짜 의존성 점검 -------------------------------------------------
+    # 분석 스크립트가 입력 파일 이름을 실행 당일 날짜로 만들면, 수집일과
+    # 실행일이 다른 날 입력을 못 찾는다. 예전 read() 가 없는 파일에 빈
+    # 목록을 돌려줬기 때문에 터지지도 않고 0 이 적힌 보고서가 나왔다.
+    # 외부 재현 시험에서 실제로 그렇게 됐다. 다시 들어오지 못하게 막는다.
+    date_calls = ("date.today()", "datetime.now()", "date.today().strftime")
+    for f in sorted((ROOT / "experiment").glob("build_*.py")):
+        txt = f.read_text(encoding="utf-8")
+        for ln_no, ln in enumerate(txt.splitlines(), 1):
+            if ln.lstrip().startswith("#"):
+                continue
+            if any(c in ln for c in date_calls) and "RUN_DATE" not in ln:
+                problems.append(
+                    f"분석 스크립트가 실행 날짜를 씁니다: "
+                    f"{f.relative_to(ROOT)}:{ln_no} - {ln.strip()}")
+        # STAMP 는 반드시 중앙 설정에서 와야 한다.
+        if "STAMP" in txt and "snapshot_date()" not in txt:
+            problems.append(f"STAMP 가 중앙 설정에서 오지 않습니다: {f.relative_to(ROOT)}")
+        # 없는 입력을 조용히 넘기는 read() 가 원시 자료에 쓰이면 안 된다.
+        if 'read(RAW /' in txt:
+            problems.append(f"원시 입력에 read() 사용 (없으면 조용히 0): {f.relative_to(ROOT)}")
+    snap = ROOT / "configs" / "data_snapshot.json"
+    if not snap.exists():
+        problems.append("configs/data_snapshot.json 이 없습니다.")
+    else:
+        stamp = json.loads(snap.read_text(encoding="utf-8")).get("snapshot_date", "")
+        if not re.fullmatch(r"\d{8}", str(stamp)):
+            problems.append(f"snapshot_date 형식 오류: {stamp!r}")
+        elif not list((ROOT / "data" / "raw").glob(f"*_{stamp}.csv")):
+            problems.append(f"스냅샷 {stamp} 에 해당하는 원시 파일이 없습니다.")
+        else:
+            n = len(list((ROOT / "data" / "raw").glob(f"*_{stamp}.csv")))
+            print(f"  날짜 의존성 점검 완료 (스냅샷 {stamp} · 원시 파일 {n}개)")
 
     if problems:
         print(f"\n  문제 {len(problems)}개:")

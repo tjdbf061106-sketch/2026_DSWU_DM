@@ -28,7 +28,8 @@ FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약�
 |---|---|
 | 대상 부작용 | 호흡 억제 (중추신경 억제의 결과) |
 | 분석 물질 | INCB 통제물질 373행 → 고유 320개 → **42개** |
-| 사용 DB | ChEMBL · UniProt · Reactome · CTD · ClinPGx · PubChem · PubMed |
+| 사용 DB | **직접 조회 7종**: ChEMBL · UniProt · Reactome · CTD · ClinPGx · STRING · ClinicalTrials.gov |
+| 그 밖의 자료 | AOP-Wiki(조사만 수행, 호흡억제 AOP 없음) · PubChem(수업 제공 대조표의 CID·InChIKey) · PubMed(참고문헌 검증) |
 | 네트워크 | 노드 **860** · 간선 **4722** (물질 40 · 단백질 211 · 경로 255 · 변이 293 · 정신질환 28 · 약동학유전자 20 · 호흡유해결과 13) |
 | 근거표 | **8,836행** (관측 8,611 · 추론 225) |
 | 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 15쪽 (Word 실측), 표 14 · 그림 8, Solar Pro 4 작성 |

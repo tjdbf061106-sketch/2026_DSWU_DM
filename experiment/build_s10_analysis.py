@@ -39,8 +39,20 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 RES = ROOT / "experiment" / "results"
 FIG = ROOT / "experiment" / "figures"
-TODAY = datetime.date.today()
-STAMP = TODAY.strftime("%Y%m%d")
+# 스냅샷 날짜는 configs/data_snapshot.json 한 곳에서 온다.
+# 예전에는 datetime.date.today() 로 입력 파일 이름을 만들었다. 수집일과
+# 실행일이 같을 때만 돌아갔고, 하루 지나면 파일을 못 찾았는데 read() 가
+# 조용히 [] 를 돌려줘서 0 이 적힌 보고서가 생성됐다. 두 날짜를 분리한다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import snapshot_date, raw_path, read_required, read_optional  # noqa: E402
+
+STAMP = snapshot_date()
+
+# 실행 날짜. 생성 시각 표기에만 쓴다. **입력 파일 이름에 쓰지 않는다.**
+RUN_DATE = datetime.date.today()
+# 스냅샷 날짜의 ISO 표기. 자료 접근일·파생 행의 accessed 에 쓴다.
+# 실행일을 쓰면 다시 돌릴 때마다 산출물이 달라져 재현 대조가 깨진다.
+SNAPSHOT_ISO = f"{STAMP[:4]}-{STAMP[4:6]}-{STAMP[6:]}"
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "figure.dpi": 150})
 CLASS_COLOR = {
@@ -74,8 +86,8 @@ def write(p: Path, rows: list[dict]) -> None:
 def main() -> int:
     RES.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
-    dis = read(RAW / f"ctd_diseases_{STAMP}.csv")
-    pgx = read(RAW / f"clinpgx_annotations_{STAMP}.csv")
+    dis = read_required(raw_path("ctd_diseases"))
+    pgx = read_required(raw_path("clinpgx_annotations"))
     cls = {r["input_name"]: r["drug_class"] for r in dis}
     cls.update({r["input_name"]: r["drug_class"] for r in pgx})
 
@@ -187,7 +199,7 @@ def main() -> int:
         gene_sub[r["gene_symbol"]].add(r["input_name"])
     L = [
         "# 추가 분석 — 정신질환 연관과 개인차", "",
-        f"생성 {TODAY.isoformat()} · `experiment/build_s10_analysis.py`", "",
+        f"생성 {RUN_DATE.isoformat()} · `experiment/build_s10_analysis.py`", "",
         "## 1. 정신질환·인지 결과 (CTD)", "",
         f"- 연관 **{len(psy)}행** · 질환 **{len({r['disease_name'] for r in psy})}종** · "
         f"물질 **{len(bysub)}개**",

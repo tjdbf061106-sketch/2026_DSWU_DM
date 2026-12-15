@@ -76,7 +76,22 @@ def _repeat_header(row):
 
 def flush_table(doc, buf):
     """마크다운 표를 Word 표로 옮긴다. 구분선(---)은 버린다."""
-    rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in buf]
+    # 칸을 나눌 때 \| 는 칸 구분자가 아니라 글자 그대로의 세로줄이다.
+    # 정규식 ^(CYP[0-9]\|...)$ 가 표에 들어오면서 한 칸이 셋으로 쪼개졌다.
+    # 모델은 마크다운 규칙대로 이스케이프했고 분할기가 그것을 몰랐다.
+    def split_row(r: str) -> list[str]:
+        cells, cur, i = [], [], 0
+        body = r.strip().strip("|")
+        while i < len(body):
+            if body[i] == "\\" and i + 1 < len(body) and body[i + 1] == "|":
+                cur.append("|"); i += 2; continue
+            if body[i] == "|":
+                cells.append("".join(cur).strip()); cur = []; i += 1; continue
+            cur.append(body[i]); i += 1
+        cells.append("".join(cur).strip())
+        return cells
+
+    rows = [split_row(r) for r in buf]
     rows = [r for r in rows if not all(set(c) <= set("-: ") for c in r)]
     if not rows:
         return

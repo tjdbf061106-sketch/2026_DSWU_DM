@@ -31,8 +31,16 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# 입력 스냅샷은 configs/data_snapshot.json 한 곳에서 온다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import raw_path, read_required  # noqa: E402
 OUT = ROOT / "data" / "chemical_list.csv"
-TODAY = datetime.date.today().isoformat()
+# 접근일도 스냅샷에서 파생한다. 입력이 20261215 인데 기록이
+# 오늘로 적히면 두 기록이 어긋난다.
+from snapshot import snapshot_date  # noqa: E402
+_S = snapshot_date()
+TODAY = f"{_S[:4]}-{_S[4:6]}-{_S[6:]}"
 
 # 계열 분류. 보고서에서 '계열을 넘나드는 조합'을 보여주려면 분류가 필요하다.
 # ChEMBL 이 계열을 주지 않으므로 이름 규칙으로 나누고, 분류 근거를 열에 남긴다.
@@ -79,13 +87,10 @@ def main() -> int:
     ap.add_argument("--rich-activities", type=int, default=200)
     args = ap.parse_args()
 
-    files = sorted(glob.glob(str(ROOT / "data" / "raw" / "incb_db_coverage_*.csv")))
-    if not files:
-        print("수록 현황 파일이 없습니다. 먼저 scripts/01_audit_db_coverage.py 를 실행하세요.")
-        return 1
-    src = Path(files[-1])
-    with src.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
+    # 예전에는 glob 으로 '가장 최근 파일'을 집었다. 날짜가 다른 파일이
+    # 하나 섞이면 조용히 그쪽을 읽는다. 스냅샷을 명시해 읽는다.
+    src = raw_path("incb_db_coverage")
+    rows = read_required(src)
 
     for r in rows:
         r["act"] = int(r.get("chembl_activities") or 0)

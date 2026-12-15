@@ -1,6 +1,6 @@
 # 네트워크 요약
 
-생성: 2026-12-15 · `experiment/build_network.py`
+생성: 2026-12-16 · `experiment/build_network.py`
 
 ## 규모
 

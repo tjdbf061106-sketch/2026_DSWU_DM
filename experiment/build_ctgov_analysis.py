@@ -29,7 +29,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 RES = ROOT / "experiment" / "results"
-STAMP = "20261215"
+# 스냅샷 날짜는 configs/data_snapshot.json 한 곳에서 온다.
+# 예전에는 datetime.date.today() 로 입력 파일 이름을 만들었다. 수집일과
+# 실행일이 같을 때만 돌아갔고, 하루 지나면 파일을 못 찾았는데 read() 가
+# 조용히 [] 를 돌려줘서 0 이 적힌 보고서가 생성됐다. 두 날짜를 분리한다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import snapshot_date, raw_path, read_required, read_optional  # noqa: E402
+
+STAMP = snapshot_date()
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 # 정신질환 패턴은 build_network.py 에 한 번만 둔다. 두 군데 적어 두면
@@ -54,9 +61,9 @@ def norm(s: str) -> str:
 
 
 def main():
-    studies = read(RAW / f"ctgov_studies_{STAMP}.csv")
-    lookup = read(RAW / f"ctgov_lookup_{STAMP}.csv")
-    ctd = read(RAW / f"ctd_diseases_{STAMP}.csv")
+    studies = read_required(raw_path("ctgov_studies"))
+    lookup = read_required(raw_path("ctgov_lookup"))
+    ctd = read_required(raw_path("ctd_diseases"))
 
     # 1) 등록부: 물질별 정신질환 연구 조건
     reg = defaultdict(set)

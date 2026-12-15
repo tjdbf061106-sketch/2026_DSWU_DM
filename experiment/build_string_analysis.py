@@ -20,13 +20,21 @@ ChEMBL·CTD 와 독립된 세 번째 증거선이다.
     이 받치는 간선과, text mining 만으로 선 간선을 구분한다.
 """
 import csv
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 RES = ROOT / "experiment" / "results"
-STAMP = "20261215"
+# 스냅샷 날짜는 configs/data_snapshot.json 한 곳에서 온다.
+# 예전에는 datetime.date.today() 로 입력 파일 이름을 만들었다. 수집일과
+# 실행일이 같을 때만 돌아갔고, 하루 지나면 파일을 못 찾았는데 read() 가
+# 조용히 [] 를 돌려줘서 0 이 적힌 보고서가 생성됐다. 두 날짜를 분리한다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import snapshot_date, raw_path, read_required, read_optional  # noqa: E402
+
+STAMP = snapshot_date()
 
 HARD = ("experiments", "curated_databases")   # 실측·큐레이션 근거
 SOFT = ("text_mining",)                        # 동시 언급
@@ -57,9 +65,9 @@ def classify(r):
 
 
 def main():
-    full = read(RAW / f"string_network_{STAMP}.csv")
-    phys = read(RAW / f"string_physical_{STAMP}.csv")
-    look = read(RAW / f"string_lookup_{STAMP}.csv")
+    full = read_required(raw_path("string_network"))
+    phys = read_required(raw_path("string_physical"))
+    look = read_required(raw_path("string_lookup"))
     seeds = read(RES / "s12_endpoint_first_genes.csv")
 
     for r in full:

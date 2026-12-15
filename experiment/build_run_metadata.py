@@ -27,8 +27,20 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 RES = ROOT / "experiment" / "results"
-TODAY = datetime.date.today()
-STAMP = TODAY.strftime("%Y%m%d")
+# 스냅샷 날짜는 configs/data_snapshot.json 한 곳에서 온다.
+# 예전에는 datetime.date.today() 로 입력 파일 이름을 만들었다. 수집일과
+# 실행일이 같을 때만 돌아갔고, 하루 지나면 파일을 못 찾았는데 read() 가
+# 조용히 [] 를 돌려줘서 0 이 적힌 보고서가 생성됐다. 두 날짜를 분리한다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import snapshot_date, raw_path, read_required, read_optional  # noqa: E402
+
+STAMP = snapshot_date()
+
+# 실행 날짜. 생성 시각 표기에만 쓴다. **입력 파일 이름에 쓰지 않는다.**
+RUN_DATE = datetime.date.today()
+# 스냅샷 날짜의 ISO 표기. 자료 접근일·파생 행의 accessed 에 쓴다.
+# 실행일을 쓰면 다시 돌릴 때마다 산출물이 달라져 재현 대조가 깨진다.
+SNAPSHOT_ISO = f"{STAMP[:4]}-{STAMP[4:6]}-{STAMP[6:]}"
 
 
 def read(p: Path) -> list[dict]:
@@ -56,17 +68,19 @@ def count_attempts() -> int:
 
 def main() -> int:
     RES.mkdir(parents=True, exist_ok=True)
-    chems = read(ROOT / "data" / "chemical_list.csv")
-    cov = read(next(iter(sorted(RAW.glob("incb_db_coverage_*.csv"))), Path("x")))
-    excl = read(next(iter(sorted(RAW.glob("incb_excluded_rows_*.csv"))), Path("x")))
-    acts = read(RAW / f"chembl_activities_{STAMP}.csv")
-    mechs = read(RAW / f"chembl_mechanisms_{STAMP}.csv")
-    tgts = read(RAW / f"chembl_targets_{STAMP}.csv")
-    ctd_map = read(RAW / f"ctd_chemical_map_{STAMP}.csv")
-    ctd_ixn = read(RAW / f"ctd_gene_ixns_{STAMP}.csv")
-    ctd_dis = read(RAW / f"ctd_diseases_{STAMP}.csv")
-    pgx_look = read(RAW / f"clinpgx_lookup_{STAMP}.csv")
-    pgx = read(RAW / f"clinpgx_annotations_{STAMP}.csv")
+    # glob 으로 아무 날짜 파일이나 집던 것을 스냅샷 명시로 바꿨다.
+    # 날짜가 다른 파일이 하나 섞이면 조용히 그쪽을 읽어 감사표가 틀어진다.
+    chems = read_required(ROOT / "data" / "chemical_list.csv")
+    cov = read_required(raw_path("incb_db_coverage"))
+    excl = read_required(raw_path("incb_excluded_rows"))
+    acts = read_required(raw_path("chembl_activities"))
+    mechs = read_required(raw_path("chembl_mechanisms"))
+    tgts = read_required(raw_path("chembl_targets"))
+    ctd_map = read_required(raw_path("ctd_chemical_map"))
+    ctd_ixn = read_required(raw_path("ctd_gene_ixns"))
+    ctd_dis = read_required(raw_path("ctd_diseases"))
+    pgx_look = read_required(raw_path("clinpgx_lookup"))
+    pgx = read_required(raw_path("clinpgx_annotations"))
     nodes = read(RES / "nodes.csv")
     edges = read(RES / "edges.csv")
     pairs = read(RES / "pair_scores.csv")
@@ -133,7 +147,7 @@ def main() -> int:
         audit.append({
             "stage": stage, "unit": unit, "from_id": frm, "to_id": to, "join_key": key,
             "n_in": n_in, "n_out": n_out, "n_lost": lost,
-            "loss_reason": reason, "note": note, "accessed": TODAY.isoformat(),
+            "loss_reason": reason, "note": note, "accessed": SNAPSHOT_ISO,
             "stage_en": en[0], "unit_en": en[1], "from_en": en[2],
             "to_en": en[3], "join_key_en": en[4], "reason_en": en[5]})
 
@@ -211,7 +225,7 @@ def main() -> int:
               ("shared_genes_specific", "shared_genes_group",
                "shared_pathways", "shared_pk", "shared_adverse_outcomes"))]
     meta = {
-        "generated": TODAY.isoformat(),
+        "generated": RUN_DATE.isoformat(),
         "git_commit": git("rev-parse", "HEAD")[:12],
         "git_remote": git("config", "--get", "remote.origin.url"),
         "python": sys.version.split()[0],

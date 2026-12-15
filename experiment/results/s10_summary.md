@@ -1,6 +1,6 @@
 # 추가 분석 — 정신질환 연관과 개인차
 
-생성 2026-12-15 · `experiment/build_s10_analysis.py`
+생성 2026-12-16 · `experiment/build_s10_analysis.py`
 
 ## 1. 정신질환·인지 결과 (CTD)
 

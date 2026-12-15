@@ -44,8 +44,20 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "experiment" / "results"
-TODAY = datetime.date.today()
-STAMP = TODAY.strftime("%Y%m%d")
+# 스냅샷 날짜는 configs/data_snapshot.json 한 곳에서 온다.
+# 예전에는 datetime.date.today() 로 입력 파일 이름을 만들었다. 수집일과
+# 실행일이 같을 때만 돌아갔고, 하루 지나면 파일을 못 찾았는데 read() 가
+# 조용히 [] 를 돌려줘서 0 이 적힌 보고서가 생성됐다. 두 날짜를 분리한다.
+sys.path.insert(0, str(ROOT / "configs"))
+from snapshot import snapshot_date, raw_path, read_required, read_optional  # noqa: E402
+
+STAMP = snapshot_date()
+
+# 실행 날짜. 생성 시각 표기에만 쓴다. **입력 파일 이름에 쓰지 않는다.**
+RUN_DATE = datetime.date.today()
+# 스냅샷 날짜의 ISO 표기. 자료 접근일·파생 행의 accessed 에 쓴다.
+# 실행일을 쓰면 다시 돌릴 때마다 산출물이 달라져 재현 대조가 깨진다.
+SNAPSHOT_ISO = f"{STAMP[:4]}-{STAMP[4:6]}-{STAMP[6:]}"
 
 PCHEMBL_MIN = 6.0          # 1 uM 이하. docs/analysis_decisions.md 참조
 ASSAY_KEEP = {"B", "F"}    # 결합·기능. A(약동학)·T(독성)은 표적 결합이 아니다
@@ -125,9 +137,9 @@ def read(path: Path) -> list[dict]:
 
 def main() -> int:
     chems = read(ROOT / "data" / "chemical_list.csv")
-    acts = read(RAW / f"chembl_activities_{STAMP}.csv")
-    mechs = read(RAW / f"chembl_mechanisms_{STAMP}.csv")
-    tmap = read(RAW / f"chembl_targets_{STAMP}.csv")
+    acts = read_required(raw_path("chembl_activities"))
+    mechs = read_required(raw_path("chembl_mechanisms"))
+    tmap = read_required(raw_path("chembl_targets"))
     if not (chems and acts and tmap):
         print("입력 파일이 없습니다. scripts/03, 04 를 먼저 실행하세요.")
         return 1
@@ -218,8 +230,8 @@ def main() -> int:
                 })
 
     # --- 간선 4: 약동학(PK). ChEMBL 이 못 주는 층이라 CTD·ClinPGx 에서 가져온다 ---
-    ctd_ixn = read(RAW / f"ctd_gene_ixns_{STAMP}.csv")
-    pgx = read(RAW / f"clinpgx_annotations_{STAMP}.csv")
+    ctd_ixn = read_required(raw_path("ctd_gene_ixns"))
+    pgx = read_required(raw_path("clinpgx_annotations"))
     pk_edges = 0
     for r in ctd_ixn:
         acts = r["interaction_actions"]
@@ -258,7 +270,7 @@ def main() -> int:
         pk_edges += 1
 
     # --- 간선 5: 물질 -> 유해 결과(AO). CTD 의 marker/mechanism 만 ---
-    ctd_dis = read(RAW / f"ctd_diseases_{STAMP}.csv")
+    ctd_dis = read_required(raw_path("ctd_diseases"))
     ao_edges = 0
     ao_dropped = 0
     for r in ctd_dis:
@@ -312,7 +324,7 @@ def main() -> int:
     # 변이는 유전자가 아니다. CYP2D6 를 공유하는 것과 CYP2D6*4 를 공유하는
     # 것은 다른 주장이므로 pk_gene 과 따로 센다.
     var_edges = 0
-    for r in read(RAW / f"clinpgx_annotations_{STAMP}.csv"):
+    for r in read_required(raw_path("clinpgx_annotations")):
         gene = (r.get("gene_symbol") or "").strip()
         alleles = (r.get("alleles") or "").strip()
         if not gene or not alleles:
@@ -462,7 +474,7 @@ def main() -> int:
     pk_n = sum(1 for r in hs_all if r["shared_pk"])
     lines = [
         "# 네트워크 요약", "",
-        f"생성: {TODAY.isoformat()} · `experiment/build_network.py`", "",
+        f"생성: {RUN_DATE.isoformat()} · `experiment/build_network.py`", "",
         "## 규모", "",
         "| 항목 | 수 |", "|---|---:|",
         f"| 물질 노드 | {len(subs)} |",
