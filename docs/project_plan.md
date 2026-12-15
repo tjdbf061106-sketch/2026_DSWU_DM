@@ -6,15 +6,15 @@
 
 | # | 결정할 것 | 왜 필요한가 | 상태 |
 |---:|---|---|---|
-| A2 | **대상 AO / 설명 방식** | 선후 관계가 아니다. 리스트를 좁히는 기준이 AO 이고, AO 가 쓸 만한지는 물질이 거기 닿는지로 정해진다. 후보 비교는 [`ao_candidate_survey.md`](ao_candidate_survey.md) | ⛔ 미정 |
+| A2 | **대상 AO** | **호흡 억제(중추신경 억제의 결과)** 로 확정. GABA-A 양성조절 20종 + µ-오피오이드 작용 5종이 수렴. 근거와 계산은 [`analysis_decisions.md`](analysis_decisions.md) | ✅ 완료 (2026-12-15) |
 | A1 | **분석 대상 물질** | 42개 확정. `data/chemical_list.csv` (규칙: 활성≥50 AND (기전≥1 OR 활성≥200)) | ✅ 완료 (2026-12-15) |
-| A3 | 종(species) 기준 | human 한정인지, rat/mouse 근거도 포함할지 | ⛔ 미정 |
+| A3 | 종(species) 기준 | **사람 우선(796건), 설치류는 분리 기록**. [`analysis_decisions.md`](analysis_decisions.md) | ✅ 완료 (2026-12-15) |
 | A4 | Solar Pro 4 호출 환경 | 보고서 생성 모델. API 키·엔드포인트·호출 방법 | ✅ 해결 (2026-12-15) |
-| A5 | 사용할 DB 확정 | [`database_survey.md`](database_survey.md)에서 선택 | 🔶 후보만 정리됨 |
+| A5 | 사용할 DB 확정 | ChEMBL(수집 완료) · UniProt · Reactome · CTD · SIDER · ClinicalTrials.gov · AOP-Wiki(보조) | 🔶 ChEMBL 완료, 나머지 예정 |
 
 > **ClinPGx 주의:** 구 `api.pharmgkb.org` 는 연결되지 않습니다. `https://api.clinpgx.org/v1/data` 를 쓰고, 주석 수는 `clinicalAnnotation?relatedChemicals.accessionId=` 로 셉니다 (`chemical` 응답에 `counts` 필드 없음).
 
-> A1·A2가 정해지기 전까지는 수집 스크립트를 "실행"하지 않고 **구조와 템플릿만** 준비합니다.
+> A1·A2·A3 모두 확정됐습니다 (2026-12-15). 수집을 진행합니다.
 
 ### A1 보충 — 물질 리스트에 필요한 정보
 
@@ -33,8 +33,8 @@
 | S1 구조 정비 | 폴더·문서·스킬 초안 | 과제 공지 | ✅ 완료 |
 | S1b 환경·모델 연결 | `.venv`, `requirements.lock.txt`, `scripts/solar_client.py` | — | ✅ 완료. Solar Pro 4 호출 확인 |
 | S2 대상 확정 | `data/chemical_list.csv` | 대조표 + DB 수록 조사 | ✅ 물질 42개 확정. AO·종은 미정 |
-| S3 AOP 역추적 | `data/raw/aopwiki_*.csv` | AOP-Wiki | 🔶 스크립트 완성·검증됨(`scripts/03_fetch_aopwiki.py`). **A2 확정 후 실행** |
-| S4 물질 중심 수집 | `data/chem/*.csv` | PubChem, ChEMBL, CTD 등 | 물질별 ID·assay·표적 확보 |
+| S3 AOP 역추적 | `data/raw/aopwiki_*.csv` | AOP-Wiki | 🔶 **보조 역할로 축소.** 호흡 억제 AOP 가 존재하지 않음을 확인했고 그 공백 자체를 결과로 기록 (`05_fetch_aopwiki.py`) |
+| S4 물질 중심 수집 | `data/raw/chembl_*.csv` | PubChem, ChEMBL, CTD | 🔶 ChEMBL 활성 1,811건·기전 37건 완료. 표적→UniProt 매핑은 ChEMBL 장애로 대기 |
 | S5 질환 중심 수집 | `data/disease/*.csv` | CTD, Open Targets, ClinicalTrials.gov 등 | 신경·정신질환 관련 유전자·단백질 확보 |
 | S6 식별자 정규화 | `experiment/results/nodes.csv`, `edges.csv` | S3–S5 | 동의어 충돌·종 불일치·중복 처리 규칙 기록 |
 | S7 근거표 작성 | `experiment/results/evidence_table.csv` | S6 | 1행 = 1주장. [`evidence_table_spec.md`](evidence_table_spec.md) 준수 |
