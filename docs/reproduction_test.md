@@ -154,3 +154,27 @@ python skill/evidence-report/scripts/check_provenance.py
 |---:|---|---|---|
 | 1 | 2026-12-15 | 문제 3건 | 생성기 영문 열 · 그림 비결정성 2건 · 낡은 부제 |
 | 1 재시험 | 2026-12-15 | **통과** | `git_commit` 외 전부 바이트 동일 |
+
+---
+
+## 3차 재현 시험 — 2026-12-15 (커밋 `3b23cab`)
+
+감점 요인 6건을 고친 뒤 채점자와 같은 조건으로 다시 확인했다.
+GitHub 에서 새로 `git clone` 한 뒤 분석 5개를 순서대로 실행했다.
+
+| 대조한 산출물 | 결과 |
+|---|---|
+| `evidence_table.csv` · `pair_scores.csv` · `nodes.csv` · `edges.csv` | 바이트 동일 |
+| `s10_psychiatric.csv` · `s10_pharmacogenomics.csv` · `s10_summary.md` | 바이트 동일 |
+| `mapping_audit.csv` | 바이트 동일 |
+| 그림 5장 (fig1~fig5) | 바이트 동일 |
+| `run_metadata.json` | `git_commit` 한 줄만 다름 |
+
+**동일 13 · 다름 1.** 다른 한 줄은 파일이 자기 자신이 만들어진 커밋을 적는
+자기참조라 구조적으로 피할 수 없다.
+
+그림은 이번에 fig1(이분 배치) 과 fig4(칸 색) 를 다시 만들었으므로, 연속 2회
+실행해 픽셀 차이가 0.000% 인 것도 따로 확인했다.
+
+점검 3종 모두 통과: `check_repo.py` (필수 파일 19 · 스킬 경로 49 · 문제 0),
+`check_provenance.py` (근거표 8,836행), `check_report_length.py` (약 10.6쪽 · 한글 0자).
