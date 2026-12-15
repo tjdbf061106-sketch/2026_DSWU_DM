@@ -99,7 +99,12 @@ def main():
             continue
 
         # 그림 참조가 있는 줄이면 실제 그림을 넣고 그 줄을 캡션으로 쓴다
+        # 같은 그림을 두 번 끼워 넣지 않는다. 본문이 뒤에서 다시 가리키는 것은
+        # 상호참조이므로 글로만 둔다.
         fig = re.search(r"(fig\d_\w+\.png)", s)
+        if fig and fig.group(1) in used_figs:
+            add_runs(doc.add_paragraph(), s)
+            continue
         if fig and (FIGS / fig.group(1)).exists():
             doc.add_picture(str(FIGS / fig.group(1)), width=FIG_WIDTH)
             doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER

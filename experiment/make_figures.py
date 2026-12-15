@@ -233,9 +233,14 @@ def fig3_evidence(edges, nodes):
     ax.set_xscale("log")
     ax.set_xlim(left=0.8)
     ax.set_xlabel("number of substance–protein edges (log scale)")
+    # 최대·최소를 손으로 적지 않는다. 자료가 바뀌면 조용히 틀린 수가 된다
+    # (실제로 제목은 1330, 막대는 1347 이었다). 데이터에서 뽑는다.
+    tot = {n: quant[n] + qual[n] for n in names}
+    hi, lo = names[0], names[-1]
     ax.set_title("Evidence available per substance, by type\n"
                  "both are db_recorded (solid); they differ in whether a potency value exists\n"
-                 "log scale — evidence is very unevenly distributed (Diazepam 1330 vs Phentermine 1)",
+                 f"log scale — evidence is very unevenly distributed "
+                 f"({hi.title()} {tot[hi]} vs {lo.title()} {tot[lo]})",
                  fontsize=11)
     ax.legend(frameon=False, fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)

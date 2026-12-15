@@ -1,4 +1,4 @@
-"""그림 번호를 파일명에 맞춘다.
+"""그림과 표 번호를 문서 전체 기준으로 맞춘다.
 
 섹션을 따로 생성하므로 모델이 각 섹션에서 그림 번호를 1부터 다시 매긴다.
 파일명(fig4_psychiatric.png)에 올바른 번호가 들어 있으므로 그것을 따른다.
@@ -58,6 +58,19 @@ def main():
             body = fixed
         rebuilt.append(head + body)
     text = "".join(rebuilt)
+
+    # 표 번호는 섹션마다 1부터 다시 시작한다(3절과 4절에 Table 1 이 둘 있었다).
+    # 문서에 나오는 순서대로 다시 매긴다.
+    seen_tables = []
+
+    def renumber_table(m):
+        seen_tables.append(1)
+        n = len(seen_tables)
+        if m.group(1) != str(n):
+            changed.append(f"Table {m.group(1)} -> Table {n}")
+        return f"**Table {n}."
+
+    text = re.sub(r"\*\*Table (\d+)\.", renumber_table, text)
 
     SRC.write_text(text.rstrip() + "\n", encoding="utf-8")
     if changed:

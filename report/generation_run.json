@@ -4,15 +4,42 @@
   "temperature": 0.0,
   "sections": [
     {
-      "section": "4",
-      "title": "Results: network and candidate combinations",
-      "chars": 8494,
-      "seconds": 66.0,
+      "section": "3",
+      "title": "Linking method",
+      "chars": 4500,
+      "seconds": 21.0,
       "model": "solar-pro4-260806",
       "usage": {
-        "completion_tokens": 2413,
-        "prompt_tokens": 7708,
-        "total_tokens": 10121,
+        "completion_tokens": 1136,
+        "prompt_tokens": 6107,
+        "total_tokens": 7243,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "4",
+      "title": "Results: network and candidate combinations",
+      "chars": 7797,
+      "seconds": 43.0,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 2257,
+        "prompt_tokens": 8047,
+        "total_tokens": 10304,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,

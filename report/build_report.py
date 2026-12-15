@@ -41,6 +41,9 @@ Hard rules:
 - If the evidence does not support a sentence you want to write, do not write it.
 - Never claim synergy was demonstrated. These are hypotheses from shared nodes.
 - Never sum scores from different layers (targets, outcomes, pharmacokinetics).
+- A figure caption must describe what that figure actually shows, as
+  stated in EVIDENCE: figures. Never describe a figure you were not given a
+  description for.
 - Output GitHub-flavoured Markdown. No preamble, no "Here is", no closing remarks.
 - Start directly with the section heading you were asked for.
 - Tables and figures first, interpretation in one or two sentences after them.
@@ -70,7 +73,7 @@ SECTIONS = [
      "(see metadata.known_gaps)."),
 
     ("3", "Linking method", 2,
-     ["mapping_audit_table", "metadata"],
+     ["mapping_audit_table", "metadata", "figures"],
      "Explain the identifier chain: InChIKey to ChEMBL ID to UniProt accession "
      "to gene symbol to Reactome pathway, and CAS or name to MeSH for CTD. "
      "Reproduce the mapping audit table exactly. Then explain, in at most three "
@@ -80,7 +83,7 @@ SECTIONS = [
 
     ("4", "Results: network and candidate combinations", 4,
      ["network_size", "network_summary", "top_pairs_table", "cross_class_table",
-      "blind_spot", "metadata"],
+      "blind_spot", "metadata", "figures"],
      "This is the core section. Report the network size from EVIDENCE: "
      "network_size, which gives the exact node breakdown and totals. Some "
      "tables below are samples of a larger set and say so in bold; never "

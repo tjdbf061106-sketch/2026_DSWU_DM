@@ -143,9 +143,38 @@ def build() -> dict:
     ctx["literature_table"] = table(
         lit, ["ref_id", "authors", "year", "title", "url", "supports_claim"])
 
-    ctx["figures"] = "\n".join(
-        f"- `experiment/figures/{p.name}`"
-        for p in sorted((ROOT / "experiment" / "figures").glob("*.png")))
+    # 그림이 실제로 무엇을 보여주는지 적어 준다. 적지 않으면 모델이 캡션을
+    # 지어내고, 그림과 맞지 않는 설명이 붙는다(fig3 을 "by source database"
+    # 라고 쓴 적이 있다. 실제로는 물질별이다).
+    FIG_IS = {
+        "fig1_target_network.png":
+            "A substance-protein graph. ONLY substances (coloured circles, by "
+            "drug class) and proteins (white squares, gene symbols). It does "
+            "NOT show pathways, PK-gene nodes as a separate type, or adverse "
+            "outcomes. Only human specific targets shared by >=2 substances: "
+            "29 substances, 24 genes, 105 edges. All edges are solid; there "
+            "are no dashed edges in this figure. Every substance falls in ONE "
+            "connected component, bridged by CYP enzymes (CYP3A4 sits between "
+            "midazolam and codeine/oxycodone).",
+        "fig2_pair_heatmap.png":
+            "A substance x substance heatmap of shared target genes among the "
+            "20 substances that have any. Not substance x protein.",
+        "fig3_evidence_counts.png":
+            "A horizontal bar chart, one bar PER SUBSTANCE (40 bars), split "
+            "into measured activity (pchembl >= 6) and mechanism records with "
+            "no potency value. Log x-axis. It is NOT a breakdown by source "
+            "database.",
+        "fig4_psychiatric.png":
+            "Psychiatric and cognitive diseases ranked by how many compounds "
+            "each is recorded for, after therapeutic rows were excluded.",
+        "fig5_pharmacogenomics.png":
+            "Genes with ClinPGx annotations, as stacked bars by evidence "
+            "level, sorted so that genes with high-level (1A/2A) annotations "
+            "come first.",
+    }
+    ctx["figures"] = "\n\n".join(
+        f"**experiment/figures/{n}** - {d}" for n, d in FIG_IS.items()
+        if (ROOT / "experiment" / "figures" / n).exists())
 
     ctx["attempt_log"] = (ROOT / "experiment" / "attempt_log.md").read_text(encoding="utf-8")
     ctx["network_summary"] = (RES / "network_summary.md").read_text(encoding="utf-8")
