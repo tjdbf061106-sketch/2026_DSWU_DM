@@ -4,15 +4,312 @@
   "temperature": 0.0,
   "sections": [
     {
-      "section": "9",
-      "title": "Limitations and what is not shown",
-      "chars": 3503,
-      "seconds": 12.1,
+      "section": "0",
+      "title": "Title and one-line summary",
+      "chars": 959,
+      "seconds": 4.6,
       "model": "solar-pro4-260806",
       "usage": {
-        "completion_tokens": 778,
-        "prompt_tokens": 7103,
-        "total_tokens": 7881,
+        "completion_tokens": 211,
+        "prompt_tokens": 6876,
+        "total_tokens": 7087,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "1",
+      "title": "Scope and target adverse outcome",
+      "chars": 962,
+      "seconds": 3.1,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 234,
+        "prompt_tokens": 6899,
+        "total_tokens": 7133,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "2",
+      "title": "Databases used",
+      "chars": 2833,
+      "seconds": 9.3,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 876,
+        "prompt_tokens": 7514,
+        "total_tokens": 8390,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "3",
+      "title": "Linking method",
+      "chars": 4398,
+      "seconds": 11.7,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 1166,
+        "prompt_tokens": 8629,
+        "total_tokens": 9795,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "4",
+      "title": "Results: network and candidate combinations",
+      "chars": 5612,
+      "seconds": 17.4,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 1404,
+        "prompt_tokens": 10122,
+        "total_tokens": 11526,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 2240,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "5",
+      "title": "Searching from the outcome",
+      "chars": 1700,
+      "seconds": 4.9,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 384,
+        "prompt_tokens": 5786,
+        "total_tokens": 6170,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "6",
+      "title": "An independent check in a protein association network",
+      "chars": 2178,
+      "seconds": 12.9,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 505,
+        "prompt_tokens": 5915,
+        "total_tokens": 6420,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "7",
+      "title": "Psychiatric association",
+      "chars": 2076,
+      "seconds": 3.1,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 474,
+        "prompt_tokens": 7333,
+        "total_tokens": 7807,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 2240,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "8",
+      "title": "A second source for the psychiatric signal",
+      "chars": 2750,
+      "seconds": 6.4,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 648,
+        "prompt_tokens": 6108,
+        "total_tokens": 6756,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 2240,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "9",
+      "title": "Inter-individual variability",
+      "chars": 2105,
+      "seconds": 7.1,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 557,
+        "prompt_tokens": 8776,
+        "total_tokens": 9333,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "10",
+      "title": "Attempts, mistakes and improvements",
+      "chars": 3500,
+      "seconds": 11.6,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 845,
+        "prompt_tokens": 14092,
+        "total_tokens": 14937,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "11",
+      "title": "Limitations and what is not shown",
+      "chars": 4967,
+      "seconds": 12.3,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "completion_tokens": 1419,
+        "prompt_tokens": 7758,
+        "total_tokens": 9177,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,
@@ -36,7 +333,7 @@
     "blind": 48,
     "cross_class": 439,
     "literature": 12,
-    "manifest": 13,
+    "manifest": 18,
     "audit_steps": 9
   }
 }

@@ -26,7 +26,53 @@ CAP_TAB = re.compile(r"\*\*Table\s*(\d*)\s*[.:\u2014-]*", re.M)
 IMG_RE = re.compile(r"^!\[(.*)\]\(([^)]*fig\d+_\w+\.png)\)\s*$")
 
 
+def ensure_captions() -> list[str]:
+    """빠진 그림 캡션을 절 파일에 채운다.
+
+    모델에게 맡기면 재생성할 때마다 다른 그림 하나가 빠졌다. 네 번 겪었고
+    프롬프트를 강하게 쓰는 것으로는 고쳐지지 않았다. 어느 절에 어느 그림이
+    들어가는지는 build_report.FIGURE_PLACEMENT 에 선언돼 있고, 그림이
+    무엇을 보여주는지는 build_context._FIG_IS 에 있다. 캡션은 그 설명의
+    전사이지 창작이 아니므로 코드가 만들어도 된다 - 참고문헌과 같다.
+    """
+    sys.path.insert(0, str(ROOT))
+    from report.build_report import FIGURE_PLACEMENT, SECTIONS_DIR
+    from report.build_context import _FIG_IS
+
+    added = []
+    for sec, figs in FIGURE_PLACEMENT.items():
+        path = SECTIONS_DIR / f"{sec}.md"
+        if not path.exists():
+            continue
+        body = path.read_text(encoding="utf-8")
+        for fig in figs:
+            # 파일명이 본문 어딘가에 있는 것으로는 부족하다. 모델이
+            # 'Figure 1 shows ...' 라고 참조만 하고 캡션 줄을 쓰지 않은
+            # 경우가 있었다. 캡션 줄이 실제로 있는지로 판정한다.
+            if any(ln.lstrip().startswith("**Figure") and fig in ln
+                   for ln in body.splitlines()):
+                continue
+            desc = _FIG_IS.get(fig, "")
+            # 첫 문장만 쓴다. 전체 설명은 모델용 지시이고 길다.
+            first = desc.split(". ")[0].strip().rstrip(".")
+            body = body.rstrip() + (
+                f"\n\n**Figure.** {first}. "
+                f"Source: experiment/figures/{fig}\n")
+            added.append(f"{sec}.md <- {fig}")
+        path.write_text(body, encoding="utf-8")
+    return added
+
+
 def main():
+    added = ensure_captions()
+    if added:
+        from report.build_report import SECTIONS, SECTIONS_DIR
+        parts = [(SECTIONS_DIR / f"{n}.md").read_text(encoding="utf-8").strip()
+                 for n, *_ in SECTIONS if (SECTIONS_DIR / f"{n}.md").exists()]
+        SRC.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+        for a in added:
+            print(f"   캡션 보강: {a}")
+
     text = SRC.read_text(encoding="utf-8")
     changed = []
 

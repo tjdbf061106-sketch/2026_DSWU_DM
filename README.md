@@ -31,7 +31,7 @@ FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약�
 | 사용 DB | ChEMBL · UniProt · Reactome · CTD · ClinPGx · PubChem · PubMed |
 | 네트워크 | 노드 **860** · 간선 **4722** (물질 40 · 단백질 211 · 경로 255 · 변이 293 · 정신질환 28 · 약동학유전자 20 · 호흡유해결과 13) |
 | 근거표 | **8,836행** (관측 8,611 · 추론 225) |
-| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 약 14.0쪽, 표 9 · 그림 6, Solar Pro 4 작성 |
+| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 약 16.0쪽, 표 16 · 그림 8, Solar Pro 4 작성 |
 
 > **상승작용이 증명된 것이 아닙니다.** 혼합 노출 실험은 하지 않았습니다. 공통 노드 수는 **상호작용 가능성의 지표**이며 가설입니다.
 
@@ -106,7 +106,7 @@ flowchart TB
 | [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원본 13개 파일, 매니페스트 13행, 물질 42개, 문헌 12편 |
 | [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 5개, 결과표 10개, 그림 5장, 시도 기록 61항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
-| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (약 14.0쪽) + 생성 코드·기록 |
+| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (약 16.0쪽) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
 | [`scripts/`](scripts/README.md) | DB 수집 스크립트 (`data/`를 만드는 코드) | 수집 7개 + Solar 클라이언트 + 저장소 점검 |
 | [`configs/`](configs/README.md) | 확정 설정 | `project.local.yaml` (대상 AO·필터 기준·시드) |
@@ -121,7 +121,7 @@ flowchart TB
 | 스킬 재현성 | 20 | [`skill/`](skill/), [`docs/reproduction_test.md`](docs/reproduction_test.md) | 깨끗한 클론에서 재실행해 대조한 기록. 보고서 문장은 사람이 고치지 않음 |
 | 추가 점수 | 20 | 보고서 §5·§6 | 정신질환 338행·28질환, 개인차 209주석·79유전자 |
 
-동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(약 14.0쪽).
+동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(약 16.0쪽).
 
 ## 보고서 필수 내용이 있는 곳
 
@@ -145,6 +145,8 @@ flowchart TB
 | `fig4_psychiatric.png` | 물질 × 정신질환 행렬. 칸을 계열 색으로 칠해 계열별 양상이 보인다. `therapeutic` 117행 제외 |
 | `fig5_pharmacogenomics.png` | 약물유전체 주석을 근거 수준별로 쌓은 막대 |
 | `fig6_link_map.png` | **연결 지도.** 어떤 DB가 어떤 식별자로 무엇을 이었는지. 경로→유해결과 간선이 **없다**는 사실을 붉은 점선으로 표시 |
+| `fig8_string_network.png` | **STRING 연관 네트워크.** 계열 안은 빽빽하고 사이는 비었다. 계열을 가로지르는 선은 전부 점선(text mining 단독) |
+| `fig9_two_sources.png` | **CTD vs 등록부.** 같은 정신질환을 서로 다른 질문으로 기록하는 두 자료를 나란히 |
 | `fig7_two_directions.png` | **왼쪽**: 유해 결과에서 거슬러 올라간 결과 — 단백질 19개가 전부 한 계열에만 닿는다. **오른쪽**: 정량 자료가 비어 있는 곳과 그 이유(`1*`·`ID?`) |
 
 ---
@@ -160,8 +162,12 @@ python -m venv .venv && .venv\Scripts\pip install -r requirements.txt
 python experiment/build_network.py        # 노드·간선·물질쌍 점수
 python experiment/build_evidence_table.py # 근거표
 python experiment/build_s10_analysis.py   # 정신질환 · 개인차
+python scripts/08_fetch_string.py        # STRING 연관 네트워크 수집
+python scripts/09_fetch_clinicaltrials.py # 등록 연구 수집
 python experiment/build_link_map.py       # 연결 지도 · 민감도 분석
 python experiment/build_endpoint_first.py # endpoint-first · 수록 상태
+python experiment/build_string_analysis.py # STRING 교차 검증
+python experiment/build_ctgov_analysis.py  # 등록부 x CTD 대조
 python experiment/make_figures.py         # 그림 5장
 python experiment/build_run_metadata.py   # 실행 기록
 
@@ -178,6 +184,47 @@ python skill/evidence-report/scripts/check_report_length.py
 재현 시험 결과: 핵심 산출물 전부 **바이트 단위 동일**, 다른 것은 `run_metadata.json`의 `git_commit` 한 줄뿐. 기록은 [`docs/reproduction_test.md`](docs/reproduction_test.md).
 
 ---
+
+## 표적을 공유하지 않는다 ≠ 무관하다
+
+핵심 발견에 대한 가장 자연스러운 반론을 **STRING**으로 직접 시험했습니다
+(교안 W9-2 조건 그대로: Homo sapiens 고정 · full network · 최소 점수 0.700 ·
+추가 노드 없음 · 채널 점수 전부 저장 · physical 별도).
+
+| 간선 | 수 | 무엇이 받치는가 |
+|---|---:|---|
+| 벤조 표적끼리 | 28 | — |
+| 오피오이드끼리 | 1 | 실험 0.806 · 큐레이션 0.900 |
+| **계열을 가로지름** | **4** | **전부 text mining 단독. 실험 0 · 큐레이션 0** |
+| GABA-A ↔ 오피오이드 수용체 | **0** | 0.700에서 간선 없음 |
+
+계열을 잇는 4개는 **physical subnetwork에서 전부 사라집니다.**
+text mining은 "논문에서 같이 언급되었다"는 뜻입니다. 남용 약물은 함께
+연구되므로 동시 언급은 당연하고, 그걸 기전 근거로 읽으면 순환 논증이 됩니다.
+
+> 한계: 0.700에서 간선이 없다는 것은 '무관하다'가 아니라 '고신뢰 연관이
+> 기록되지 않았다'입니다. STRING 간선은 연관이지 결합이 아닙니다.
+> OPRK1은 STRING ID로 해석되지 않아(별칭 4종 시도) 네트워크에서 빠졌습니다 —
+> 검색의 결과이지 생물학의 결과가 아닙니다.
+
+## 정신질환은 두 자료로 본다
+
+파이프라인 12쪽이 요구한 조합입니다.
+
+| 자료 | 무엇을 기록하는가 |
+|---|---|
+| CTD | 논문에 보고된 화학물질–질환 연관 (marker/mechanism만 사용) |
+| **ClinicalTrials.gov** | 스폰서가 사람 대상으로 **무엇을 연구하기로 등록했는가** |
+
+**등록 조건은 유해 근거가 아닙니다.** 조건이 '조현병'이라고 해서 약이
+조현병을 일으킨다는 뜻이 아닙니다 — 그 약이 시험 대상 치료제이거나, 그
+환자군을 모집한 연구일 수 있습니다. 암페타민의 ADHD가 정확히 그 경우입니다.
+
+CTD 정신질환 용어가 등록 연구에서도 다뤄지는 물질은 **17개**입니다.
+
+> 교안 W13-1이 경고한 것을 숫자로: 받은 완료 연구 3,694건 중
+> **2,499건(68%)이 결과를 게시하지 않았습니다.** 완료와 결과 게시는 다른
+> 항목이고, 완료만으로는 어느 방향으로도 효과를 말할 수 없습니다.
 
 ## 두 방향으로 찾았다
 

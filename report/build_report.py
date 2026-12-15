@@ -48,6 +48,13 @@ Hard rules:
   as given. Never summarise a table into prose, never replace a number with a
   phrase such as "count holds" or "see the CSV", and never drop rows. If a table
   has four rows, your table has four rows.
+- A figure caption line never counts toward the word limit and must never be
+  dropped to stay inside it. If you are short of words, cut prose, not a
+  figure or its caption.
+- Every table must be preceded by its own caption line, on a line of its own,
+  of the form **Table - what this table shows.** A table with no caption is
+  incomplete. Do not number tables yourself; write the dash form and the build
+  numbers them.
 - Never write the word EVIDENCE, and never name an internal key such as
   network_size, key_finding, relation_types_table or metadata.filters. The
   reader cannot see those. Cite a repository FILE path instead, for example
@@ -56,6 +63,21 @@ Hard rules:
 - Start directly with the section heading you were asked for.
 - Tables and figures first, interpretation in one or two sentences after them.
 - Keep paragraphs to three sentences or fewer."""
+
+# 어느 절에 어느 그림이 들어가야 하는가.
+# 모델에게 캡션을 맡기면 재생성할 때마다 다른 그림 하나가 빠진다.
+# 네 번 겪었다. 프롬프트로는 고쳐지지 않는다. 여기에 선언해 두고
+# fix_figure_numbers.py 가 빠진 캡션을 채운다. 캡션은 창작이 아니라
+# 그림 설명의 전사이므로 코드가 만들어도 된다 - 참고문헌과 같다.
+FIGURE_PLACEMENT = {
+    "3": ["fig6_link_map.png"],
+    "4": ["fig1_target_network.png", "fig2_pair_heatmap.png"],
+    "5": ["fig7_two_directions.png"],
+    "6": ["fig8_string_network.png"],
+    "7": ["fig4_psychiatric.png"],
+    "8": ["fig9_two_sources.png"],
+    "9": ["fig5_pharmacogenomics.png"],
+}
 
 SECTIONS = [
     ("0", "Title and one-line summary", 0.5,
@@ -143,23 +165,58 @@ SECTIONS = [
      "experiment/figures/fig7_two_directions.png, describing both of its "
      "panels. Keep the whole section under one page."),
 
-    ("6", "Psychiatric association", 1,
+    # 한 절에 생각 둘을 넣으면 Solar 가 뒤의 것을 통째로 빠뜨린다. 두 번
+    # 겪었다. 프롬프트를 강하게 쓰는 것으로는 고쳐지지 않았다.
+    # 한 절 = 한 생각 = 한 그림으로 둔다.
+    ("6", "An independent check in a protein association network", 1,
+     ["string_table", "string_note", "string_unresolved", "figures"],
+     "This section asks one question of one database, STRING, used nowhere "
+     "else in this report. Open with why it is asked: proteins that are not "
+     "shared may still be functionally linked, and if they were, the two "
+     "initiating events would not be separate. Reproduce the STRING table "
+     "exactly, every row. Then use string_note for the settings, the result, "
+     "how to read it and what is not claimed. The distinction between a "
+     "text-mining edge and an experimental or curated one is the point of "
+     "this section, so state it plainly and do not soften it. Name the "
+     "unresolved protein from string_unresolved and say its absence is a "
+     "property of the search, not of biology. Finish with exactly one figure, "
+     "a bold caption line beginning '**Figure.**' naming the source path "
+     "experiment/figures/fig8_string_network.png. Keep this under one page."),
+
+    ("7", "Psychiatric association", 1,
      ["psychiatric_table", "s10_summary", "integration_note", "figures"],
      "Open with integration_note: state that psychiatric outcomes are node "
      "types in the same network, give the node and pair counts, and say "
      "plainly that these counts are kept separate from the respiratory-outcome "
-     "count and never added to it. Then summarise the associations. State how "
+     "count and never added to it. Reproduce the psychiatric table exactly, "
+     "every row. Then summarise the associations. State how "
      "many CTD rows were excluded because their DirectEvidence was "
      "'therapeutic' rather than 'marker/mechanism', and why mixing them would "
      "invert the direction of the claim. Add one sentence saying that a CTD "
      "association count reflects how much a substance has been studied, not "
-     "patient incidence or risk. Include figure fig4_psychiatric.png with a "
-     "caption."),
+     "patient incidence or risk. Finish with exactly one figure, a bold "
+     "caption line beginning '**Figure.**' naming the source path "
+     "experiment/figures/fig4_psychiatric.png."),
 
-    ("7", "Inter-individual variability", 1,
+    ("8", "A second source for the psychiatric signal", 1,
+     ["psychiatric_sources_table", "psychiatric_sources_note",
+      "registry_caveat_table", "figures"],
+     "This section sets ClinicalTrials.gov, a registry used nowhere else in "
+     "this report, beside the CTD evidence of the previous section. Follow "
+     "psychiatric_sources_note. The crucial sentence, which must appear in "
+     "your own words and must not be softened, is that a condition listed by "
+     "a registered study is NOT evidence that the substance causes it: the "
+     "drug may be the treatment under test, or the study may simply enrol "
+     "that population. Reproduce the two-source table exactly, then the "
+     "registry-caveat table exactly. Finish with exactly one figure, a bold "
+     "caption line beginning '**Figure.**' naming the source path "
+     "experiment/figures/fig9_two_sources.png. Keep this under one page."),
+
+    ("9", "Inter-individual variability", 1.6,
      ["pgx_table", "s10_summary", "literature_table", "integration_note",
       "pgx_association_note", "figures"],
-     "Summarise the pharmacogenomic layer. Use integration_note to say that "
+     "Reproduce the pharmacogenomics table exactly, every row. Then summarise "
+     "the layer. Use integration_note to say that "
      "variant alleles are node types in the same network and how many pairs "
      "share one. Lead with the CODEINE and CYP2D6 Level 1A annotation and "
      "explain that ultrarapid metabolisers convert codeine to morphine faster, "
@@ -171,7 +228,7 @@ SECTIONS = [
      "different outcome in a given person). Include figure "
      "fig5_pharmacogenomics.png with a caption."),
 
-    ("8", "Attempts, mistakes and improvements", 1,
+    ("10", "Attempts, mistakes and improvements", 1,
      ["attempt_log"],
      "Select the EIGHT most instructive entries from the attempt log. Render "
      "them as one table with columns: What was tried, What happened, What it "
@@ -179,9 +236,11 @@ SECTIONS = [
      "corrected over entries that merely record a successful step. Translate "
      "the Korean entries into English. Do not invent entries."),
 
-    ("9", "Limitations and what is not shown", 1,
+    ("11", "Limitations and what is not shown", 1,
      ["metadata", "mapping_audit_table", "coverage_table", "coverage_note"],
-     "Use metadata.known_gaps as the backbone. Add: species mismatch, the fact "
+     "Use metadata.known_gaps as the backbone. Reproduce the mapping-audit "
+     "table and the coverage table exactly, every row of each, and obey "
+     "coverage_note. Add: species mismatch, the fact "
      "that CTD association counts reflect how much a substance has been studied "
      "rather than how dangerous it is, that binding-only measurements are not "
      "evidence of inhibition, and that mixture toxicity was never measured in "
@@ -191,7 +250,7 @@ SECTIONS = [
     # 9장은 모델을 거치지 않는다. 서지정보는 생성이 아니라 전사이고,
     # 맡겼더니 10번의 저널을 9번 것으로 바꿔 적었다(Clinical Toxicology ->
     # Forensic Science International). build_context.bibliography() 가 만든다.
-    ("10", "References", 1, ["bibliography"], None),
+    ("12", "References", 1, ["bibliography"], None),
 ]
 
 
@@ -205,6 +264,9 @@ def verbatim_section(num, title, keys, ctx):
 
 
 def prompt_for(num, title, pages, keys, task, ctx, skill_text):
+    # 쪽 수로 말하면 모델이 맞추지 못한다. 단어로 바꿔 말한다.
+    # 11pt 한 쪽에 표와 그림이 섞이면 산문은 대략 200 단어다.
+    words = int(pages * 200)
     evidence = "\n\n".join(
         f"### EVIDENCE: {k}\n\n{ctx[k]}" for k in keys if k in ctx)
     return f"""{skill_text}
@@ -223,7 +285,7 @@ Write section {num}: "{title}".
 
 {task}
 
-Length limit: about {pages} page(s) at 11pt. Do not pad to fill it.
+HARD LENGTH LIMIT: at most {words} words of prose in this section, not counting table rows and caption lines. This is a cap, not a target: write fewer if the evidence needs fewer. Say each thing once. Do not restate in prose a number the reader can read in the table beside it.
 Begin with the heading. For section 0 use "# ", for all others use "## {num}. ".
 """
 

@@ -24,6 +24,78 @@ def read_csv(path):
         return list(csv.DictReader(fh))
 
 
+_FIG_IS = {
+    "fig8_string_network.png":
+        "A network drawn from STRING v12.5. One circle per protein, "
+        "coloured by the drug class that reaches it. Proteins are placed "
+        "in class groups around a ring, not by a force layout, because "
+        "the question is whether the classes connect to each other. A "
+        "line is a STRING association with combined score at least 0.700. "
+        "Grey thin lines stay inside one drug class; red thick lines "
+        "cross a class. A solid line has experimental or curated-database "
+        "support; a dashed line is carried by text-mining co-mention "
+        "alone. Every red line in this figure is dashed. OPRK1 is drawn "
+        "outside the ring with a dashed outline because it could not be "
+        "resolved to a STRING identifier.",
+    "fig9_two_sources.png":
+        "Paired horizontal bars, one pair per substance. The blue bar "
+        "counts distinct psychiatric terms CTD records for that substance "
+        "in the adverse direction; the gold bar counts distinct "
+        "psychiatric conditions listed by registered studies of it. The "
+        "red label on the right gives how many CTD terms a registered "
+        "study also lists. The two bars answer different questions and "
+        "are not two measurements of one quantity.",
+    "fig7_two_directions.png":
+        "Two panels. LEFT: the result of searching outcome-first. A "
+        "horizontal bar per protein, bar length = how many of the 13 "
+        "substances CTD records for a respiratory outcome bind it, bars "
+        "coloured by drug class. Every bar is a single colour, which is "
+        "the point: no protein is reached by more than one drug class. "
+        "RIGHT: one bar per selected substance, length = edges carrying a "
+        "numeric activity value, on a symlog scale, coloured by data "
+        "status. Substance labels are coloured by status too, because "
+        "bars of length zero show no colour. '1*' means records exist but "
+        "none carry a numeric value above the cut; 'ID?' means identity "
+        "unresolved. Neither means the substance is inactive.",
+    "fig6_link_map.png":
+        "A link map, not a network of individual nodes. Five boxes, one per "
+        "node type, each with its identifier and node count. Four solid "
+        "black arrows are the four kinds of link that exist, each labelled "
+        "with the database, the relation and the join key. One DASHED RED "
+        "arrow runs from Pathway to Adverse outcome and is labelled '0 "
+        "edges': it marks a link the project does NOT have. The substance "
+        "box is the only point where all four branches meet.",
+    "fig1_target_network.png":
+        "A BIPARTITE diagram, not a free-form network. 29 substances in a "
+        "left column, grouped and coloured by drug class; 24 proteins in a "
+        "right column, ordered by how many drug classes touch them, with "
+        "that count in brackets. Cream-filled squares are proteins touched "
+        "by 2 or more drug classes (15 of them); white squares are touched "
+        "by one. Edges to a cross-class protein are drawn in the "
+        "substance's class colour, edges within one class in pale grey. "
+        "CYP3A4 and CYP2C19 each touch 4 drug classes and sit at the top. "
+        "It does NOT show pathways or adverse outcomes, and has no dashed "
+        "edges.",
+    "fig2_pair_heatmap.png":
+        "A substance x substance heatmap of shared target genes among the "
+        "20 substances that have any. Not substance x protein.",
+    "fig3_evidence_counts.png":
+        "A horizontal bar chart, one bar PER SUBSTANCE (40 bars), split "
+        "into measured activity (pchembl >= 6) and mechanism records with "
+        "no potency value. Log x-axis. It is NOT a breakdown by source "
+        "database.",
+    "fig4_psychiatric.png":
+        "A substance x disease presence matrix. Each filled cell is "
+        "coloured by the substance's drug class, so class patterns are "
+        "visible; empty cells are pale grey. Rows are substances grouped "
+        "by class, columns are the 14 most frequent psychiatric or "
+        "cognitive outcomes. Therapeutic rows were excluded.",
+    "fig5_pharmacogenomics.png":
+        "Genes with ClinPGx annotations, as stacked bars by evidence "
+        "level, sorted so that genes with high-level (1A/2A) annotations "
+        "come first.",
+}
+
 def table(rows, cols, limit=None, label="rows", sorted_by=None):
     """마크다운 표로 만든다. 모델이 숫자를 다시 계산하지 않게 완성된 형태로 준다.
 
@@ -170,7 +242,7 @@ def build() -> dict:
     ctx["top_pairs_table"] = table(
         ranked, ["substance_a", "substance_b", "class_a", "class_b",
                  "shared_adverse_outcomes", "shared_pk",
-                 "shared_genes_specific", "shared_genes_group"], limit=10,
+                 "shared_genes_specific", "shared_genes_group"], limit=6,
         label="human substance pairs, ranked",
         sorted_by="shared adverse outcomes first, then shared PK genes, "
                   "then shared specific target genes")
@@ -178,7 +250,7 @@ def build() -> dict:
     ctx["cross_class_table"] = table(
         cross, ["substance_a", "substance_b", "class_a", "class_b",
                 "shared_adverse_outcomes", "shared_pk",
-                "shared_genes_specific"], limit=8, label="cross-class pairs",
+                "shared_genes_specific"], limit=6, label="cross-class pairs",
         sorted_by="shared adverse outcomes first, then shared PK genes, "
                   "then shared specific target genes")
 
@@ -188,19 +260,47 @@ def build() -> dict:
         f"(neither specific nor group-level).\n\n" +
         table(sorted(blind, key=lambda p: -num(p, "shared_adverse_outcomes")),
               ["substance_a", "substance_b", "class_a", "class_b",
-               "shared_adverse_outcomes", "shared_pk"], limit=8,
+               "shared_adverse_outcomes", "shared_pk"], limit=6,
               label="pairs with zero shared targets",
               sorted_by="shared adverse outcomes, descending"))
 
+    # 원시 행을 그대로 넘기면 같은 물질-질환이 여러 번 나와 표에
+    # 중복 행이 생긴다. 보고서 표에 중복이 보이면 오류로 읽힌다.
+    # 결과 단위(질환별 물질 수)로 묶어서 넘긴다.
+    agg = {}
+    for r in psych:
+        d = r.get("disease_name") or r.get("disease") or ""
+        if not d:
+            continue
+        a = agg.setdefault(d, {"psychiatric_outcome": d, "n_rows": 0,
+                               "subs": set(), "cls": set()})
+        a["n_rows"] += 1
+        a["subs"].add(r.get("input_name", ""))
+        a["cls"].add(r.get("drug_class", ""))
+    pr = sorted(agg.values(), key=lambda a: (-len(a["subs"]), -a["n_rows"],
+                                             a["psychiatric_outcome"]))
     ctx["psychiatric_table"] = table(
-        sorted(psych, key=lambda r: r.get("disease", ""))[:0] or psych,
-        list(psych[0].keys())[:5], limit=12,
-        label="psychiatric association rows") if psych else "(none)"
+        [{"psychiatric_outcome": a["psychiatric_outcome"],
+          "n_substances": len(a["subs"]),
+          "n_drug_classes": len({c for c in a["cls"] if c}),
+          "n_association_rows": a["n_rows"]} for a in pr],
+        ["psychiatric_outcome", "n_substances", "n_drug_classes",
+         "n_association_rows"], limit=6,
+        label="psychiatric outcomes by how many substances CTD records them for",
+        sorted_by="the number of distinct substances, descending"
+    ) if psych else "(none)"
 
+    # 약물유전체도 같다. 행이 아니라 고유 약물-유전자 연관이 근거 단위다.
+    pa_rows = read_csv(RES / "s12_pgx_associations.csv")
+    order = {"1A": 0, "1B": 1, "2A": 2, "2B": 3, "3": 4, "4": 5, "": 9}
     ctx["pgx_table"] = table(
-        sorted(pgx, key=lambda r: (r.get("evidence_level", "z"))),
-        list(pgx[0].keys())[:5], limit=12,
-        label="pharmacogenomic annotation rows") if pgx else "(none)"
+        sorted(pa_rows, key=lambda r: (order.get(r["best_level_of_evidence"], 9),
+                                       r["input_name"], r["gene_symbol"])),
+        ["input_name", "gene_symbol", "best_level_of_evidence",
+         "n_annotation_rows", "annotation_types"], limit=6,
+        label="unique drug-gene associations, strongest evidence level first",
+        sorted_by="evidence level, strongest first"
+    ) if pa_rows else "(none)"
 
     rel = read_csv(RES / "s11_relation_types.csv")
     ctx["relation_types_table"] = table(
@@ -255,12 +355,49 @@ def build() -> dict:
     ef = read_csv(RES / "s12_endpoint_first_genes.csv")
     ctx["endpoint_first_table"] = table(
         ef, ["gene_symbol", "n_converging_substances", "n_drug_classes",
-             "drug_classes"], limit=10, label="proteins reached outcome-first",
+             "drug_classes"], limit=6, label="proteins reached outcome-first",
         sorted_by="number of converging substances, descending")
     ctx["endpoint_first_note"] = (
         meta["search_directions"]["endpoint_first"] + " " +
         meta["search_directions"]["endpoint_first_result"] + " LIMIT: " +
         meta["search_directions"]["endpoint_first_limit"])
+
+    # STRING: 핵심 주장에 대한 독립 검증.
+    se = read_csv(RES / "s13_string_summary.csv")
+    ctx["string_table"] = table(
+        se, ["edges_cross_drug_class", "strongest_support", "n_edges",
+             "n_also_in_physical_subnetwork"],
+        label="STRING associations by whether they cross a drug class")
+    sc = meta["independent_check_string"]
+    ctx["string_note"] = (f"QUESTION: {sc['question']} SETTINGS: "
+                          f"{sc['settings']} RESULT: {sc['result']} "
+                          f"HOW TO READ IT: {sc['reading']} "
+                          f"NOT CLAIMED: {sc['not_claimed']}")
+    unres = read_csv(RES / "s13_string_unresolved.csv")
+    ctx["string_unresolved"] = "; ".join(
+        f"{r['gene_symbol']} ({r['data_status']}) - tried {r['aliases_tried']}"
+        for r in unres) or "none"
+
+    # 파이프라인 12쪽: 정신질환은 두 자료로 본다.
+    pw = read_csv(RES / "s14_psychiatric_two_sources.csv")
+    ctx["psychiatric_sources_table"] = table(
+        [r for r in pw if int(r["ctd_terms_corroborated_by_a_study"]) > 0],
+        ["input_name", "ctd_psychiatric_terms",
+         "registry_psychiatric_conditions",
+         "ctd_terms_corroborated_by_a_study", "example_corroborated_term"],
+        limit=6, label="substances whose CTD psychiatric terms are also "
+                        "studied in a registered trial",
+        sorted_by="the number of CTD terms a registered study also lists, "
+                  "descending")
+    ctx["registry_caveat_table"] = table(
+        read_csv(RES / "s14_registry_caveats.csv"),
+        ["statement", "value", "reading"],
+        label="what the registry layer does and does not support")
+    ps = meta["psychiatric_two_sources"]
+    ctx["psychiatric_sources_note"] = (
+        f"CTD: {ps['ctd']} REGISTRY: {ps['registry']} WHY BOTH: "
+        f"{ps['why_both']} RESULT: {ps['result']} CAVEAT: "
+        f"{ps['registry_caveat']}")
 
     # W4-2: '없음' 의 세 종류를 구분한다.
     cov = read_csv(RES / "s12_data_coverage.csv")
@@ -303,57 +440,7 @@ def build() -> dict:
     # 그림이 실제로 무엇을 보여주는지 적어 준다. 적지 않으면 모델이 캡션을
     # 지어내고, 그림과 맞지 않는 설명이 붙는다(fig3 을 "by source database"
     # 라고 쓴 적이 있다. 실제로는 물질별이다).
-    FIG_IS = {
-        "fig7_two_directions.png":
-            "Two panels. LEFT: the result of searching outcome-first. A "
-            "horizontal bar per protein, bar length = how many of the 13 "
-            "substances CTD records for a respiratory outcome bind it, bars "
-            "coloured by drug class. Every bar is a single colour, which is "
-            "the point: no protein is reached by more than one drug class. "
-            "RIGHT: one bar per selected substance, length = edges carrying a "
-            "numeric activity value, on a symlog scale, coloured by data "
-            "status. Substance labels are coloured by status too, because "
-            "bars of length zero show no colour. '1*' means records exist but "
-            "none carry a numeric value above the cut; 'ID?' means identity "
-            "unresolved. Neither means the substance is inactive.",
-        "fig6_link_map.png":
-            "A link map, not a network of individual nodes. Five boxes, one per "
-            "node type, each with its identifier and node count. Four solid "
-            "black arrows are the four kinds of link that exist, each labelled "
-            "with the database, the relation and the join key. One DASHED RED "
-            "arrow runs from Pathway to Adverse outcome and is labelled '0 "
-            "edges': it marks a link the project does NOT have. The substance "
-            "box is the only point where all four branches meet.",
-        "fig1_target_network.png":
-            "A BIPARTITE diagram, not a free-form network. 29 substances in a "
-            "left column, grouped and coloured by drug class; 24 proteins in a "
-            "right column, ordered by how many drug classes touch them, with "
-            "that count in brackets. Cream-filled squares are proteins touched "
-            "by 2 or more drug classes (15 of them); white squares are touched "
-            "by one. Edges to a cross-class protein are drawn in the "
-            "substance's class colour, edges within one class in pale grey. "
-            "CYP3A4 and CYP2C19 each touch 4 drug classes and sit at the top. "
-            "It does NOT show pathways or adverse outcomes, and has no dashed "
-            "edges.",
-        "fig2_pair_heatmap.png":
-            "A substance x substance heatmap of shared target genes among the "
-            "20 substances that have any. Not substance x protein.",
-        "fig3_evidence_counts.png":
-            "A horizontal bar chart, one bar PER SUBSTANCE (40 bars), split "
-            "into measured activity (pchembl >= 6) and mechanism records with "
-            "no potency value. Log x-axis. It is NOT a breakdown by source "
-            "database.",
-        "fig4_psychiatric.png":
-            "A substance x disease presence matrix. Each filled cell is "
-            "coloured by the substance's drug class, so class patterns are "
-            "visible; empty cells are pale grey. Rows are substances grouped "
-            "by class, columns are the 14 most frequent psychiatric or "
-            "cognitive outcomes. Therapeutic rows were excluded.",
-        "fig5_pharmacogenomics.png":
-            "Genes with ClinPGx annotations, as stacked bars by evidence "
-            "level, sorted so that genes with high-level (1A/2A) annotations "
-            "come first.",
-    }
+    FIG_IS = _FIG_IS
     ctx["figures"] = "\n\n".join(
         f"**experiment/figures/{n}** - {d}" for n, d in FIG_IS.items()
         if (ROOT / "experiment" / "figures" / n).exists())
