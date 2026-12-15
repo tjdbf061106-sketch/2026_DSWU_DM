@@ -15,9 +15,15 @@ ChEMBL 이 못 준 것을 여기서 받는다
   Midazolam". 이것이 약동학 층에 필요한 관계다.
 
 식별자 연결
-  물질 리스트의 CAS 번호 -> CTD ChemicalID (MeSH, 예: D003975)
-  CAS 가 없거나 CTD 에 없으면 이름으로 한 번 더 시도하고, 그래도 없으면
-  '자료 없음'이 아니라 '매칭 실패'로 기록한다.
+  1순위 CAS  2순위 이름(별칭 포함)
+  CTD_chemicals.tsv.gz 에 InChIKey 열이 있어 처음엔 그것을 1순위로 썼으나,
+  179,669행 전부 비어 있어 매칭이 0건이었다. 열이 있다고 값이 있는 것은 아니다.
+  매칭 실패는 '자료 없음'이 아니라 '매칭 실패'로 따로 기록한다.
+
+  주의: ChemicalID 형식이 파일마다 다르다.
+    CTD_chemicals.tsv.gz        MESH:D003975   <- 접두사 있음
+    CTD_chem_gene_ixns.tsv.gz   D003975        <- 접두사 없음
+  접두사를 떼지 않으면 조인이 전부 실패해 0행이 나온다 (실제로 겪었다).
 
 출력
   data/raw/ctd_chemical_map_<날짜>.csv    물질 -> MeSH ID (실패 포함)
@@ -51,6 +57,15 @@ STAMP = TODAY.strftime("%Y%m%d")
 
 BASE = "https://ctdbase.org/reports"
 UA = "Mozilla/5.0 (DSWU data-mining course project; contact via repository)"
+# CTD 가 쓰는 이름이 INCB 표기와 다른 물질. 이름으로 찾아서 확인한 뒤 적었다.
+#   MDMA       -> MeSH D018817 "N-Methyl-3,4-methylenedioxyamphetamine" (CAS 42542-10-9)
+#   AMINEPTINE -> MeSH C011597 "amineptin" (CAS 없음)
+# CTD 의 InChIKey 열은 179,669행 전부 비어 있어 구조 기반 매칭을 쓸 수 없다.
+CTD_NAME_ALIASES = {
+    "MDMA": "n-methyl-3,4-methylenedioxyamphetamine",
+    "AMINEPTINE": "amineptin",
+}
+
 FILES = {
     "chemicals": "CTD_chemicals.tsv.gz",
     "gene_ixns": "CTD_chem_gene_ixns.tsv.gz",
@@ -98,9 +113,14 @@ def main() -> int:
 
     with (ROOT / "data" / "chemical_list.csv").open(encoding="utf-8-sig", newline="") as f:
         chems = list(csv.DictReader(f))
+    by_ik = {c["inchikey"].strip(): c for c in chems if c["inchikey"].strip()}
     by_cas = {c["cas_rn"].strip(): c for c in chems if c["cas_rn"].strip()}
     by_name = {c["input_name"].strip().lower(): c for c in chems}
-    print(f"대상 물질 {len(chems)}개 (CAS 보유 {len(by_cas)}개)\n")
+    for k, v in CTD_NAME_ALIASES.items():
+        if (c := by_name.get(k.lower())) is not None:
+            by_name[v] = c
+    print(f"대상 물질 {len(chems)}개 "
+          f"(InChIKey 보유 {len(by_ik)}개 · CAS 보유 {len(by_cas)}개)\n")
 
     print("[1] CTD 파일 준비")
     p_chem = download("chemicals", args.refresh)
@@ -112,12 +132,17 @@ def main() -> int:
     map_rows = []
     hit_by = {}
     for r in rows(p_chem):
-        cid = r.get("ChemicalID", "")
+        # 접두사를 떼어 다른 CTD 파일과 형식을 맞춘다
+        cid = (r.get("ChemicalID") or "").replace("MESH:", "").strip()
+        ik = (r.get("InChIKey") or "").strip()
         cas = (r.get("CasRN") or "").strip()
         nm = (r.get("ChemicalName") or "").strip().lower()
-        c = by_cas.get(cas) if cas else None
-        how = "CAS"
-        if c is None and nm in by_name:
+        c, how = None, ""
+        if ik and ik in by_ik:
+            c, how = by_ik[ik], "InChIKey"
+        elif cas and cas in by_cas:
+            c, how = by_cas[cas], "CAS"
+        elif nm in by_name:
             c, how = by_name[nm], "이름"
         if c is not None and c["input_name"] not in hit_by:
             mesh[cid] = c
@@ -127,10 +152,13 @@ def main() -> int:
         map_rows.append({
             "ids_code": c["ids_code"], "input_name": c["input_name"],
             "drug_class": c["drug_class"], "cas_rn": c["cas_rn"],
+            "inchikey": c["inchikey"],
             "ctd_chemical_id": cid, "ctd_chemical_name": nm, "matched_by": how,
             "status": "matched" if cid else "not_found_in_ctd",
             "accessed": TODAY.isoformat()})
-    print(f"  매칭 {len(hit_by)} / {len(chems)}")
+    import collections as _c
+    print(f"  매칭 {len(hit_by)} / {len(chems)}  "
+          f"{dict(_c.Counter(v[2] for v in hit_by.values()))}")
 
     print("\n[3] 물질-유전자 상호작용 추출 (사람만)")
     ixn_rows = []

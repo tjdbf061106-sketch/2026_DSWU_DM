@@ -2,8 +2,10 @@
 ALPRAZOLAM,substance,ALPRAZOLAM,benzodiazepine,Schedule IV,,
 AMFETAMINE,substance,AMFETAMINE,stimulant,Schedule II,,
 AMINEPTINE,substance,AMINEPTINE,other,Schedule II,,
+AMOBARBITAL,substance,AMOBARBITAL,barbiturate,Schedule III,,
 BROMAZEPAM,substance,BROMAZEPAM,benzodiazepine,Schedule IV,,
 BUTALBITAL,substance,BUTALBITAL,barbiturate,Schedule III,,
+CARISOPRODOL,substance,CARISOPRODOL,sedative_other,Schedule IV,,
 CLOBAZAM,substance,CLOBAZAM,benzodiazepine,Schedule IV,,
 CLONAZEPAM,substance,CLONAZEPAM,benzodiazepine,Schedule IV,,
 COCAINE,substance,COCAINE,stimulant,Schedule I,,
@@ -25,12 +27,14 @@ METHYLPHENIDATE,substance,METHYLPHENIDATE,stimulant,Schedule II,,
 METHYPRYLON,substance,METHYPRYLON,sedative_other,Schedule IV,,
 MIDAZOLAM,substance,MIDAZOLAM,benzodiazepine,Schedule IV,,
 MORPHINE,substance,MORPHINE,opioid,Schedule I,,
+NIMETAZEPAM,substance,NIMETAZEPAM,benzodiazepine,Schedule IV,,
 NITRAZEPAM,substance,NITRAZEPAM,benzodiazepine,Schedule IV,,
 OXAZEPAM,substance,OXAZEPAM,benzodiazepine,Schedule IV,,
 OXYCODONE,substance,OXYCODONE,opioid,Schedule I,,
 PEMOLINE,substance,PEMOLINE,stimulant,Schedule IV,,
 PENTOBARBITAL,substance,PENTOBARBITAL,barbiturate,Schedule III,,
 PHENCYCLIDINE,substance,PHENCYCLIDINE,dissociative,Schedule II,,
+PHENOBARBITAL,substance,PHENOBARBITAL,barbiturate,Schedule IV,,
 PHENTERMINE,substance,PHENTERMINE,stimulant,Schedule IV,,
 TEMAZEPAM,substance,TEMAZEPAM,benzodiazepine,Schedule IV,,
 TRIAZOLAM,substance,TRIAZOLAM,benzodiazepine,Schedule IV,,
@@ -501,3 +505,36 @@ R-RNO-9749641,pathway,R-RNO-9749641,,,,
 R-RNO-9757110,pathway,R-RNO-9757110,,,,
 R-RNO-977443,pathway,R-RNO-977443,,,,
 R-RNO-9793528,pathway,R-RNO-9793528,,,,
+ABCB1,pk_gene,ABCB1,,,Homo sapiens,yes
+ABCB11,pk_gene,ABCB11,,,Homo sapiens,yes
+CES1,pk_gene,CES1,,,Homo sapiens,yes
+CYP2B6,pk_gene,CYP2B6,,,Homo sapiens,yes
+CYP2C19,pk_gene,CYP2C19,,,Homo sapiens,yes
+CYP2C8,pk_gene,CYP2C8,,,Homo sapiens,yes
+CYP2C9,pk_gene,CYP2C9,,,Homo sapiens,yes
+CYP2D6,pk_gene,CYP2D6,,,Homo sapiens,yes
+CYP2E1,pk_gene,CYP2E1,,,Homo sapiens,yes
+CYP3A4,pk_gene,CYP3A4,,,Homo sapiens,yes
+CYP3A5,pk_gene,CYP3A5,,,Homo sapiens,yes
+NR1I2,pk_gene,NR1I2,,,Homo sapiens,yes
+OPRM1,pk_gene,OPRM1,,,Homo sapiens,yes
+SULT1A3,pk_gene,SULT1A3,,,Homo sapiens,yes
+SULT1A4,pk_gene,SULT1A4,,,Homo sapiens,yes
+UGT1A8,pk_gene,UGT1A8,,,Homo sapiens,yes
+UGT1A9,pk_gene,UGT1A9,,,Homo sapiens,yes
+UGT2B15,pk_gene,UGT2B15,,,Homo sapiens,yes
+UGT2B7,pk_gene,UGT2B7,,,Homo sapiens,yes
+VDR,pk_gene,VDR,,,Homo sapiens,yes
+MESH:D000142,adverse_outcome,"Acidosis, Respiratory",,,Homo sapiens,
+MESH:D001049,adverse_outcome,Apnea,,,Homo sapiens,
+MESH:D007040,adverse_outcome,Hypoventilation,,,Homo sapiens,
+MESH:D012120,adverse_outcome,Respiration Disorders,,,Homo sapiens,
+MESH:D012127,adverse_outcome,"Respiratory Distress Syndrome, Newborn",,,Homo sapiens,
+MESH:D012128,adverse_outcome,Respiratory Distress Syndrome,,,Homo sapiens,
+MESH:D012131,adverse_outcome,Respiratory Insufficiency,,,Homo sapiens,
+MESH:D012133,adverse_outcome,Respiratory Paralysis,,,Homo sapiens,
+MESH:D012140,adverse_outcome,Respiratory Tract Diseases,,,Homo sapiens,
+MESH:D012891,adverse_outcome,Sleep Apnea Syndromes,,,Homo sapiens,
+MESH:D016156,adverse_outcome,Respiratory Tract Fistula,,,Homo sapiens,
+MESH:D020181,adverse_outcome,"Sleep Apnea, Obstructive",,,Homo sapiens,
+MESH:D020182,adverse_outcome,"Sleep Apnea, Central",,,Homo sapiens,

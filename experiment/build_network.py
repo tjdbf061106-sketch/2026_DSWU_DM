@@ -51,6 +51,16 @@ PCHEMBL_MIN = 6.0          # 1 uM 이하. docs/analysis_decisions.md 참조
 ASSAY_KEEP = {"B", "F"}    # 결합·기능. A(약동학)·T(독성)은 표적 결합이 아니다
 PRIMARY_SPECIES = "Homo sapiens"
 
+# 대상 AO. docs/analysis_decisions.md 참조.
+AO_PATTERN = re.compile(r"respirat|apnea|apnoea|hypoventil|asphyx", re.I)
+
+# CTD 의 DirectEvidence 는 두 가지다. 반드시 분리한다.
+#   marker/mechanism : 물질이 그 질환의 표지자이거나 기전에 관여한다 -> 유해 결과
+#   therapeutic      : 물질이 그 질환의 치료에 쓰인다                -> 유해 결과가 아니다
+# 섞으면 "펜타닐이 무호흡을 유발한다"와 "치료한다"가 같은 근거가 된다.
+# 실제로 FENTANYL+Apnea, DIAZEPAM+Respiratory Insufficiency 등 5행이 therapeutic 이다.
+AO_EVIDENCE = "marker/mechanism"
+
 # 약물대사·수송 단백질. 표적 공유와 다른 종류의 상호작용이라 따로 센다.
 #
 # 주의: SLC 계열을 통째로 넣으면 안 된다. SLC6A2/3/4 는 노르에피네프린·도파민·세로토닌
@@ -202,6 +212,70 @@ def main() -> int:
                     "accessed": p["accessed"],
                 })
 
+    # --- 간선 4: 약동학(PK). ChEMBL 이 못 주는 층이라 CTD·ClinPGx 에서 가져온다 ---
+    ctd_ixn = read(RAW / f"ctd_gene_ixns_{STAMP}.csv")
+    pgx = read(RAW / f"clinpgx_annotations_{STAMP}.csv")
+    pk_edges = 0
+    for r in ctd_ixn:
+        acts = r["interaction_actions"]
+        g = r["gene_symbol"]
+        # 대사·수송에 관한 상호작용만. 발현량 변화 등은 다른 종류의 관계다.
+        if not PK_PATTERN.match(g):
+            continue
+        if "metabolic processing" not in acts and "transport" not in acts:
+            continue
+        edges.append({
+            "source": r["input_name"], "source_type": "substance",
+            "target": g, "target_type": "pk_gene", "relation": acts,
+            "evidence_type": "db_recorded_qualitative", "line_style": "solid",
+            "value": "", "value_meaning": r["interaction"][:200],
+            "assay_species": r["species"], "protein_species": r["species"],
+            "target_specificity": "yes", "target_type_raw": "CTD gene",
+            "gene_symbol": g, "target_chembl_id": "",
+            "source_record_id": r["source_record_id"], "source_db": "CTD",
+            "source_url": r["source_url"], "accessed": r["accessed"]})
+        pk_edges += 1
+    for r in pgx:
+        if r["is_pk"] != "yes" or not r["gene_symbol"]:
+            continue
+        edges.append({
+            "source": r["input_name"], "source_type": "substance",
+            "target": r["gene_symbol"], "target_type": "pk_gene",
+            "relation": r["annotation_types"],
+            "evidence_type": "db_recorded_qualitative", "line_style": "solid",
+            "value": r["level_of_evidence"],
+            "value_meaning": f"ClinPGx level {r['level_of_evidence']}: {r['annotation_name'][:120]}",
+            "assay_species": "Homo sapiens", "protein_species": "Homo sapiens",
+            "target_specificity": "yes", "target_type_raw": "ClinPGx gene",
+            "gene_symbol": r["gene_symbol"], "target_chembl_id": "",
+            "source_record_id": r["source_record_id"], "source_db": "ClinPGx",
+            "source_url": r["source_url"], "accessed": r["accessed"]})
+        pk_edges += 1
+
+    # --- 간선 5: 물질 -> 유해 결과(AO). CTD 의 marker/mechanism 만 ---
+    ctd_dis = read(RAW / f"ctd_diseases_{STAMP}.csv")
+    ao_edges = 0
+    ao_dropped = 0
+    for r in ctd_dis:
+        if not AO_PATTERN.search(r["disease_name"]):
+            continue
+        if r["direct_evidence"] != AO_EVIDENCE:
+            ao_dropped += 1
+            continue
+        edges.append({
+            "source": r["input_name"], "source_type": "substance",
+            "target": r["disease_id"], "target_type": "adverse_outcome",
+            "relation": "marker_or_mechanism",
+            "evidence_type": "db_recorded_qualitative", "line_style": "solid",
+            "value": "", "value_meaning": r["disease_name"],
+            "assay_species": "Homo sapiens", "protein_species": "",
+            "target_specificity": "yes", "target_type_raw": "MeSH disease",
+            "gene_symbol": "", "target_chembl_id": "",
+            "source_record_id": r["source_record_id"], "source_db": "CTD",
+            "source_url": r["source_url"], "accessed": r["accessed"]})
+        ao_edges += 1
+    dropped[f"CTD 호흡 질환 중 therapeutic(치료 목적) — 유해 결과가 아님"] = ao_dropped
+
     # --- 노드 ---
     nodes: list[dict] = []
     subs = {e["source"] for e in edges if e["source_type"] == "substance"}
@@ -218,6 +292,14 @@ def main() -> int:
     for r in sorted(paths):
         nodes.append({"node_id": r, "node_type": "pathway", "label": r,
                       "drug_class": "", "schedule": "", "species": "", "is_pk": ""})
+    pkg = {e["target"] for e in edges if e["target_type"] == "pk_gene"}
+    for g in sorted(pkg):
+        nodes.append({"node_id": g, "node_type": "pk_gene", "label": g,
+                      "drug_class": "", "schedule": "", "species": "Homo sapiens", "is_pk": "yes"})
+    aos = {e["target"]: e["value_meaning"] for e in edges if e["target_type"] == "adverse_outcome"}
+    for a, lab in sorted(aos.items()):
+        nodes.append({"node_id": a, "node_type": "adverse_outcome", "label": lab,
+                      "drug_class": "", "schedule": "", "species": "Homo sapiens", "is_pk": ""})
 
     # --- 물질쌍 점수 ---
     p2w = defaultdict(set)
@@ -226,14 +308,21 @@ def main() -> int:
             p2w[e["source"]].add(e["target"])
 
     def collect(human_only: bool):
-        """물질별로 닿는 노드를 모은다. 구체적 표적과 묶음 표적을 나눈다."""
-        spec, grp, pw, pk = (defaultdict(set) for _ in range(4))
+        """물질별로 닿는 노드를 층별로 모은다. 층을 섞지 않는다."""
+        spec, grp, pw, pk, ao = (defaultdict(set) for _ in range(5))
         for e in edges:
             if e["source_type"] != "substance":
                 continue
+            s = e["source"]
+            if e["target_type"] == "adverse_outcome":
+                ao[s].add(e["target"])
+                continue
+            if e["target_type"] == "pk_gene":
+                pk[s].add(e["target"])
+                continue
             if human_only and not e["protein_species"].startswith(PRIMARY_SPECIES):
                 continue
-            s, g = e["source"], e["gene_symbol"]
+            g = e["gene_symbol"]
             if not g:
                 continue
             if PK_PATTERN.match(g):
@@ -243,16 +332,16 @@ def main() -> int:
             else:
                 grp[s].add(g)
             pw[s] |= p2w.get(e["target"], set())
-        return spec, grp, pw, pk
+        return spec, grp, pw, pk, ao
 
     rows: list[dict] = []
     for scope, human_only in (("human_only", True), ("all_species", False)):
-        spec, grp, pw, pk = collect(human_only)
-        subs_all = sorted(set(spec) | set(grp) | set(pk))
+        spec, grp, pw, pk, ao = collect(human_only)
+        subs_all = sorted(set(spec) | set(grp) | set(pk) | set(ao))
         for a, b in itertools.combinations(subs_all, 2):
             ss, sg = spec[a] & spec[b], grp[a] & grp[b]
-            sp, sk = pw[a] & pw[b], pk[a] & pk[b]
-            if not (ss or sg or sp or sk):
+            sp, sk, sa = pw[a] & pw[b], pk[a] & pk[b], ao[a] & ao[b]
+            if not (ss or sg or sp or sk or sa):
                 continue
             rows.append({
                 "scope": scope, "substance_a": a, "substance_b": b,
@@ -263,14 +352,19 @@ def main() -> int:
                 # 묶음 표적을 통한 공유 — 어느 소단위인지 모르므로 약한 근거
                 "shared_genes_group": len(sg),
                 "shared_pathways": len(sp), "shared_pk": len(sk),
+                # 같은 유해 결과로 수렴하는가. 표적을 공유하지 않아도 여기서 만날 수 있다.
+                "shared_adverse_outcomes": len(sa),
+                "shared_ao_list": ";".join(sorted(sa)),
                 "shared_specific_list": ";".join(sorted(ss)),
                 "shared_group_list": ";".join(sorted(sg)),
                 "shared_pk_list": ";".join(sorted(sk)),
                 "evidence_type": "analyst_inferred", "line_style": "dashed",
                 "note": "공통 노드 수는 상호작용 '가능성'의 지표이며 상승독성의 증거가 아니다",
             })
-    rows.sort(key=lambda r: (r["scope"], -r["shared_genes_specific"],
-                             -r["shared_pathways"], -r["shared_genes_group"]))
+    # 합산 점수를 만들지 않는다. 가중치를 정당화할 근거가 없고, 합치면 서로 다른
+    # 종류의 위험이 상쇄돼 사라진다 (벤조+오피오이드가 그 예다).
+    rows.sort(key=lambda r: (r["scope"], -r["shared_adverse_outcomes"],
+                             -r["shared_pk"], -r["shared_genes_specific"]))
 
     for path, data in ((OUT / "nodes.csv", nodes), (OUT / "edges.csv", edges),
                        (OUT / "pair_scores.csv", rows)):
@@ -346,13 +440,26 @@ def main() -> int:
     pk_edges = {e["gene_symbol"] for e in edges if e["gene_symbol"] and PK_PATTERN.match(e["gene_symbol"])}
     print(f"\n[약물대사·수송 단백질로 인식된 유전자] {sorted(pk_edges)}")
     print(f"\n[물질쌍] 사람 기준 {len(hs)}쌍 (계열 교차 {sum(1 for r in hs if r['cross_class']=='yes')}쌍)")
-    print(f"\n상위 15쌍 — 특정된 표적을 공유하는 순서:")
-    print(f"   {'특정':>4} {'묶음':>4} {'경로':>4} {'PK':>3}  쌍")
-    for r in hs[:15]:
+    print(f"\n상위 18쌍 — 같은 유해 결과(AO)로 수렴하는 순서, 그다음 약동학(PK):")
+    print(f"   {'AO':>3} {'PK':>3} {'표적':>4} {'묶음':>4} {'경로':>4}  쌍")
+    for r in hs[:18]:
         mark = "교차" if r["cross_class"] == "yes" else "동일"
-        print(f"   {r['shared_genes_specific']:>4} {r['shared_genes_group']:>4} "
-              f"{r['shared_pathways']:>4} {r['shared_pk']:>3}  [{mark}] "
-              f"{r['substance_a'][:17]:17s} + {r['substance_b'][:17]:17s} {r['shared_specific_list'][:40]}")
+        note = ""
+        if int(r["shared_adverse_outcomes"]) > 0 and int(r["shared_genes_specific"]) == 0:
+            note = "  <- 공유 표적 0인데 같은 결과로 수렴"
+        print(f"   {r['shared_adverse_outcomes']:>3} {r['shared_pk']:>3} "
+              f"{r['shared_genes_specific']:>4} {r['shared_genes_group']:>4} {r['shared_pathways']:>4}  "
+              f"[{mark}] {r['substance_a'][:17]:17s} + {r['substance_b'][:17]:17s}{note}")
+
+    # 이 프로젝트의 핵심 결과: 표적을 공유하지 않는데 위험한 쌍
+    hidden = [r for r in hs if int(r["shared_adverse_outcomes"]) > 0
+              and int(r["shared_genes_specific"]) == 0 and int(r["shared_genes_group"]) == 0]
+    print(f"\n[표적 공유 0인데 같은 유해 결과로 수렴하는 쌍] {len(hidden)}개")
+    print("   공통 노드 수만 세면 이 쌍들은 점수 0 으로 순위 맨 아래에 놓인다")
+    for r in hidden[:12]:
+        pk = f" · PK {r['shared_pk']}" if int(r["shared_pk"]) else ""
+        print(f"   AO {r['shared_adverse_outcomes']}{pk}  {r['substance_a'][:17]:17s}"
+              f"({r['class_a'][:12]:12s}) + {r['substance_b'][:17]:17s}({r['class_b'][:12]:12s})")
 
     cross = [r for r in hs if r["cross_class"] == "yes" and r["shared_genes_specific"] > 0]
     print(f"\n계열을 넘나들며 특정 표적을 공유하는 쌍 {len(cross)}개 — 상위 10:")

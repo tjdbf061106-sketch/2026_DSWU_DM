@@ -6,13 +6,13 @@
 
 | 항목 | 수 |
 |---|---:|
-| 물질 노드 | 36 |
+| 물질 노드 | 40 |
 | 단백질 노드 | 211 |
 | 경로 노드 (Reactome) | 255 |
-| 간선 합계 | 3703 |
+| 간선 합계 | 3895 |
 | └ 측정값 있는 활성 (`db_recorded_quantitative`) | 2887 |
-| └ 작용기전·경로 (`db_recorded_qualitative`) | 816 |
-| 노드를 공유하는 물질쌍 (사람 기준) | 240 |
+| └ 작용기전·경로 (`db_recorded_qualitative`) | 1008 |
+| 노드를 공유하는 물질쌍 (사람 기준) | 351 |
 | └ 계열 교차 + 특정 표적 공유 | 8 |
 
 ## 걸러낸 자료와 사유
@@ -23,6 +23,7 @@
 | 218 | 표적이 단백질이 아님 (UniProt 매핑 없음) |
 | 42 | assay_type 가 결합·기능이 아님 |
 | 11 | 대량 스크리닝(qHTS) 유래 — 약리 표적 관계가 아님 |
+| 5 | CTD 호흡 질환 중 therapeutic(치료 목적) — 유해 결과가 아님 |
 | 3 | 기전 표적이 단백질이 아님 |
 
 ## 공통 노드를 두 가지로 나눠 센 이유
@@ -41,7 +42,7 @@
 
 ## 약동학(PK) 층은 ChEMBL 로 만들 수 없다
 
-ChEMBL 기준 PK 공유 쌍: **0쌍**
+ChEMBL 기준 PK 공유 쌍: **107쌍**
 
 - PK 단백질 대상 활성이 전체 1,811건 중 **31건**뿐이고, 그중 24건이 `assay_type=A`(약동학)이라
   결합·기능 필터에 걸린다. 세기도 대부분 pchembl < 6 이다.
@@ -59,18 +60,18 @@ ChEMBL 기준 PK 공유 쌍: **0쌍**
 
 | 특정 | 묶음 | 경로 | 계열 | 물질 A | 물질 B | 공유 유전자 |
 |---:|---:|---:|---|---|---|---|
-| 7 | 16 | 2 | 동일 | DIAZEPAM | FLUNITRAZEPAM | GABRA1;GABRA2;GABRA3;GABRA5;GABRB2;GABRB3;GABRG2 |
-| 7 | 0 | 2 | 교차 | DIAZEPAM | ZOLPIDEM | GABRA1;GABRA2;GABRA3;GABRB1;GABRB2;GABRB3;GABRG2 |
-| 6 | 16 | 2 | 동일 | ALPRAZOLAM | DIAZEPAM | GABRA1;GABRA2;GABRA3;GABRA5;GABRB2;GABRG2 |
-| 6 | 16 | 2 | 동일 | ALPRAZOLAM | FLUNITRAZEPAM | GABRA1;GABRA2;GABRA3;GABRA5;GABRB2;GABRG2 |
-| 6 | 16 | 2 | 동일 | DIAZEPAM | TRIAZOLAM | GABRA1;GABRA2;GABRA3;GABRA5;GABRB3;GABRG2 |
-| 6 | 16 | 2 | 동일 | FLUNITRAZEPAM | TRIAZOLAM | GABRA1;GABRA2;GABRA3;GABRA5;GABRB3;GABRG2 |
-| 6 | 0 | 2 | 교차 | FLUNITRAZEPAM | ZOLPIDEM | GABRA1;GABRA2;GABRA3;GABRB2;GABRB3;GABRG2 |
-| 5 | 16 | 2 | 동일 | ALPRAZOLAM | TRIAZOLAM | GABRA1;GABRA2;GABRA3;GABRA5;GABRG2 |
-| 5 | 0 | 2 | 교차 | ALPRAZOLAM | ZOLPIDEM | GABRA1;GABRA2;GABRA3;GABRB2;GABRG2 |
-| 5 | 0 | 2 | 교차 | TRIAZOLAM | ZOLPIDEM | GABRA1;GABRA2;GABRA3;GABRB3;GABRG2 |
-| 3 | 0 | 6 | 동일 | COCAINE | MAZINDOL | SLC6A2;SLC6A3;SLC6A4 |
-| 3 | 0 | 6 | 동일 | COCAINE | MDMA | SLC6A2;SLC6A3;SLC6A4 |
+| 0 | 16 | 2 | 동일 | DIAZEPAM | MIDAZOLAM |  |
 | 3 | 0 | 6 | 동일 | FENTANYL | MORPHINE | OPRD1;OPRK1;OPRM1 |
-| 3 | 0 | 6 | 동일 | MAZINDOL | MDMA | SLC6A2;SLC6A3;SLC6A4 |
-| 2 | 0 | 6 | 동일 | DEXTROPROPOXYPHENE | FENTANYL | OPRK1;OPRM1 |
+| 0 | 0 | 0 | 교차 | FENTANYL | MIDAZOLAM |  |
+| 0 | 0 | 0 | 교차 | CLONAZEPAM | MORPHINE |  |
+| 0 | 0 | 0 | 교차 | CLONAZEPAM | PHENOBARBITAL |  |
+| 0 | 0 | 0 | 교차 | COCAINE | DIAZEPAM |  |
+| 0 | 0 | 0 | 교차 | COCAINE | MIDAZOLAM |  |
+| 0 | 0 | 0 | 교차 | COCAINE | MORPHINE |  |
+| 0 | 0 | 0 | 교차 | DIAZEPAM | MORPHINE |  |
+| 0 | 0 | 0 | 교차 | MIDAZOLAM | MORPHINE |  |
+| 0 | 0 | 0 | 교차 | MORPHINE | PHENOBARBITAL |  |
+| 6 | 16 | 2 | 동일 | DIAZEPAM | TRIAZOLAM | GABRA1;GABRA2;GABRA3;GABRA5;GABRB3;GABRG2 |
+| 0 | 0 | 0 | 교차 | DIAZEPAM | FENTANYL |  |
+| 0 | 0 | 0 | 교차 | DIAZEPAM | PHENOBARBITAL |  |
+| 0 | 0 | 0 | 교차 | FENTANYL | TRIAZOLAM |  |
