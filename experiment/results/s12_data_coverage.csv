@@ -1,0 +1,43 @@
+﻿substance,data_status,quantitative_edges,qualitative_edges,adverse_outcome_edges,variant_edges,note
+ALPRAZOLAM,ok,33,43,0,6,
+AMFETAMINE,ok,3,39,1,6,
+AMINEPTINE,ok,2,3,0,0,
+AMOBARBITAL,1*,0,1,1,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+BROMAZEPAM,ok,1,4,0,0,
+BUTALBITAL,1*,0,16,0,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+CARISOPRODOL,1*,0,8,0,2,Records exist but none carry a numeric activity value above the pChEMBL cut.
+CLOBAZAM,ok,1,29,0,11,
+CLONAZEPAM,ok,68,27,3,0,
+COCAINE,ok,335,88,8,48,
+CODEINE,ok,4,59,2,42,
+DEXAMFETAMINE,ok,23,26,0,2,
+DEXTROPROPOXYPHENE,ok,3,5,0,2,
+DIAZEPAM,ok,1321,54,5,3,
+ESTAZOLAM,ok,1,16,0,0,
+ETHINAMATE,ID?,0,0,0,0,Selected for analysis but no edge survived the filters; identity or records unresolved at collection time.
+FENTANYL,ok,82,110,8,86,
+FLUNITRAZEPAM,ok,131,25,0,0,
+GLUTETHIMIDE,1*,0,18,0,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+HALAZEPAM,ok,1,16,0,0,
+LORAZEPAM,ok,1,35,0,2,
+MAZINDOL,ok,52,5,0,0,
+MDMA,ok,16,35,0,14,
+MEPROBAMATE,1*,0,22,0,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+METHAQUALONE,1*,0,16,0,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+METHYLPHENIDATE,ok,8,114,0,95,
+METHYPRYLON,1*,0,16,0,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+MIDAZOLAM,ok,18,107,6,10,
+MORPHINE,ok,386,123,11,74,
+NIMETAZEPAM,1*,0,1,0,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+NITRAZEPAM,ok,7,7,0,0,
+OXAZEPAM,ok,1,28,0,4,
+OXYCODONE,ok,16,84,1,73,
+PEMOLINE,ok,2,6,0,0,
+PENTOBARBITAL,1*,0,22,2,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+PHENCYCLIDINE,ok,126,13,0,0,
+PHENOBARBITAL,1*,0,25,3,9,Records exist but none carry a numeric activity value above the pChEMBL cut.
+PHENTERMINE,1*,0,10,0,0,Records exist but none carry a numeric activity value above the pChEMBL cut.
+SECOBARBITAL,ID?,0,0,0,0,Selected for analysis but no edge survived the filters; identity or records unresolved at collection time.
+TEMAZEPAM,ok,1,21,0,0,
+TRIAZOLAM,ok,31,38,2,0,
+ZOLPIDEM,ok,213,11,0,0,

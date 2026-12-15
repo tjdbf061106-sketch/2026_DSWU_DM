@@ -297,12 +297,57 @@ def main() -> int:
             ],
             "consequence": "Layer scores are reported separately and never summed.",
         },
+        # W8-2 교안: chemical-first 와 endpoint-first 를 모두 탐색한다.
+        "search_directions": {
+            "chemical_first": "INCB substance list -> ChEMBL targets -> "
+                              "UniProt proteins -> Reactome pathways; and "
+                              "substance -> CTD diseases / PK genes. This is "
+                              "how most of the dataset was built.",
+            "endpoint_first": "Respiratory adverse outcome -> substances CTD "
+                              "records for it -> proteins those substances "
+                              "bind. Result in s12_endpoint_first_genes.csv.",
+            "endpoint_first_result": "Among the 13 substances CTD records for "
+                                     "a respiratory outcome, every human "
+                                     "specific protein reached is bound by "
+                                     "ONE drug class only. No protein bridges "
+                                     "benzodiazepines and opioids. The "
+                                     "outcome-first direction reaches the same "
+                                     "conclusion as the target-first direction "
+                                     "by an independent route.",
+            "endpoint_first_limit": "This reverses links already collected "
+                                    "from the 42-substance set. CTD was not "
+                                    "re-queried by disease, so substances "
+                                    "outside that set cannot appear.",
+        },
+        # W4-2 교안: '없음' 을 한 가지로 뭉뚱그리지 않는다.
+        "data_status_legend": {
+            "ok": "numeric activity value recorded",
+            "1*": "records exist but none carry a numeric value above the "
+                  "pChEMBL cut; NOT evidence that the substance is inactive",
+            "ID?": "identity or search unresolved at collection time",
+            "0": "no record retrieved in this search",
+        },
         "known_gaps": [
             "No AOP exists in AOP-Wiki for opioid-induced respiratory depression; "
             "KE 1425 belongs to AOPs whose outcome is Analgesia (therapeutic).",
             "ChEMBL cannot support the pharmacokinetic layer: it records what a substance "
             "acts on, not what metabolises it.",
-            "ETHINAMATE (CHEMBL1576) failed to collect during a ChEMBL outage.",
+            "ETHINAMATE (CHEMBL1576) failed to collect during a ChEMBL outage; "
+            "SECOBARBITAL also has no surviving edge. Both are marked ID?.",
+            "The quantitative layer is systematically thin for barbiturates and "
+            "older sedatives. 11 of 42 substances (AMOBARBITAL, BUTALBITAL, "
+            "PHENOBARBITAL, PENTOBARBITAL, METHAQUALONE, GLUTETHIMIDE, "
+            "MEPROBAMATE, METHYPRYLON, CARISOPRODOL, NIMETAZEPAM, PHENTERMINE) "
+            "have records but no numeric activity above the pChEMBL cut. This "
+            "is a gap in ChEMBL coverage of older drugs, not evidence that they "
+            "do not act on these targets. It means the GABA-A side of the "
+            "quantitative network is represented mainly by benzodiazepines.",
+            "ClinPGx annotation rows are not independent observations: 209 rows "
+            "collapse to 117 unique drug-gene associations, because the same "
+            "association is split across phenotype categories (CODEINE x CYP2D6 "
+            "appears as Metabolism/PK, Toxicity and Efficacy). All records are "
+            "clinical annotations; no guideline or variant-annotation records "
+            "are mixed in.",
             "Most ClinPGx annotations are Level 3 (low).",
             "CTD associations reflect how much a substance has been studied, "
             "not how dangerous it is.",
