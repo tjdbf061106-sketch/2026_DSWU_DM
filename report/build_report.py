@@ -252,9 +252,23 @@ SECTIONS = [
      "corrected over entries that merely record a successful step. Translate "
      "the Korean entries into English. Do not invent entries."),
 
-    ("11", "Limitations and what is not shown", 0.8,
+    ("11", "Limitations and what is not shown", 1.0,
      ["metadata", "coverage_table", "coverage_note"],
-     "Use metadata.known_gaps as the backbone. Reproduce the coverage table "
+     # known_gaps 를 '뼈대'라고만 적었더니 분량이 모자랄 때 모델이 뒤쪽
+     # 항목을 조용히 버렸다. 항목마다 한 문장을 요구하고, 버리지 말고
+     # 줄이라고 적는다. 두 한계는 교안(W6-1 Expression Atlas, W10-2
+     # Reactome)에서 온 것이라 특히 빠지면 안 된다.
+     "Cover EVERY entry in metadata.known_gaps, one sentence each, in that "
+     "order. If space is short, shorten sentences; never drop an entry. "
+     "Two of them must appear in full and must not be merged with anything "
+     "else: (a) tissue expression of the target proteins was never checked, "
+     "and (b) Reactome evidence is pathway membership only, not verified "
+     "reaction records. For (a) write that this is unchecked, never that the "
+     "proteins are absent or not expressed - the analysis queried no "
+     "expression database, so it can state nothing either way. "
+     "Say each limitation once; if two entries overlap, merge them into one "
+     "sentence rather than repeating the point. "
+     "Reproduce the coverage table "
      "exactly, every row, and obey coverage_note. The record-loss table "
      "is in the linking-method section; refer to it in words, do not "
      "repeat it here. Add: species mismatch, the fact "
@@ -342,12 +356,30 @@ def main(argv):
             continue
         p = prompt_for(num, title, pages, keys, task, ctx, skill_text)
         t0 = time.time()
-        try:
-            r = complete(p, system=SYSTEM, temperature=TEMPERATURE,
-                         max_tokens=4096, timeout=600)
-        except Exception as exc:
-            print(f"  [{num}] 실패: {exc}")
-            log.append({"section": num, "error": str(exc)})
+        # 게이트웨이가 504 를 돌려주는 일이 실제로 있었다. 재현 시험에서
+        # 0장이 그렇게 날아갔는데, 한 번 실패하면 그 절을 건너뛰고 나머지를
+        # 그대로 써서 '제목 없는 보고서'가 조용히 만들어졌다. 되살릴 수 있는
+        # 실패는 되살리고, 되살리지 못하면 아래에서 종료코드로 알린다.
+        r = None
+        for attempt in range(1, 4):
+            try:
+                r = complete(p, system=SYSTEM, temperature=TEMPERATURE,
+                             max_tokens=4096, timeout=600)
+                break
+            except Exception as exc:
+                msg = str(exc)
+                last = exc
+                transient = any(c in msg for c in
+                                ("502", "503", "504", "429", "timed out", "timeout"))
+                if attempt < 3 and transient:
+                    wait = 5 * attempt
+                    print(f"  [{num}] 일시 실패({msg[:60]}) - {wait}초 후 재시도 {attempt}/2")
+                    time.sleep(wait)
+                    continue
+                break
+        if r is None:
+            print(f"  [{num}] 실패: {last}")
+            log.append({"section": num, "error": str(last)})
             continue
         dt = time.time() - t0
         text = r["text"].strip()
@@ -387,12 +419,13 @@ def main(argv):
                     "seconds": round(dt, 1), "model": r.get("model"),
                     "usage": u, "finish_reason": r.get("finish_reason")})
 
-    parts = []
+    parts, missing = [], []
     for num, title, *_ in SECTIONS:
         f = SECTIONS_DIR / f"{num}.md"
         if f.exists():
             parts.append(f.read_text(encoding="utf-8").strip())
         else:
+            missing.append(f"{num}. {title}")
             parts.append(f"## {num}. {title}\n\n*(not generated)*")
     md = "\n\n".join(parts) + "\n"
     (OUT / "final_report.md").write_text(md, encoding="utf-8")
@@ -404,6 +437,13 @@ def main(argv):
                     "context_counts": ctx.get("_counts")},
                    ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nreport/final_report.md  {len(md)} 자")
+    if missing:
+        print("\n[중단] 생성되지 않은 절이 있습니다. 보고서를 완성본으로 쓰지 마세요:")
+        for x in missing:
+            print("   -", x)
+        print("  해당 절만 다시 만들려면: python report/build_report.py "
+              + " ".join(x.split(".")[0] for x in missing))
+        return 1
     return 0
 
 

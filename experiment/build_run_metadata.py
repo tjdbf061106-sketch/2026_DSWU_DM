@@ -416,6 +416,28 @@ def main() -> int:
             "Most ClinPGx annotations are Level 3 (low).",
             "CTD associations reflect how much a substance has been studied, "
             "not how dangerous it is.",
+            # 교안 W6-1 은 Expression Atlas 를 '맥락 층'으로 가르친다.
+            # 물질이 단백질에 결합한다는 것과 그 단백질이 호흡 조절 조직에서
+            # 발현된다는 것은 다른 사실인데, 후자를 확인하지 않았다.
+            # '확인하지 않음'을 '발현 없음'으로 읽히게 쓰면 안 된다.
+            "Tissue expression of the target proteins was never checked. No "
+            "expression database (for example Expression Atlas) was queried, so "
+            "this analysis cannot say whether a target is present in the "
+            "brainstem tissue that controls breathing. Binding a protein and "
+            "that protein being expressed where the outcome arises are two "
+            "different facts, and only the first is evidenced here. Not "
+            "checked is not the same as not expressed: no absence of "
+            "expression may be inferred from this gap.",
+            # 교안 W10-2 는 Reactome 의 기록 단위가 '반응'이라고 가르친다.
+            # 촉매가 집합일 때 member 와 candidates 는 다르다 - candidates 는
+            # 서열 유사성으로 들어온 것이지 assay 로 확인된 것이 아니다.
+            "Reactome evidence here is pathway membership only. Individual "
+            "reaction records were not opened, so the inputs, outputs and "
+            "catalyst of each reaction are unverified, and set members were "
+            "not separated from candidates, which Reactome adds by sequence "
+            "similarity rather than by assay. Membership places a protein "
+            "inside a pathway; it does not show which reaction step it "
+            "performs or that it acts on any substance studied here.",
         ],
     }
     (RES / "run_metadata.json").write_text(

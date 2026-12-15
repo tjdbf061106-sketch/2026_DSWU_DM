@@ -17,9 +17,9 @@
   citable=no 인 AOP 는 근거로 인용하지 않고 네트워크 구조 설명에만 쓴다.
 
 실행
-  python scripts/03_fetch_aopwiki.py                 # configs 의 target.aop_ids 사용
-  python scripts/03_fetch_aopwiki.py 10 57 646       # AOP ID 직접 지정
-  python scripts/03_fetch_aopwiki.py --dry-run 10    # 받을 목록만 보여주고 저장하지 않음
+  python scripts/05_fetch_aopwiki.py                 # configs 의 target.aop_ids 사용
+  python scripts/05_fetch_aopwiki.py 10 57 646       # AOP ID 직접 지정
+  python scripts/05_fetch_aopwiki.py --dry-run 10    # 받을 목록만 보여주고 저장하지 않음
 
 출처: AOP-Wiki (https://aopwiki.org), CC BY-SA
 """
@@ -285,7 +285,7 @@ def main() -> int:
         print(
             "수집할 AOP ID가 없습니다.\n"
             "  configs/project.local.yaml 의 target.aop_ids 를 채우거나,\n"
-            "  python scripts/03_fetch_aopwiki.py 10 57 646 처럼 직접 지정하세요.\n"
+            "  python scripts/05_fetch_aopwiki.py 10 57 646 처럼 직접 지정하세요.\n"
             "  대상 AO 선정 기준은 docs/project_plan.md A2 를 참고하세요."
         )
         return 1
@@ -378,7 +378,7 @@ def main() -> int:
             "output_file": path.relative_to(ROOT).as_posix(),
             "record_count": count,
             "id_type": id_type,
-            "script": "scripts/03_fetch_aopwiki.py",
+            "script": "scripts/05_fetch_aopwiki.py",
             "sha256": sha256(path),
             "license": "CC BY-SA",
             "citable": "행별 citable 열 참조",

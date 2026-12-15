@@ -229,35 +229,38 @@ CODEINE and CYP2D6 carry a level 1A toxicity annotation (ClinPGx). CYP2D6 ultrar
 
 ## 10. Attempts, mistakes and improvements
 
-**Table 14. eight instructive attempts, mistakes, and improvements (source: `experiment/attempt_log.md`).**
+**Table 14. Eight instructive attempts, mistakes, and improvements (source: `experiment/attempt_log.md`).**
 
 | What was tried | What happened | What it taught | What changed |
 |---|---|---|---|
-| Count shared target proteins to rank substance pairs (no filter) | Benzodiazepines 9 kinds appeared to share the κ-opioid receptor; the source was one broad screen with AC50 1.2–20 µM weak non-specific binding | Counting shared nodes alone creates false links; measurement potency and assay type must be checked | Applied `pchembl>=6` (1 µM or less) plus `assay_type in (B,F)`; recorded the rationale in `docs/analysis_decisions.md` |
-| Use `target_pref_name` values directly as nodes | The column contained `Unchecked` (162), `Rattus norvegicus` (39), `Albumin`, `Prelamin-A/C` — values that are not targets | A database field name does not guarantee its content; inspect the value distribution before using it as a node | Built an exclusion list with reasons; `Unchecked` 162 was later found to be a single `CHEMBL612545` placeholder and excluded |
-| Define blind pairs as "specific shared targets = 0" | 57 pairs appeared, conflicting with `run_metadata.json`'s 48; the 9 extra were benzo–benzo and benzo–barbiturate pairs sharing 16 GABA-A group targets | Group targets are still targets; "shares no target" requires both specific and group counts to be 0 | Redefined the blind-pair criterion as specific = 0 and group = 0, restoring 48 and matching metadata |
-| Identify pharmacokinetic proteins with regex `SLC[0-9]*A` | SLC6A2/3/4 were classified as PK, but they are norepinephrine/dopamine/serotonin transporters — stimulant pharmacologic targets, not clearance pathways | Gene family names do not guarantee function; SLC has hundreds of subfamilies with unrelated roles | Restricted PK proteins to `SLCO` and `SLC22A` only |
-| Write the regex as `^(CYP[0-9]\|...)$` | CYP3A4 was missed; `CYP[0-9]` matched only "CYP3" and `$` required end-of-string, so PK pairs came out as 0 | When anchoring with `$`, the pattern must cover the entire string | Changed to `CYP\d+[A-Z]*\d*` and verified with 8 representative genes |
-| Aggregate mapping audit as "active rows in → edges out" | Loss came out as −1,076 because one complex target split into several subunits, increasing edges | Stepwise loss must use the same unit on both sides; omitting the unit hides this error | Switched to "active rows passing through" and added a `unit` column to all 9 audit stages |
-| Report psychiatric and inter-individual variability as separate topics | CODEINE × CYP2D6 (Level 1A, Toxicity) leads to ultra-rapid metabolism → morphine surge → respiratory depression, the same AO as the project | Variability is not a separate topic; it is another route to the same adverse outcome. Substance × genotype is also a combination | Organized pharmacodynamic, pharmacokinetic, and inter-individual layers as three routes converging on one AO in `s10_summary.md` |
-| Hardcode "The most dangerous combination is invisible to shared-target counting" | This analysis never compared absolute risks of combinations; benzo+opioid risk comes from FDA warnings and external literature (R5), not from these data | A finding must stay within what the data support; clinical risk must be attributed to its source | Rewrote the core finding to "Counting shared target proteins misses pairs that reach the same adverse outcome by different routes"; marked 4 items `not_claimed` |
+| Count shared target proteins to rank substance pairs | Top 10 pairs all tied at 17; GABA-A complex-group targets inflated every benzodiazepine pair equally | Counting nodes without separating specific from group targets makes ranking meaningless | Split SINGLE PROTEIN / COMPLEX (specific) from COMPLEX GROUP / FAMILY (group); rank by specific evidence only. Result: DIAZEPAM + ZOLPIDEM rose to 7, first place |
+| Use a regex `SLC[0-9]*A` to flag pharmacokinetic proteins | SLC6A2/3/4 were classified as PK; they are norepinephrine/dopamine/serotonin transporters, stimulant pharmacologic targets, not clearance routes | A gene-family name does not guarantee function; SLC has hundreds of subfamilies with unrelated roles | Restrict PK proteins to SLCO and SLC22A only |
+| Write the PK regex as `^(CYP[0-9]\|...)$` | CYP3A4 was missed; `CYP[0-9]` matches only "CYP3" and `$` demands end-of-string, so the pattern failed silently and PK pairs came out 0 | Anchors must cover the whole string; a pattern that looks right can still exclude real matches | Use `CYP\d+[A-Z]*\d*` and verify against eight representative genes |
+| Count ClinPGx annotation rows as independent evidence | CODEINE × CYP2D6 Level 1A appears in three rows (Metabolism/PK, Toxicity, Efficacy) but is one association; COCAINE × OPRM1 spans 8 rows | Row count and association count differ; counting rows inflates weak evidence | Report unique drug–gene associations (117), not rows (234); use row count only when describing the table |
+| Treat ClinicalTrials.gov registration conditions as adverse-effect evidence | AMFETAMINE's overlapping conditions included ADHD and schizophrenia — therapeutic and model-use contexts, not harms caused | Registration conditions record what was studied, not what the drug causes; reading them as adverse evidence is the same error as therapeutic rows in CTD | State this explicitly in figure title and text; count unique CTD terms, not raw condition strings |
+| Use a broad MeSH category (Respiratory Tract Diseases) together with narrow terms like Apnea in shared adverse outcomes | A broad category could have carried pairs that would not survive on narrow terms alone | A conclusion resting on one broad term is weak; the sensitivity must be checked | Run sensitivity analysis: removing five broad categories leaves 48 pairs; Apnea or Respiratory Insufficiency alone keeps 48; Apnea alone drops to 27 — report the condition that changes the result |
+| Assume `spring_layout(seed=7)` makes a figure reproducible | Two runs on identical data differed by 5.8% of pixels; `subs` and `genes` are sets, so insertion order varied each run | A seed fixes only the random number generator; `spring_layout` reads node order for initial positions, so set iteration breaks reproducibility | Sort every node insertion and component ordering; add name as a tie-breaker for equal scores. All five figures now reproduce at 0.000% difference |
+| Hardcode "The most dangerous combination is invisible to shared-target counting" | This analysis never compared absolute risks of combinations; the danger of benzodiazepine + opioid comes from FDA warnings and external literature (R5), not from these data | A claim phrased as the analysis's own finding overstates what the data support | Reword the core finding to what shared-target counting actually shows; attribute clinical risk to literature; add four `not_claimed` items |
 
-The table records corrections of wrong results more than successful steps. Entries 1, 2, 3, 6, 7, and 8 each caught a misleading result and changed the method or the claim; entries 4 and 5 show how a small pattern error produced a silent wrong number.
+The table records corrections of wrong results more than successful steps, because each entry shows a specific error, the check that caught it, and the change that prevented recurrence.
 
 ## 11. Limitations and what is not shown
 
-- No AOP exists in AOP-Wiki for opioid-induced respiratory depression; KE 1425 belongs to AOPs whose outcome is Analgesia (therapeutic) (known_gaps).
-- ChEMBL records what a substance acts on, not what metabolises it, so the pharmacokinetic layer cannot be supported by ChEMBL (known_gaps).
-- ETHINAMATE (CHEMBL1576) failed to collect during a ChEMBL outage; SECOBARBITAL also has no surviving edge. Both are marked ID? (known_gaps).
-- 11 of 42 substances have records but no numeric activity above the pChEMBL cut; this is a gap in ChEMBL coverage of older drugs, not evidence that they do not act on these targets (known_gaps).
-- ClinPGx annotation rows are not independent observations: 209 rows collapse to 117 unique drug-gene associations (known_gaps).
-- Most ClinPGx annotations are Level 3 (low) (known_gaps).
-- CTD associations reflect how much a substance has been studied, not how dangerous it is (known_gaps).
-- Binding-only measurements are not evidence of inhibition (metadata.key_finding.not_claimed).
-- Mixture toxicity was never measured in this project (metadata.key_finding.not_claimed).
-- Species mismatch: secondary species (rat, mouse, guinea pig) are kept separately from the human primary set (metadata.target.secondary_species_kept_separately).
+- No AOP exists in AOP-Wiki for opioid-induced respiratory depression; KE 1425 belongs to AOPs whose outcome is Analgesia (therapeutic) (`configs/project.local.yaml`).
+- ChEMBL cannot support the pharmacokinetic layer: it records what a substance acts on, not what metabolises it (`run_metadata.json`).
+- ETHINAMATE (CHEMBL1576) failed to collect during a ChEMBL outage; SECOBARBITAL also has no surviving edge. Both are marked ID? (`experiment/results/s12_data_coverage.csv`).
+- The quantitative layer is systematically thin for barbiturates and older sedatives. 11 of 42 substances (AMOBARBITAL, BUTALBITAL, PHENOBARBITAL, PENTOBARBITAL, METHAQUALONE, GLUTETHIMIDE, MEPROBAMATE, METHYPRYLON, CARISOPRODOL, NIMETAZEPAM, PHENTERMINE) have records but no numeric activity above the pChEMBL cut; this is a gap in ChEMBL coverage of older drugs, not evidence that they do not act on these targets (`experiment/results/s12_data_coverage.csv`).
+- ClinPGx annotation rows are not independent observations: 209 rows collapse to 117 unique drug-gene associations, because the same association is split across phenotype categories (CODEINE × CYP2D6 appears as Metabolism/PK, Toxicity and Efficacy). All records are clinical annotations; no guideline or variant-annotation records are mixed in (`experiment/results/evidence_table.csv`).
+- Most ClinPGx annotations are Level 3 (low) (`experiment/results/evidence_table.csv`).
+- CTD associations reflect how much a substance has been studied, not how dangerous it is (`data/sources_manifest.csv`).
+- Tissue expression of the target proteins was never checked. No expression database (for example Expression Atlas) was queried, so this analysis cannot say whether a target is present in the brainstem tissue that controls breathing. Binding a protein and that protein being expressed where the outcome arises are two different facts, and only the first is evidenced here. Not checked is not the same as not expressed: no absence of expression may be inferred from this gap (`run_metadata.json`).
+- Reactome evidence here is pathway membership only. Individual reaction records were not opened, so the inputs, outputs and catalyst of each reaction are unverified, and set members were not separated from candidates, which Reactome adds by sequence similarity rather than by assay. Membership places a protein inside a pathway; it does not show which reaction step it performs or that it acts on any substance studied here (`experiment/results/evidence_table.csv`).
+- Species mismatch: secondary species (rat, mouse, guinea pig) are kept separately from the human network; records from those species are not merged into the human pairs (`configs/project.local.yaml`).
+- Binding-only measurements are not evidence of inhibition; they are recorded as `binds` (`experiment/results/evidence_table.csv`).
+- Mixture toxicity was never measured in this project; shared adverse outcomes are co-annotation in CTD, not evidence of synergy (`run_metadata.json`).
+- The record-loss table from the linking method (mapping_audit.csv) is reported there and not repeated here.
 
-**Table 15. data coverage status for selected substances.**
+**Table 15. data coverage status for the 42 selected substances (experiment/results/s12_data_coverage.csv).**
 
 | substance | data_status | quantitative_edges | qualitative_edges |
 |---|---|---|---|
@@ -268,7 +271,7 @@ The table records corrections of wrong results more than successful steps. Entri
 | CARISOPRODOL | 1* | 0 | 8 |
 | GLUTETHIMIDE | 1* | 0 | 18 |
 
-Source: `experiment/results/s12_data_coverage.csv` (coverage table reproduced per coverage_note). The record-loss table from the linking-method section is not repeated here.
+`1*` means records exist but none carry a numeric value above the pChEMBL cut; it is not evidence that the substance is inactive. `ID?` means identity or search unresolved at collection time. Neither status means the substance does not act on these targets; both are statements about database coverage and about this search.
 
 ## 12. References
 

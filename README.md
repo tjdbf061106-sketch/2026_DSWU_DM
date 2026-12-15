@@ -32,7 +32,7 @@ FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약�
 | 그 밖의 자료 | AOP-Wiki(조사만 수행, 호흡억제 AOP 없음) · PubChem(수업 제공 대조표의 CID·InChIKey) · PubMed(참고문헌 검증) |
 | 네트워크 | 노드 **860** · 간선 **4722** (물질 40 · 단백질 211 · 경로 255 · 변이 293 · 정신질환 28 · 약동학유전자 20 · 호흡유해결과 13) |
 | 근거표 | **8,836행** (관측 8,611 · 추론 225) |
-| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 15쪽 (Word 실측), 표 14 · 그림 8, Solar Pro 4 작성 |
+| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 15쪽 (Word 실측), 표 15 · 그림 8, Solar Pro 4 작성 |
 
 > **상승작용이 증명된 것이 아닙니다.** 혼합 노출 실험은 하지 않았습니다. 공통 노드 수는 **상호작용 가능성의 지표**이며 가설입니다.
 
@@ -105,7 +105,7 @@ flowchart TB
 | 경로 | 제출 역할 | 내용 |
 |---|---|---|
 | [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원본 13개 파일, 매니페스트 13행, 물질 42개, 문헌 12편 |
-| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 5개, 결과표 10개, 그림 5장, 시도 기록 61항목 |
+| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 9개, 결과표 18개, 그림 9장, 시도 기록 103항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
 | [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (15쪽 (Word 실측)) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
@@ -169,7 +169,7 @@ python experiment/build_link_map.py       # 연결 지도 · 민감도 분석
 python experiment/build_endpoint_first.py # endpoint-first · 수록 상태
 python experiment/build_string_analysis.py # STRING 교차 검증
 python experiment/build_ctgov_analysis.py  # 등록부 x CTD 대조
-python experiment/make_figures.py         # 그림 5장
+python experiment/make_figures.py         # 그림 3장 (fig1·2·3)
 python experiment/build_run_metadata.py   # 실행 기록
 
 # 점검

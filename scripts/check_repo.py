@@ -137,6 +137,40 @@ def main() -> int:
             n = len(list((ROOT / "data" / "raw").glob(f"*_{stamp}.csv")))
             print(f"  날짜 의존성 점검 완료 (스냅샷 {stamp} · 원시 파일 {n}개)")
 
+    # README 가 손으로 적어 둔 개수가 저장소 실제와 맞는지 본다.
+    # 저장소가 자라면 이 숫자들은 반드시 어긋난다. 실제로 그림 5장·결과표
+    # 10개·시도 61항목으로 적힌 채 9장·18개·102항목이 되어 있었다.
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    _log = (ROOT / "experiment" / "attempt_log.md").read_text(encoding="utf-8")
+    actual = {
+        "분석 코드": len(list((ROOT / "experiment").glob("build_*.py")))
+                   + len(list((ROOT / "experiment").glob("make_figures.py"))),
+        "결과표": len(list((ROOT / "experiment" / "results").glob("*.csv"))),
+        "그림": len(list((ROOT / "experiment" / "figures").glob("*.png"))),
+        # build_run_metadata.count_attempts 와 같은 기준이어야 한다.
+        # 기록은 앞부분이 표(| N |), 뒷부분이 제목(## N.) 두 형식이다.
+        "시도 기록": len(set(re.findall(r"^\|\s*(\d+)\s*\|", _log, re.M))
+                      | set(re.findall(r"^##\s*(\d+)\.", _log, re.M))),
+    }
+    # README 의 'experiment/' 행에서만 찾는다. '표 15 · 그림 8' 처럼
+    # 보고서를 가리키는 다른 줄의 숫자를 집으면 엉뚱한 것을 비교하게 된다.
+    row = next((l for l in readme.splitlines()
+                if "`experiment/`" in l and "분석 코드" in l), "")
+    if not row:
+        problems.append("README 에서 experiment/ 요약 행을 찾지 못했다")
+    for label, real in actual.items():
+        m = re.search(rf"{label} (\d+)", row)
+        if not m:
+            problems.append(f"README 에 '{label} N' 표기가 없다")
+        elif int(m.group(1)) != real:
+            problems.append(
+                f"README 가 {label} {m.group(1)}개라고 적었는데 실제는 {real}개다 "
+                f"(README.md 를 고치세요)")
+    if not any("README 가" in p or "README 에" in p for p in problems):
+        print(f"  README 개수 표기 일치 (코드 {actual['분석 코드']} · "
+              f"표 {actual['결과표']} · 그림 {actual['그림']} · "
+              f"기록 {actual['시도 기록']})")
+
     if problems:
         print(f"\n  문제 {len(problems)}개:")
         for p in problems:

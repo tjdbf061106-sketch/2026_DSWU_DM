@@ -18,16 +18,16 @@
 | 파일 | 담당 |
 |---|---|
 | `solar_client.py` | Solar Pro 4 호출 (BAZE Gateway, OpenAI 호환). 키는 `BAZE_API_KEY` 환경변수 |
-| `03_fetch_aopwiki.py` | AOP-Wiki 수집. 사건·KER·스트레서·AOP network·작성 상태 |
+| `05_fetch_aopwiki.py` | AOP-Wiki 수집. 사건·KER·스트레서·AOP network·작성 상태 |
 
-### `03_fetch_aopwiki.py`
+### `05_fetch_aopwiki.py`
 
 물질 리스트와 무관하게 실행할 수 있습니다. 부작용(AO)에서 거슬러 오르는 쪽의 뼈대를 만듭니다.
 
 ```bash
-python scripts/03_fetch_aopwiki.py                # configs 의 target.aop_ids 사용
-python scripts/03_fetch_aopwiki.py 10 57 646      # AOP ID 직접 지정
-python scripts/03_fetch_aopwiki.py --dry-run 10   # 받을 목록만 확인
+python scripts/05_fetch_aopwiki.py                # configs 의 target.aop_ids 사용
+python scripts/05_fetch_aopwiki.py 10 57 646      # AOP ID 직접 지정
+python scripts/05_fetch_aopwiki.py --dry-run 10   # 받을 목록만 확인
 ```
 
 출력 (`data/raw/aopwiki_*_<날짜>.csv`):

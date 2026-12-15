@@ -6,13 +6,13 @@
     {
       "section": "10",
       "title": "Attempts, mistakes and improvements",
-      "chars": 3738,
-      "seconds": 9.2,
+      "chars": 3841,
+      "seconds": 8.0,
       "model": "solar-pro4-260806",
       "usage": {
-        "completion_tokens": 891,
-        "prompt_tokens": 17066,
-        "total_tokens": 17957,
+        "completion_tokens": 835,
+        "prompt_tokens": 17822,
+        "total_tokens": 18657,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,
@@ -23,7 +23,7 @@
         "prompt_tokens_details": {
           "audio_tokens": 0,
           "cache_write_tokens": null,
-          "cached_tokens": 14560,
+          "cached_tokens": 15680,
           "image_tokens": null,
           "text_tokens": null
         }

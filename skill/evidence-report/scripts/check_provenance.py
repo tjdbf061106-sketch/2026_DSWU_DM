@@ -127,6 +127,28 @@ def check_overclaim(problems, notes):
                     f"{raw.strip()[:110]}")
 
 
+def check_sections_generated(problems, notes):
+    """생성되지 않은 절이 보고서에 남아 있는지 본다.
+
+    모델 호출이 게이트웨이 504 로 실패했을 때 build_report.py 가 그 절에
+    '*(not generated)*' 를 써 넣고 종료코드 0 으로 끝난 적이 있다. 제목
+    절이 그렇게 날아가 제목 없는 보고서가 조용히 만들어졌다. 눈으로
+    넘기기 쉬운 자리라 검사로 막는다.
+    """
+    md = ROOT / "report" / "final_report.md"
+    if not md.exists():
+        problems.append("report/final_report.md 이 없습니다.")
+        return
+    text = md.read_text(encoding="utf-8")
+    bad = [ln.strip() for ln in text.splitlines() if "(not generated)" in ln]
+    if bad:
+        problems.append(
+            f"생성되지 않은 절이 {len(bad)}개 남아 있습니다. "
+            "해당 절을 다시 생성하세요: python report/build_report.py <번호>")
+    else:
+        notes.append(f"모든 절이 생성됐다 ({text.count(chr(10) + '## ') + 1}개 절).")
+
+
 def check_report_paths(problems, notes):
     """보고서가 적은 저장소 경로가 실제로 있는가.
 
@@ -240,6 +262,7 @@ def main():
 
     # 10. 근거 없는 최상급·인과 단정 표현
     check_overclaim(problems, notes)
+    check_sections_generated(problems, notes)
     check_report_paths(problems, notes)
 
     for n in notes:

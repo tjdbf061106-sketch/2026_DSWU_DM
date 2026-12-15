@@ -20,7 +20,7 @@
 | 항목 | 방법 |
 |---|---|
 | AOP 후보 | AOP-Wiki `/aops` 24페이지 전수 수집 → 598개 중 신경·정신 키워드 분류 |
-| AOP 구조 | `scripts/03_fetch_aopwiki.py` 로 사건·KER·근거 수준·작성 상태·공유 사건 수집 |
+| AOP 구조 | `scripts/05_fetch_aopwiki.py` 로 사건·KER·근거 수준·작성 상태·공유 사건 수집 |
 | INCB 연결 | `INCB_PubChem_대조표.xlsx` 373행에 약물군 이름 매칭 (**이름 매칭일 뿐 표적 근거 아님**) |
 | 개인차 근거 | ClinPGx `clinicalAnnotation` 엔드포인트로 약물별 임상주석 수와 근거등급 집계 |
 
