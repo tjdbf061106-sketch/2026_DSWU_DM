@@ -6,9 +6,17 @@
 
 **찾은 것:** 가장 위험한 조합은 **공통 표적 세기로는 보이지 않습니다.**
 
-벤조디아제핀과 오피오이드는 표적 단백질을 **하나도** 공유하지 않습니다(벤조 → GABA-A, 오피오이드 → µ/δ/κ). 공통 노드 수로 줄을 세우면 이 조합이 **꼴찌**입니다. 그런데 이것이 FDA 병용 경고 대상이고 실제로 가장 치명적인 조합입니다.
+벤조디아제핀과 오피오이드는 표적 단백질을 **하나도** 공유하지 않습니다(벤조 → GABA-A, 오피오이드 → µ/δ/κ). 공통 표적 수로 줄을 세우면 이 조합이 **꼴찌**입니다. 그런데 이 조합에는 FDA 병용 경고가 붙어 있습니다.
 
-보이게 하려면 층을 더 쌓아야 합니다 — **같은 유해 결과로의 수렴**과 **약동학적 간섭**. 사람 물질쌍 351개 중 **48쌍**이 표적을 전혀 공유하지 않으면서 같은 유해 결과를 공유합니다.
+> 위험의 크기는 외부 문헌(R5 Domzaridou 2023, 가중 RR 1.45, 95% CI 1.26–1.67)이 보고한 것입니다.
+> **이 분석은 조합들의 절대 위험을 비교하지 않았습니다.**
+
+보이게 하려면 층을 더 쌓아야 합니다 — **같은 유해 결과로의 수렴**과 **공통 약동학 유전자**.
+
+> 호흡 유해 결과를 공유하는 사람 물질쌍 **63개 중 48개(76%)** 가
+> 표적을 하나도 공유하지 않습니다.
+
+넓은 MeSH 범주(Respiratory Tract Diseases 등 5개)를 전부 빼도 **48쌍 그대로**입니다 ([`s11_sensitivity.csv`](experiment/results/s11_sensitivity.csv)).
 
 ```
 FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약동학 유전자 2
@@ -21,9 +29,9 @@ FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약�
 | 대상 부작용 | 호흡 억제 (중추신경 억제의 결과) |
 | 분석 물질 | INCB 통제물질 373행 → 고유 320개 → **42개** |
 | 사용 DB | ChEMBL · UniProt · Reactome · CTD · ClinPGx · PubChem · PubMed |
-| 네트워크 | 노드 **539** · 간선 **3,895** |
+| 네트워크 | 노드 **860** · 간선 **4722** (물질 40 · 단백질 211 · 경로 255 · 변이 293 · 정신질환 28 · 약동학유전자 20 · 호흡유해결과 13) |
 | 근거표 | **8,836행** (관측 8,611 · 추론 225) |
-| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 약 10.5쪽, Solar Pro 4 작성 |
+| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 약 12.2쪽, 표 8 · 그림 6, Solar Pro 4 작성 |
 
 > **상승작용이 증명된 것이 아닙니다.** 혼합 노출 실험은 하지 않았습니다. 공통 노드 수는 **상호작용 가능성의 지표**이며 가설입니다.
 
@@ -98,7 +106,7 @@ flowchart TB
 | [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원본 13개 파일, 매니페스트 13행, 물질 42개, 문헌 12편 |
 | [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 5개, 결과표 10개, 그림 5장, 시도 기록 61항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
-| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (약 10.5쪽) + 생성 코드·기록 |
+| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (약 12.2쪽) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
 | [`scripts/`](scripts/README.md) | DB 수집 스크립트 (`data/`를 만드는 코드) | 수집 7개 + Solar 클라이언트 + 저장소 점검 |
 | [`configs/`](configs/README.md) | 확정 설정 | `project.local.yaml` (대상 AO·필터 기준·시드) |
@@ -113,7 +121,7 @@ flowchart TB
 | 스킬 재현성 | 20 | [`skill/`](skill/), [`docs/reproduction_test.md`](docs/reproduction_test.md) | 깨끗한 클론에서 재실행해 대조한 기록. 보고서 문장은 사람이 고치지 않음 |
 | 추가 점수 | 20 | 보고서 §5·§6 | 정신질환 338행·28질환, 개인차 209주석·79유전자 |
 
-동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(약 10.5쪽).
+동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(약 12.2쪽).
 
 ## 보고서 필수 내용이 있는 곳
 
@@ -134,8 +142,9 @@ flowchart TB
 | `fig1_target_network.png` | 물질–단백질 연결. **전체가 하나로 이어지며 다리는 CYP 효소.** CYP3A4가 Midazolam과 Codeine·Oxycodone 사이에 놓임 |
 | `fig2_pair_heatmap.png` | 물질쌍 공통 표적 수. 계열 블록이 뚜렷하고, 비벤조인 **Zolpidem이 벤조 블록과 같은 패턴** |
 | `fig3_evidence_counts.png` | 물질별 근거량(로그 축). Diazepam 1,347 vs Phentermine 1 — **자료가 매우 치우쳐 있음** |
-| `fig4_psychiatric.png` | 정신질환·인지 결과. `therapeutic` 117행 제외 |
+| `fig4_psychiatric.png` | 물질 × 정신질환 행렬. 칸을 계열 색으로 칠해 계열별 양상이 보인다. `therapeutic` 117행 제외 |
 | `fig5_pharmacogenomics.png` | 약물유전체 주석을 근거 수준별로 쌓은 막대 |
+| `fig6_link_map.png` | **연결 지도.** 어떤 DB가 어떤 식별자로 무엇을 이었는지. 경로→유해결과 간선이 **없다**는 사실을 붉은 점선으로 표시 |
 
 ---
 
@@ -147,11 +156,12 @@ cd 2026_DSWU_DM
 python -m venv .venv && .venv\Scripts\pip install -r requirements.txt
 
 # 분석 (오프라인. data/raw/ 가 커밋돼 있다)
-python experiment/build_network.py
-python experiment/build_evidence_table.py
-python experiment/build_s10_analysis.py
-python experiment/make_figures.py
-python experiment/build_run_metadata.py
+python experiment/build_network.py        # 노드·간선·물질쌍 점수
+python experiment/build_evidence_table.py # 근거표
+python experiment/build_s10_analysis.py   # 정신질환 · 개인차
+python experiment/build_link_map.py       # 연결 지도 · 민감도 분석
+python experiment/make_figures.py         # 그림 5장
+python experiment/build_run_metadata.py   # 실행 기록
 
 # 점검
 python scripts/check_repo.py
@@ -174,6 +184,9 @@ python skill/evidence-report/scripts/check_report_length.py
 - 층별 점수(표적·유해결과·약동학)를 **합치지 않습니다.** 합치면 서로 다른 종류의 위험이 상쇄되어 사라집니다.
 - 같은 논문을 인용한 DB 두 곳은 독립 근거 두 건이 아닙니다.
 - 관측(DB 기록)과 추론(분석자 제안)을 표와 그림에서 구분합니다. `relation = proposed_link` 225행만 추론입니다.
+- **경로(pathway)는 유해 결과에 닿지 않습니다.** 물질 노드에서 네 갈래가 갈라질 뿐 하나의 연속된 인과 사슬이 아닙니다([`fig6`](experiment/figures/fig6_link_map.png)).
+- 약동학 유전자를 공유한다는 것은 **주석을 공유**한다는 뜻이지 약동학적 간섭을 관측한 것이 아닙니다.
+- 정신질환·변이는 네트워크 노드이지만 호흡 유해 결과와 **다른 열에 따로** 셉니다.
 - 결합만 측정된 관계는 `binds`로 두고 `inhibits`로 승격하지 않습니다.
 - CTD의 연관 수는 **얼마나 연구되었는지**를 반영하지 얼마나 위험한지를 반영하지 않습니다.
 
