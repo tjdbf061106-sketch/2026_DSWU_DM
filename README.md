@@ -46,7 +46,7 @@ AOP-Wiki의 598개 AOP 중 호흡 관련 부작용은 1개뿐이고, **아편유
 
 | 시작 사건 | 물질 수 | ChEMBL action_type |
 |---|---:|---|
-| GABA-A 양성 알로스테릭 조절 | 20 | 전부 `POSITIVE ALLOSTERIC MODULATOR` |
+| GABA-A 양성 알로스테릭 조절 | 20 | 19개가 `POSITIVE ALLOSTERIC MODULATOR`, meprobamate만 `AGONIST` |
 | 뮤-오피오이드 수용체 작용 | 5 | `AGONIST` |
 
 방향이 모두 억제 강화 쪽이라 상쇄되는 쌍이 없습니다. 근거는 [`docs/analysis_decisions.md`](docs/analysis_decisions.md) A2.
@@ -104,12 +104,12 @@ flowchart TB
 
 | 경로 | 제출 역할 | 내용 |
 |---|---|---|
-| [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원본 13개 파일, 매니페스트 13행, 물질 42개, 문헌 12편 |
-| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 9개, 결과표 18개, 그림 9장, 시도 기록 103항목 |
+| [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원시 파일 18개(CSV 17 + 교차표 1), 매니페스트 18행, 물질 42개, 문헌 12편 |
+| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 9개, 결과표 18개, 그림 9장, 시도 기록 110항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
-| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` (15쪽 (Word 실측)) + 생성 코드·기록 |
+| [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` — 15쪽 (Word 실측) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
-| [`scripts/`](scripts/README.md) | DB 수집 스크립트 (`data/`를 만드는 코드) | 수집 7개 + Solar 클라이언트 + 저장소 점검 |
+| [`scripts/`](scripts/README.md) | DB 수집 스크립트 (`data/`를 만드는 코드) | 수집 9개(`01`~`09`) + Solar 클라이언트 + 저장소 점검 |
 | [`configs/`](configs/README.md) | 확정 설정 | `project.local.yaml` (대상 AO·필터 기준·시드) |
 
 ## 채점 기준과 확인 위치
@@ -118,21 +118,21 @@ flowchart TB
 |---|---:|---|---|
 | DB 활용 다양성 | 20 | [`data/sources_manifest.csv`](data/sources_manifest.csv) | DB 7종. 각 행에 **어떤 질문에 답했는지**(`question_en`)와 레코드 수·해시 기록 |
 | DB 간 연결 | 20 | [`experiment/results/evidence_table.csv`](experiment/results/evidence_table.csv) | 1행 = 1주장, 22열. 단계별 손실은 [`mapping_audit.csv`](experiment/results/mapping_audit.csv) 9단계 |
-| 시각화 | 20 | [`experiment/figures/`](experiment/figures/) | matplotlib 5장. 전부 **재실행 시 바이트 동일** |
+| 시각화 | 20 | [`experiment/figures/`](experiment/figures/) | matplotlib 9장(보고서 수록 8장). 전부 **재실행 시 바이트 동일** |
 | 스킬 재현성 | 20 | [`skill/`](skill/), [`docs/reproduction_test.md`](docs/reproduction_test.md) | 깨끗한 클론에서 재실행해 대조한 기록. 보고서 문장은 사람이 고치지 않음 |
-| 추가 점수 | 20 | 보고서 §5·§6 | 정신질환 338행·28질환, 개인차 209주석·79유전자 |
+| 추가 점수 | 20 | 보고서 §7·§8·§9 | 정신질환 338간선·28질환, 개인차 주석 234행·유전자 79개 |
 
-동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다(15쪽 (Word 실측)).
+동점이면 **더 짧은 보고서**가 유리하므로 20쪽을 채우지 않았습니다 — 15쪽(Word 실측).
 
 ## 보고서 필수 내용이 있는 곳
 
 | # | 필수 내용 | 보고서 | 근거 파일 |
 |---:|---|---|---|
 | 1 | 추출한 정보 설명 | §2 | `data/sources_manifest.csv` |
-| 2 | 데이터 연결 방법 | §3 + Figure 1 | `experiment/results/mapping_audit.csv` |
+| 2 | 데이터 연결 방법 | §3 + Figure 1 (`fig6_link_map.png`) | `experiment/results/mapping_audit.csv` |
 | 3 | 최종 조합과 그 이유 | §4 | `experiment/results/pair_scores.csv` |
-| 4 | DB 밖 논문·기관 자료 | §9 | `data/literature_refs.csv` (12편, 저자·연도·DOI) |
-| 5 | 시도·실수·개선 | §7 | `experiment/attempt_log.md` |
+| 4 | DB 밖 논문·기관 자료 | §12 (본문 전반에서 인용) | `data/literature_refs.csv` (12편, 저자·연도·DOI) |
+| 5 | 시도·실수·개선 | §10 | `experiment/attempt_log.md` |
 
 ---
 
@@ -159,12 +159,10 @@ git clone https://github.com/tjdbf061106-sketch/2026_DSWU_DM.git
 cd 2026_DSWU_DM
 python -m venv .venv && .venv\Scripts\pip install -r requirements.txt
 
-# 분석 (오프라인. data/raw/ 가 커밋돼 있다)
+# 분석 (오프라인. data/raw/ 가 커밋돼 있어 외부 DB 를 호출하지 않는다)
 python experiment/build_network.py        # 노드·간선·물질쌍 점수
 python experiment/build_evidence_table.py # 근거표
 python experiment/build_s10_analysis.py   # 정신질환 · 개인차
-python scripts/08_fetch_string.py        # STRING 연관 네트워크 수집
-python scripts/09_fetch_clinicaltrials.py # 등록 연구 수집
 python experiment/build_link_map.py       # 연결 지도 · 민감도 분석
 python experiment/build_endpoint_first.py # endpoint-first · 수록 상태
 python experiment/build_string_analysis.py # STRING 교차 검증
@@ -178,11 +176,23 @@ python skill/evidence-report/scripts/check_provenance.py
 python skill/evidence-report/scripts/check_report_length.py
 ```
 
-**수집 단계**(`scripts/01`~`07`)는 외부 DB를 호출합니다. 결과가 `data/raw/`에 커밋돼 있어 분석은 오프라인으로 재현됩니다.
-
 **보고서 재생성**은 `BAZE_API_KEY`를 `.env`에 넣고 `python report/build_report.py`. 절차와 생성 이력은 [`report/generation_log.md`](report/generation_log.md).
 
-재현 시험 결과: 핵심 산출물 전부 **바이트 단위 동일**, 다른 것은 `run_metadata.json`의 `git_commit` 한 줄뿐. 기록은 [`docs/reproduction_test.md`](docs/reproduction_test.md).
+### 재현 범위 — 검증된 것과 아닌 것
+
+**수집 단계**(`scripts/01`~`09`)는 외부 DB를 호출하므로 위 재현 절차에 **들어 있지 않습니다.** 수집 결과 17개 파일이 `data/raw/`에 `_20261215` 스냅샷으로 커밋돼 있고, 분석은 그 파일만 읽습니다. 수집 날짜와 실행 날짜는 [`configs/data_snapshot.json`](configs/data_snapshot.json)에서 분리돼 있어 아무 날에 돌려도 같은 입력을 씁니다.
+
+| 범위 | 상태 | 근거 |
+|---|---|---|
+| 커밋된 스냅샷으로 분석 9개 재실행 | **검증됨** — 깨끗한 클론·새 가상환경에서 수정 없이 실행, 산출물 30개 중 29개 바이트 동일 | [`docs/reproduction_test.md`](docs/reproduction_test.md) 9차 |
+| 그림 9장 재생성 | **검증됨** — 전부 바이트 동일 | 같은 기록 |
+| Solar Pro 4 보고서 재생성 | **검증됨** — 핵심 수치 18개 일치, 15쪽 유지. 표현만 다름 | 같은 기록 |
+| 외부 AI의 독립 재현 | **검증됨** — 관여하지 않은 모델이 GitHub 링크만으로 수행 | 같은 기록 8차 |
+| `scripts/01`~`09` 재실행(원시 자료 재수집) | **미검증** — 외부 DB를 다시 호출하는 일이라 수행하지 않음 | — |
+| `--new-snapshot`으로 새 스냅샷 생성 | **미검증** — 코드 경로만 있고 실행하지 않음 | — |
+| Windows 외 운영체제 | **미검증** — Windows 11에서만 확인 | — |
+
+바이트가 달랐던 1개는 `run_metadata.json`이고, 80개 필드 중 두 개(`git_commit`, `attempt_log_entries`)만 다릅니다. 둘 다 기록 시점 값이고 분석 결과가 아닙니다.
 
 ---
 
@@ -269,7 +279,7 @@ W4-2 교안의 구분을 따릅니다 ([`s12_data_coverage.csv`](experiment/resu
 - **경로(pathway)는 유해 결과에 닿지 않습니다.** 물질 노드에서 네 갈래가 갈라질 뿐 하나의 연속된 인과 사슬이 아닙니다([`fig6`](experiment/figures/fig6_link_map.png)).
 - 약동학 유전자를 공유한다는 것은 **주석을 공유**한다는 뜻이지 약동학적 간섭을 관측한 것이 아닙니다.
 - 정신질환·변이는 네트워크 노드이지만 호흡 유해 결과와 **다른 열에 따로** 셉니다.
-- ClinPGx 주석 **209행은 고유 약물–유전자 연관 117개**입니다. 같은 연관이 표현형
+- ClinPGx 주석 **234행은 고유 약물–유전자 연관 117개**입니다. 같은 연관이 표현형
   범주마다 행을 가집니다(CODEINE × CYP2D6는 3행이지만 연관은 하나). 근거를 셀 때는
   연관 수를 씁니다.
 - 결합만 측정된 관계는 `binds`로 두고 `inhibits`로 승격하지 않습니다.
@@ -281,7 +291,7 @@ W4-2 교안의 구분을 따릅니다 ([`s12_data_coverage.csv`](experiment/resu
 - ChEMBL은 약동학 층을 지탱하지 못합니다 — "X가 Y에 작용한다"를 기록할 뿐 "Y가 X를 대사한다"를 기록하지 않습니다. ClinPGx·CTD로 대체했습니다.
 - ClinPGx 주석 대부분이 Level 3(낮음)입니다. 결론은 여기에 기대지 않습니다.
 - `ETHINAMATE` (CHEMBL1576)는 ChEMBL 장애 때 수집하지 못했습니다.
-- 다른 AI 모델로는 재현 시험을 하지 못했습니다.
+- 원시 자료를 처음부터 다시 수집하는 경로(`scripts/01`~`09` 재실행, `--new-snapshot`)는 외부 DB를 다시 호출하는 일이라 수행하지 않았습니다. Windows 외 운영체제에서도 확인하지 않았습니다.
 
 ## 보안
 

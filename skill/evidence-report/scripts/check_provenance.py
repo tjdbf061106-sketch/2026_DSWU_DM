@@ -127,6 +127,39 @@ def check_overclaim(problems, notes):
                     f"{raw.strip()[:110]}")
 
 
+def check_required_tables(problems, notes):
+    """절마다 반드시 찍혀야 하는 표가 실제로 있는지 본다.
+
+    프롬프트가 길어지면 모델이 끝쪽 지시를 조용히 버린다. 4장에 설명을
+    더했더니 민감도 표가 사라졌는데 생성은 종료코드 0 으로 끝났다.
+    눈으로 보지 않으면 모르는 종류의 실패라서 검사로 만든다.
+    """
+    sys.path.insert(0, str(ROOT / "report"))
+    try:
+        from build_report import REQUIRED_TABLES
+    except Exception as e:                                   # noqa: BLE001
+        problems.append(f"REQUIRED_TABLES 를 읽지 못했다: {e}")
+        return
+    short = 0
+    for num, keys in REQUIRED_TABLES.items():
+        md = ROOT / "report" / "sections" / f"{num}.md"
+        if not md.exists():
+            problems.append(f"{num}장 파일이 없다: {md}")
+            continue
+        found = len(re.findall(r"^\|[ -]*-{2,}", md.read_text(encoding="utf-8"),
+                               re.M))
+        if found < len(keys):
+            short += 1
+            problems.append(
+                f"{num}장에 표가 {found}개뿐이다. {len(keys)}개가 있어야 한다 "
+                f"({', '.join(keys)}). 모델이 지시를 빠뜨렸을 수 있으니 "
+                f"python report/build_report.py {num} 로 다시 만드세요")
+    if not short:
+        n = sum(len(v) for v in REQUIRED_TABLES.values())
+        notes.append(f"필수 표 {n}개가 모두 들어갔다 "
+                     f"({len(REQUIRED_TABLES)}개 절).")
+
+
 def check_sections_generated(problems, notes):
     """생성되지 않은 절이 보고서에 남아 있는지 본다.
 
@@ -263,6 +296,7 @@ def main():
     # 10. 근거 없는 최상급·인과 단정 표현
     check_overclaim(problems, notes)
     check_sections_generated(problems, notes)
+    check_required_tables(problems, notes)
     check_report_paths(problems, notes)
 
     for n in notes:

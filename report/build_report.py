@@ -88,6 +88,26 @@ FIGURE_PLACEMENT = {
     "9": ["fig5_pharmacogenomics.png"],
 }
 
+# 절마다 반드시 표로 찍혀야 하는 EVIDENCE 키.
+# 프롬프트가 길어지면 모델이 끝쪽 지시를 조용히 버린다. 실제로 4장에
+# 세 유형 설명을 더했더니 민감도 표가 통째로 사라졌는데 종료코드는 0
+# 이었다. evidence 목록에서 추론하면 9장의 literature_table 처럼
+# 인용 맥락으로만 쓰는 키를 오탐한다. 그래서 손으로 선언한다.
+REQUIRED_TABLES = {
+    "2": ["databases_table"],
+    "3": ["relation_types_table", "mapping_audit_table"],
+    "4": ["top_pairs_table", "cross_class_table", "sensitivity_table"],
+    "5": ["endpoint_first_table"],
+    "6": ["string_table"],
+    "7": ["psychiatric_table"],
+    "8": ["psychiatric_sources_table", "registry_caveat_table"],
+    "9": ["pgx_table"],
+    "10": ["attempt_log"],
+    "11": ["coverage_table"],
+    # 12장(참고문헌)은 번호 목록으로 쓴다. 표가 아니므로 넣지 않는다.
+    # 편수는 check_provenance.py 가 따로 센다.
+}
+
 SECTIONS = [
     ("0", "Title and one-line summary", 0.5,
      ["metadata"],
@@ -152,10 +172,25 @@ SECTIONS = [
      "last by shared-target counting, yet converges on the same adverse outcome "
      "and shares pharmacokinetic genes. Give the blind-spot table. State plainly "
      "that layer scores are reported separately and never summed, and why. "
+     # 교수자 파이프라인 11쪽은 상호작용을 상가·상승·길항 세 유형으로 나눈
+     # 뒤, 현재 DB 로는 세 유형을 구분할 수 없으므로 기본 지표를 중립적인
+     # '상호작용'(공통 노드 수)으로 둔다고 했다. 보고서는 synergy 를
+     # 부정만 했지 세 유형을 이름 붙이거나 지표 선택의 근거로 잇지 않았다.
+     # 지표를 정의하는 자리에서 세 문장으로 못박게 한다.
+     "In three sentences: toxicology distinguishes additive, synergistic "
+     "(potentiating) and antagonistic interaction, and this analysis assigns "
+     "no pair to any of them; separating them needs a dose-response "
+     "measurement of the mixture against the effect expected from each "
+     "substance alone, and no database used here records mixture "
+     "measurements; the metric reported is therefore interaction in the "
+     "neutral sense of how many nodes two substances share. Never call a "
+     "pair additive, synergistic or antagonistic. "
      "Include exactly two figures here, each as its own bold caption line "
      "naming its source path: fig1_target_network.png, then "
      "fig2_pair_heatmap.png. Write every figure as a caption line, never as "
-     "a markdown image. Do not mention fig3 or fig7 in this part. Finally, give EVIDENCE: "
+     "a markdown image. Do not mention fig3 or fig7 in this part. "
+     "MANDATORY, and never omitted however long this instruction runs: "
+     "reproduce EVIDENCE: "
      "sensitivity_table under a short sub-heading on robustness, and say in at "
      "most three sentences what it tests: the shared adverse outcomes include "
      "both narrow MeSH terms such as Apnea and broad ones such as Respiratory "
@@ -241,8 +276,13 @@ SECTIONS = [
      "annotations are level 3 or 4, and that a low-level annotation is not a "
      "clinical conclusion. Distinguish plainly between what ClinPGx recorded "
      "(the annotation) and what is interpretation (that this produces a "
-     "different outcome in a given person). Include figure "
-     "fig5_pharmacogenomics.png with a caption."),
+     "different outcome in a given person). Finish with exactly one figure, "
+     # 다른 절과 캡션 형식이 달라 혼자 파일명으로 시작하고 출처를 괄호로
+     # 적었다. 지시가 '캡션과 함께 넣어라' 뿐이어서 모델이 알아서 썼다.
+     "written as a bold caption line beginning '**Figure.**' followed by a "
+     "sentence describing what the figure shows - never the file name - and "
+     "ending with 'Source: `experiment/figures/fig5_pharmacogenomics.png`.' "
+     "Write it as a caption line, never as a markdown image."),
 
     ("10", "Attempts, mistakes and improvements", 1,
      ["attempt_log"],

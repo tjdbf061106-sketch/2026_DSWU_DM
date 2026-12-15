@@ -74,7 +74,7 @@ _FIG_IS = {
         "by 2 or more drug classes (15 of them); white squares are touched "
         "by one. Edges to a cross-class protein are drawn in the "
         "substance's class colour, edges within one class in pale grey. "
-        "CYP3A4 and CYP2C19 each touch 4 drug classes and sit at the top. "
+        "CYP3A4 and CYP2C19 each touch 4 drug classes and sit at the top. Those CYP proteins are metabolising enzymes: the pair scores count them in the pharmacokinetic layer, not as shared target proteins, so a pair joined here only through a CYP still has zero shared targets. "
         "It does NOT show pathways or adverse outcomes, and has no dashed "
         "edges.",
     "fig2_pair_heatmap.png":

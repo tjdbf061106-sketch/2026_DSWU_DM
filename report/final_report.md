@@ -82,9 +82,9 @@ Species policy: primary species is Homo sapiens; rat, mouse, and guinea pig reco
 **Figure 1.** A link map, not a network of individual nodes. Source: experiment/figures/fig6_link_map.png
 ## 4. Results: network and candidate combinations
 
-The network contains 860 nodes and 4,722 edges (experiment/results/run_metadata.json). The node breakdown is 40 substances, 211 proteins, 255 pathways, 20 pharmacokinetic genes, 28 psychiatric outcomes, 293 variants, and 13 adverse outcomes. Of the 4,722 edges, 2,887 carry a measured activity value and 1,835 are qualitative mechanism or pathway records. Human substance pairs sharing at least one node number 589; 55 share at least one specific target gene; 439 cross a drug-class boundary; 8 of those also share a specific target.
+The network contains 860 nodes and 4,722 edges (experiment/results/run_metadata.json). The node breakdown is 40 substance, 211 protein, 255 pathway, 20 pk_gene, 28 psychiatric_outcome, 293 variant, and 13 adverse_outcome. Of the 589 human substance pairs that share at least one node, 55 share at least one specific target gene and 439 cross a drug-class boundary; 8 of those cross-class pairs also share a specific target.
 
-**Table 5. first 5 of 589 human substance pairs, ranked by shared adverse outcomes, then shared PK genes, then shared specific target genes (sample, not the full set). Source: experiment/results/pair_scores.csv.**
+**Table 5. first 5 of 589 human substance pairs, ranked by shared adverse outcomes, then shared PK genes, then shared specific target genes (sample, not the full set).**
 
 | substance_a | substance_b | class_a | class_b | shared_adverse_outcomes | shared_pk | shared_genes_specific | shared_genes_group |
 |---|---|---|---|---|---|---|---|
@@ -94,13 +94,15 @@ The network contains 860 nodes and 4,722 edges (experiment/results/run_metadata.
 | CLONAZEPAM | MORPHINE | benzodiazepine | opioid | 3 | 0 | 0 | 0 |
 | CLONAZEPAM | PHENOBARBITAL | benzodiazepine | barbiturate | 3 | 0 | 0 | 0 |
 
-**Figure 2.** bipartite target network: 29 substances (left, grouped and coloured by drug class) against 24 proteins (right, ordered by number of drug classes touching them, count in brackets). Cream squares are proteins touched by two or more drug classes; edges to a cross-class protein use the substance's class colour, edges within one class are pale grey. CYP3A4 and CYP2C19 each touch 4 drug classes. This figure shows targets only, not pathways or adverse outcomes, and has no dashed edges. Source: experiment/figures/fig1_target_network.png.
+Source: `experiment/results/pair_scores.csv`.
 
-**Figure 3.** substance × substance heatmap of shared target genes among the 20 substances that have any. It is substance × substance, not substance × protein. Source: experiment/figures/fig2_pair_heatmap.png.
+**Figure 2.** bipartite target network: 29 substances (left, grouped and coloured by drug class) and 24 proteins (right, ordered by number of drug classes touching them, count in brackets). Cream squares are proteins touched by 2+ classes; edges to a cross-class protein use the substance's class colour, within-class edges are pale grey. CYP3A4 and CYP2C19 each touch 4 classes and are counted in the pharmacokinetic layer, not as shared target proteins. No pathways or adverse outcomes are shown, and there are no dashed edges. Source: `experiment/figures/fig1_target_network.png`.
 
-The key finding is that counting shared target proteins misses pairs that reach the same adverse outcome by different routes. Of the 63 human substance pairs that share at least one respiratory adverse outcome in CTD, 48 (76%) share zero target proteins at either the specific or the group level under these filters (human records, pChEMBL ≥ 6.0, assay type B or F). Ranking pairs by shared targets alone places them last. They become visible only when outcome convergence and shared pharmacokinetic genes are counted as separate layers. The example pair is FENTANYL + MIDAZOLAM, with 0 shared target genes, 3 shared adverse outcomes, and 2 shared PK genes.
+**Figure 3.** substance × substance heatmap of shared target genes among the 20 substances that have any. Not substance × protein. Source: `experiment/figures/fig2_pair_heatmap.png`.
 
-**Table 6. first 5 of 48 human substance pairs that share at least one adverse outcome while sharing zero target genes (neither specific nor group-level), ordered by shared adverse outcomes descending (sample, not the full set). Source: experiment/results/pair_scores.csv.**
+The key finding is that counting shared target proteins misses pairs that reach the same adverse outcome by different routes. Of the 63 human pairs sharing at least one respiratory adverse outcome in CTD, 48 (76%) share zero target proteins at either the specific or group level under these filters (human records, pChEMBL ≥ 6.0, assay type B or F). Ranking by shared targets alone places them last. They become visible only when outcome convergence and shared pharmacokinetic genes are counted as separate layers. The example is FENTANYL + MIDAZOLAM: shared target genes 0, shared adverse outcomes 3, shared PK genes 2 (experiment/results/pair_scores.csv).
+
+**Table 6. first 5 of 48 human pairs that share at least one adverse outcome while sharing zero target genes (sample, not the full set; ordered by shared adverse outcomes, descending).**
 
 | substance_a | substance_b | class_a | class_b | shared_adverse_outcomes | shared_pk |
 |---|---|---|---|---|---|
@@ -110,13 +112,11 @@ The key finding is that counting shared target proteins misses pairs that reach 
 | COCAINE | DIAZEPAM | stimulant | benzodiazepine | 3 | 0 |
 | COCAINE | MIDAZOLAM | stimulant | benzodiazepine | 3 | 0 |
 
-Layer scores are reported separately and never summed. Sharing a pharmacokinetic gene is a shared annotation, not an observed pharmacokinetic interaction. Sharing an adverse outcome is co-annotation in CTD, not evidence of synergy; no mixture experiment was performed. Zero shared targets is a statement about this filtered dataset, not about biology: a target absent from ChEMBL under these filters is not thereby absent in vivo. This analysis did not compare absolute risk between combinations.
+Source: `experiment/results/pair_scores.csv`.
 
-### Robustness of the zero-target count
+### Robustness
 
-The shared adverse outcomes include both narrow MeSH terms such as Apnea and broad ones such as Respiratory Tract Diseases, so the table re-counts the zero-target pairs after removing the broad categories.
-
-**Table 7. sensitivity of the zero-target pair count to MeSH category breadth. Source: experiment/results/s11_sensitivity.csv.**
+**Table 7. zero-target pairs after re-counting under different adverse-outcome scopes (all four rows reproduced; source: `experiment/results/s11_sensitivity.csv`).**
 
 | condition | pairs_zero_target | of_which_cross_class | conclusion_holds |
 |---|---|---|---|
@@ -125,7 +125,11 @@ The shared adverse outcomes include both narrow MeSH terms such as Apnea and bro
 | Apnea or Respiratory Insufficiency only | 48 | 45 | yes |
 | Apnea only (narrowest single term) | 27 | 27 | yes |
 
-The count holds when every broad MeSH category is removed; only the narrowest single term (Apnea alone) reduces it.
+The shared adverse outcomes include both narrow MeSH terms such as Apnea and broad ones such as Respiratory Tract Diseases, so the table re-counts the zero-target pairs after removing the broad categories. The count holds at 48 until the narrowest single term (Apnea alone), which reduces it to 27.
+
+Layer scores are reported separately and never summed. Toxicology distinguishes additive, synergistic (potentiating) and antagonistic interaction, and this analysis assigns no pair to any of them. Separating them needs a dose-response measurement of the mixture against the effect expected from each substance alone, and no database used here records mixture measurements. The metric reported is therefore interaction in the neutral sense of how many nodes two substances share. No pair is called additive, synergistic or antagonistic.
+
+This analysis does not establish: an absolute risk comparison between combinations; that sharing a pharmacokinetic gene is an observed pharmacokinetic interaction (it is a shared annotation); that sharing an adverse outcome is evidence of synergy (it is co-annotation in CTD, and no mixture experiment was performed); or that zero shared targets is a biological statement (a target absent from ChEMBL under these filters is not thereby absent in vivo).
 ## 5. Searching from the outcome
 
 This section reverses the direction: it starts from the respiratory adverse outcome and works back to the proteins those substances bind.
@@ -211,7 +215,7 @@ A condition listed by a registered study is NOT evidence that the substance caus
 
 ## 9. Inter-individual variability
 
-**Table 13. Pharmacogenomic annotations with evidence level 1A or 2A (sample of 5 of 117 unique drug-gene associations, ordered by evidence level, strongest first).**
+**Table 13. Pharmacogenomic annotations from ClinPGx, strongest evidence level first (sample of 5 of 117 unique drug-gene associations).**
 
 | input_name | gene_symbol | best_level_of_evidence | n_annotation_rows | annotation_types |
 |---|---|---|---|---|
@@ -221,11 +225,13 @@ A condition listed by a registered study is NOT evidence that the substance caus
 | OXYCODONE | CYP2D6 | 2A | 4 | Efficacy;Metabolism/PK;Toxicity |
 | ALPRAZOLAM | CYP3A4 | 3 | 3 | Efficacy;Metabolism/PK;Toxicity |
 
-Variant alleles are node types in the same network as the pharmacodynamic layer, joined by the same evidence-table rules. The pharmacogenomic layer holds 209 annotation rows across 117 unique drug-gene associations and 79 genes. Variant alleles are nodes, so they enter the shared-node count: 36 human pairs share at least one variant allele. Most annotations are level 3 or 4; a low-level annotation is not a clinical conclusion.
+The pharmacogenomic layer is not a separate study. Variant alleles are node types in the same network, joined to substances by the same evidence-table rules as every other edge. They enter the shared-node count: 36 human pairs share at least one variant allele (integration_note). The layer has 209 annotation rows but only 117 unique drug-gene associations; the same association is split across phenotype categories, so count the association, not the rows (pgx_association_note).
 
-CODEINE and CYP2D6 carry a level 1A toxicity annotation (ClinPGx). CYP2D6 ultrarapid metabolisers convert codeine to morphine faster, reaching higher morphine exposure at a normal dose (Crews et al., 2014; Crews et al., 2021). The result is respiratory depression — the adverse outcome selected for this project. This is a substance × genotype route to the same outcome, distinct from the pharmacodynamic route where several substances converge on GABA-A. What ClinPGx recorded is the annotation; that an ultrarapid metaboliser reaches a different outcome at the same dose is interpretation.
+The strongest annotation is CODEINE and CYP2D6 at evidence level 1A (Toxicity). CYP2D6 ultrarapid metabolisers convert codeine to morphine faster, so a normal dose produces higher morphine exposure and respiratory depression — the same adverse outcome this project selected. This is a pharmacogenomic route to the same outcome, alongside the pharmacodynamic convergence on GABA-A and opioid receptors. Crews et al. (2021) and Crews et al. (2014) are the primary sources behind this level 1A annotation.
 
-**Figure 8.** fig5_pharmacogenomics.png: genes with ClinPGx annotations as stacked bars by evidence level, sorted so genes with high-level (1A/2A) annotations come first (experiment/figures/fig5_pharmacogenomics.png).
+Most annotations are level 3 or 4 (184 and 19 rows respectively). A low-level annotation is a ClinPGx record, not a clinical conclusion; the layer does not support a claim that any given person will experience a different outcome. What ClinPGx recorded is the annotation; that this produces a different outcome in a given person is interpretation.
+
+**Figure 8.** Genes with ClinPGx annotations shown as stacked bars by evidence level, sorted so that genes with high-level (1A/2A) annotations come first. Source: `experiment/figures/fig5_pharmacogenomics.png`.
 
 ## 10. Attempts, mistakes and improvements
 
@@ -233,16 +239,16 @@ CODEINE and CYP2D6 carry a level 1A toxicity annotation (ClinPGx). CYP2D6 ultrar
 
 | What was tried | What happened | What it taught | What changed |
 |---|---|---|---|
-| Count shared target proteins to rank substance pairs | Top 10 pairs all tied at 17; GABA-A complex-group targets inflated every benzodiazepine pair equally | Counting nodes without separating specific from group targets makes ranking meaningless | Split SINGLE PROTEIN / COMPLEX (specific) from COMPLEX GROUP / FAMILY (group); rank by specific evidence only. Result: DIAZEPAM + ZOLPIDEM rose to 7, first place |
-| Use a regex `SLC[0-9]*A` to flag pharmacokinetic proteins | SLC6A2/3/4 were classified as PK; they are norepinephrine/dopamine/serotonin transporters, stimulant pharmacologic targets, not clearance routes | A gene-family name does not guarantee function; SLC has hundreds of subfamilies with unrelated roles | Restrict PK proteins to SLCO and SLC22A only |
-| Write the PK regex as `^(CYP[0-9]\|...)$` | CYP3A4 was missed; `CYP[0-9]` matches only "CYP3" and `$` demands end-of-string, so the pattern failed silently and PK pairs came out 0 | Anchors must cover the whole string; a pattern that looks right can still exclude real matches | Use `CYP\d+[A-Z]*\d*` and verify against eight representative genes |
-| Count ClinPGx annotation rows as independent evidence | CODEINE × CYP2D6 Level 1A appears in three rows (Metabolism/PK, Toxicity, Efficacy) but is one association; COCAINE × OPRM1 spans 8 rows | Row count and association count differ; counting rows inflates weak evidence | Report unique drug–gene associations (117), not rows (234); use row count only when describing the table |
-| Treat ClinicalTrials.gov registration conditions as adverse-effect evidence | AMFETAMINE's overlapping conditions included ADHD and schizophrenia — therapeutic and model-use contexts, not harms caused | Registration conditions record what was studied, not what the drug causes; reading them as adverse evidence is the same error as therapeutic rows in CTD | State this explicitly in figure title and text; count unique CTD terms, not raw condition strings |
-| Use a broad MeSH category (Respiratory Tract Diseases) together with narrow terms like Apnea in shared adverse outcomes | A broad category could have carried pairs that would not survive on narrow terms alone | A conclusion resting on one broad term is weak; the sensitivity must be checked | Run sensitivity analysis: removing five broad categories leaves 48 pairs; Apnea or Respiratory Insufficiency alone keeps 48; Apnea alone drops to 27 — report the condition that changes the result |
-| Assume `spring_layout(seed=7)` makes a figure reproducible | Two runs on identical data differed by 5.8% of pixels; `subs` and `genes` are sets, so insertion order varied each run | A seed fixes only the random number generator; `spring_layout` reads node order for initial positions, so set iteration breaks reproducibility | Sort every node insertion and component ordering; add name as a tie-breaker for equal scores. All five figures now reproduce at 0.000% difference |
-| Hardcode "The most dangerous combination is invisible to shared-target counting" | This analysis never compared absolute risks of combinations; the danger of benzodiazepine + opioid comes from FDA warnings and external literature (R5), not from these data | A claim phrased as the analysis's own finding overstates what the data support | Reword the core finding to what shared-target counting actually shows; attribute clinical risk to literature; add four `not_claimed` items |
+| Count shared target proteins to rank substance pairs | Top 10 pairs all tied at 17; GABA-A complex group released 16 subunits at once, so every GABA-A-acting substance shared the same 16 | Counting alone creates false links; group-level targets must be separated from specific ones | Ranked by specific-target count only; DIAZEPAM+ZOLPIDEM rose to 7 and became top pair |
+| Use a regex `SLC[0-9]*A` to identify pharmacokinetic proteins | SLC6A2/3/4 were classified as PK; they are norepinephrine/dopamine/serotonin transporters, not clearance routes | Gene family names do not guarantee function; SLC subfamilies do very different jobs | Restricted PK pattern to `SLCO` and `SLC22A` only |
+| Use a regex `^(CYP[0-9]\|...)$` to match CYP genes | CYP3A4 was missed; `CYP[0-9]` matched only "CYP3" and `$` required end-of-string | Anchors must cover the whole string, not just a prefix | Changed to `CYP\d+[A-Z]*\d*`; verified with 8 representative genes |
+| Treat CTD `DirectEvidence=therapeutic` rows as adverse-outcome evidence | FENTANYL + Apnea appeared as a therapeutic relation (neonatal care context); 728 rows excluded overall | The same substance–disease pair can carry opposite relation directions | Used `marker/mechanism` only; recorded excluded counts per source |
+| Read ClinicalTrials.gov registration conditions as evidence of what a drug causes | AMFETAMINE conditions included ADHD and schizophrenia — treatment and model-use contexts, not adverse effects | Registration conditions record what was studied, not what the drug causes | Stated this explicitly in figure title and text; counted unique CTD terms to avoid double-counting synonyms |
+| Aggregate ClinPGx annotation rows as independent evidence counts | CODEINE × CYP2D6 Level 1A appeared as 3 rows (Metabolism/PK, Toxicity, Efficacy) but is one association; 209 rows became 117 unique drug–gene associations | Rows per phenotype category are not independent observations | Reported association counts for evidence, row counts only when describing the table |
+| Use `date.today()` to name input files in analysis scripts | On a different run day, files were not found; `read()` returned empty lists silently, producing a report with zeros (e.g., ChEMBL targets 0, CTD 42→0) | Silent failure with empty input is worse than a hard error; wrong numbers reached the report | Separated snapshot date from run date; made `read()` a `read_required()` that stops on missing or empty input; re-ran and confirmed byte-identical outputs |
+| Place a legend inside the plot at `lower right` | The legend covered the GABRB3 node | Legend placement must be checked against the data after drawing | Moved legend to upper-left outside the axes, in empty space |
 
-The table records corrections of wrong results more than successful steps, because each entry shows a specific error, the check that caught it, and the change that prevented recurrence.
+The most instructive pattern is that several wrong results came from treating a data field's name as proof of its content (target pref_name, SLC regex, therapeutic evidence, registration conditions, ClinPGx rows). Each time the fix was to check the actual values or relation direction, not to trust the field name. The silent-failure entries (date-dependent file names, gateway 504 on section 0) show that a run can produce a broken report and still exit successfully; both were caught by provenance checks, not by the generation script alone.
 
 ## 11. Limitations and what is not shown
 
