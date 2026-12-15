@@ -22,22 +22,56 @@ DST = ROOT / "report" / "final_report.docx"
 FIGS = ROOT / "experiment" / "figures"
 
 BODY_PT = 11
-FIG_WIDTH = Inches(5.9)
+FIG_WIDTH = Inches(6.3)
+# 폭만 정하면 정사각형에 가까운 그림이 한 장에 5.5인치를 쓴다. 그런
+# 그림이 셋이라 그것만으로 1.8쪽이었다. 높이 상한을 함께 둔다.
+FIG_MAX_HEIGHT = Inches(4.1)
 
 
-def add_runs(para, text):
-    """**굵게** 와 `코드` 만 처리한다. 보고서에 쓰인 서식은 이 둘뿐이다."""
-    for part in re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", text):
+def strip_md(text: str) -> str:
+    """강조 기호를 모두 뗀다. 캡션처럼 서식이 이미 정해진 곳에 쓴다."""
+    text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+    text = re.sub(r"\*([^*\n]+)\*", r"\1", text)
+    return re.sub(r"`([^`]+)`", r"\1", text)
+
+
+def add_runs(para, text, bold=False, italic=False):
+    """**굵게** · *기울임* · `코드` 를 Word 서식으로 바꾼다. 중첩도 받는다.
+
+    캡션은 줄 전체가 **...** 로 감싸여 온다. 바깥 굵게만 벗기고 끝내면
+    안쪽 `경로` 의 백틱이 글자로 남는다. 실제로 표 캡션에서 그랬다.
+    그래서 조각을 벗길 때마다 그 안을 다시 훑는다.
+    """
+    pattern = r"(\*\*[^*]+?\*\*|\*[^*\n]+?\*|`[^`]+?`)"
+    for part in re.split(pattern, text):
         if not part:
             continue
-        if part.startswith("**") and part.endswith("**"):
-            para.add_run(part[2:-2]).bold = True
-        elif part.startswith("`") and part.endswith("`"):
+        if part.startswith("**") and part.endswith("**") and len(part) > 4:
+            add_runs(para, part[2:-2], bold=True, italic=italic)
+        elif part.startswith("`") and part.endswith("`") and len(part) > 2:
             r = para.add_run(part[1:-1])
+            r.bold, r.italic = bold, italic
             r.font.name = "Consolas"
             r.font.size = Pt(BODY_PT - 1.5)
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:
+            add_runs(para, part[1:-1], bold=bold, italic=True)
         else:
-            para.add_run(part)
+            r = para.add_run(part)
+            r.bold, r.italic = bold or None, italic or None
+
+
+def _no_split(row):
+    """행이 쪽을 넘어 갈라지지 않게 한다."""
+    from docx.oxml import OxmlElement
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:cantSplit"))
+
+
+def _repeat_header(row):
+    """표가 다음 쪽으로 이어질 때 머리글 행을 다시 찍는다."""
+    from docx.oxml import OxmlElement
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:tblHeader"))
 
 
 def flush_table(doc, buf):
@@ -49,8 +83,13 @@ def flush_table(doc, buf):
     width = max(len(r) for r in rows)
     t = doc.add_table(rows=0, cols=width)
     t.style = "Table Grid"
+    # 한 행이 쪽 경계에서 반으로 갈리면 읽기 어렵고 빈자리가 생긴다.
     for i, row in enumerate(rows):
-        cells = t.add_row().cells
+        tr = t.add_row()
+        _no_split(tr)
+        if i == 0:
+            _repeat_header(tr)
+        cells = tr.cells
         for j in range(width):
             cell = cells[j]
             cell.text = ""
@@ -60,6 +99,9 @@ def flush_table(doc, buf):
                 run.font.size = Pt(8.5)
                 if i == 0:
                     run.bold = True
+            # 표 안의 줄 간격을 좁힌다. 129행이 있으면 이것만으로 한 쪽이다.
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
     doc.add_paragraph()
 
 
@@ -73,8 +115,8 @@ def main():
     normal.font.name = "Calibri"
     normal.font.size = Pt(BODY_PT)
     for s in doc.sections:
-        s.left_margin = s.right_margin = Inches(0.9)
-        s.top_margin = s.bottom_margin = Inches(0.8)
+        s.left_margin = s.right_margin = Inches(0.75)
+        s.top_margin = s.bottom_margin = Inches(0.7)
 
     lines = SRC.read_text(encoding="utf-8").splitlines()
     tbuf, used_figs = [], []
@@ -106,11 +148,20 @@ def main():
             add_runs(doc.add_paragraph(), s)
             continue
         if fig and (FIGS / fig.group(1)).exists():
-            doc.add_picture(str(FIGS / fig.group(1)), width=FIG_WIDTH)
+            # 폭과 높이 중 더 빡빡한 쪽에 맞춘다.
+            from PIL import Image as _Im
+            _w, _h = _Im.open(str(FIGS / fig.group(1))).size
+            if _h / _w * FIG_WIDTH.inches > FIG_MAX_HEIGHT.inches:
+                doc.add_picture(str(FIGS / fig.group(1)),
+                                height=FIG_MAX_HEIGHT)
+            else:
+                doc.add_picture(str(FIGS / fig.group(1)), width=FIG_WIDTH)
             doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
             cap = doc.add_paragraph()
             cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            add_runs(cap, re.sub(r"^\*\*|\*\*$", "", s))
+            # 캡션 전체를 기울임으로 두므로 강조 기호는 모두 뗀다.
+            # 앞의 ** 만 지우던 때는 "Figure 2.**" 가 인쇄됐다.
+            add_runs(cap, strip_md(s))
             for r in cap.runs:
                 r.font.size = Pt(BODY_PT - 2)
                 r.italic = True

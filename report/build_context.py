@@ -13,6 +13,7 @@ from __future__ import annotations
 import collections
 import csv
 import json
+import re
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -152,13 +153,13 @@ def bibliography(refs):
             out.append(
                 f"{n}. {r['authors']} ({r['year']}). {r['title']}. "
                 f"*{r['journal']}*. PMID {r['pmid']}. "
-                f"https://doi.org/{r['doi']}\n")
+                f"doi:{r['doi']}\n")
+    # 닫는 말은 한 문장으로 둔다. 네 문장이면 그것만으로 한 단락이다.
     out.append(
-        f"\nAll {len(refs)} references were verified against PubMed on "
-        f"{refs[0]['verified_on']} by `skill/evidence-report/scripts/"
-        f"check_provenance.py`, which compares every title, journal, DOI and "
-        f"PMID in this list against `data/literature_refs.csv`. No citation "
-        f"was written from memory.\n")
+        f"\nAll {len(refs)} references were checked against PubMed on "
+        f"{refs[0]['verified_on']}: title, journal, DOI and PMID each match. "
+        f"This list is generated from the verified table, not written from "
+        f"memory.\n")
     return "\n".join(out)
 
 
@@ -242,7 +243,7 @@ def build() -> dict:
     ctx["top_pairs_table"] = table(
         ranked, ["substance_a", "substance_b", "class_a", "class_b",
                  "shared_adverse_outcomes", "shared_pk",
-                 "shared_genes_specific", "shared_genes_group"], limit=6,
+                 "shared_genes_specific", "shared_genes_group"], limit=5,
         label="human substance pairs, ranked",
         sorted_by="shared adverse outcomes first, then shared PK genes, "
                   "then shared specific target genes")
@@ -250,7 +251,7 @@ def build() -> dict:
     ctx["cross_class_table"] = table(
         cross, ["substance_a", "substance_b", "class_a", "class_b",
                 "shared_adverse_outcomes", "shared_pk",
-                "shared_genes_specific"], limit=6, label="cross-class pairs",
+                "shared_genes_specific"], limit=5, label="cross-class pairs",
         sorted_by="shared adverse outcomes first, then shared PK genes, "
                   "then shared specific target genes")
 
@@ -260,7 +261,7 @@ def build() -> dict:
         f"(neither specific nor group-level).\n\n" +
         table(sorted(blind, key=lambda p: -num(p, "shared_adverse_outcomes")),
               ["substance_a", "substance_b", "class_a", "class_b",
-               "shared_adverse_outcomes", "shared_pk"], limit=6,
+               "shared_adverse_outcomes", "shared_pk"], limit=5,
               label="pairs with zero shared targets",
               sorted_by="shared adverse outcomes, descending"))
 
@@ -285,7 +286,7 @@ def build() -> dict:
           "n_drug_classes": len({c for c in a["cls"] if c}),
           "n_association_rows": a["n_rows"]} for a in pr],
         ["psychiatric_outcome", "n_substances", "n_drug_classes",
-         "n_association_rows"], limit=6,
+         "n_association_rows"], limit=5,
         label="psychiatric outcomes by how many substances CTD records them for",
         sorted_by="the number of distinct substances, descending"
     ) if psych else "(none)"
@@ -297,7 +298,7 @@ def build() -> dict:
         sorted(pa_rows, key=lambda r: (order.get(r["best_level_of_evidence"], 9),
                                        r["input_name"], r["gene_symbol"])),
         ["input_name", "gene_symbol", "best_level_of_evidence",
-         "n_annotation_rows", "annotation_types"], limit=6,
+         "n_annotation_rows", "annotation_types"], limit=5,
         label="unique drug-gene associations, strongest evidence level first",
         sorted_by="evidence level, strongest first"
     ) if pa_rows else "(none)"
@@ -355,7 +356,7 @@ def build() -> dict:
     ef = read_csv(RES / "s12_endpoint_first_genes.csv")
     ctx["endpoint_first_table"] = table(
         ef, ["gene_symbol", "n_converging_substances", "n_drug_classes",
-             "drug_classes"], limit=6, label="proteins reached outcome-first",
+             "drug_classes"], limit=5, label="proteins reached outcome-first",
         sorted_by="number of converging substances, descending")
     ctx["endpoint_first_note"] = (
         meta["search_directions"]["endpoint_first"] + " " +
@@ -385,7 +386,7 @@ def build() -> dict:
         ["input_name", "ctd_psychiatric_terms",
          "registry_psychiatric_conditions",
          "ctd_terms_corroborated_by_a_study", "example_corroborated_term"],
-        limit=6, label="substances whose CTD psychiatric terms are also "
+        limit=5, label="substances whose CTD psychiatric terms are also "
                         "studied in a registered trial",
         sorted_by="the number of CTD terms a registered study also lists, "
                   "descending")
@@ -401,7 +402,10 @@ def build() -> dict:
 
     # W4-2: '없음' 의 세 종류를 구분한다.
     cov = read_csv(RES / "s12_data_coverage.csv")
-    bad = [r for r in cov if r["data_status"] != "ok"]
+    # 13행을 다 싣지 않는다. 1* 는 거의 전부 바르비투르산염이고 그 사실은
+    # coverage_note 가 한 문장으로 말한다. 표에는 ID? 와 1* 몇 개만 둔다.
+    bad = ([r for r in cov if r["data_status"] == "ID?"]
+           + [r for r in cov if r["data_status"] == "1*"][:4])
     ctx["coverage_table"] = table(
         bad, ["substance", "data_status", "quantitative_edges",
               "qualitative_edges"],
@@ -417,7 +421,9 @@ def build() -> dict:
         "statements about database coverage and about this search. Almost "
         "every 1* substance is a barbiturate or an older sedative, so the "
         "quantitative network represents the GABA-A side mainly through "
-        "benzodiazepines.")
+        "benzodiazepines. The full status table for all 42 substances is "
+        "experiment/results/s12_data_coverage.csv; cite that path and no "
+        "other for this layer.")
 
     # W12-2: 주석 행을 독립 관측처럼 세지 않는다.
     pa = read_csv(RES / "s12_pgx_associations.csv")
@@ -445,7 +451,24 @@ def build() -> dict:
         f"**experiment/figures/{n}** - {d}" for n, d in FIG_IS.items()
         if (ROOT / "experiment" / "figures" / n).exists())
 
-    ctx["attempt_log"] = (ROOT / "experiment" / "attempt_log.md").read_text(encoding="utf-8")
+    # 시행착오 기록은 한국어다. 번역을 맡기면 수량 표현이 새는 일이
+    # 반복됐다. "9종" 이 그대로 남아 제출 조건(영문)에 걸렸고, 모델에게
+    # 다시 시켜도 같은 조각이 남았다. 모델이 보기 전에 치환한다.
+    # 번역이지 창작이 아니므로 코드가 해도 된다.
+    _log = (ROOT / "experiment" / "attempt_log.md").read_text(
+        encoding="utf-8")
+    for _pat, _rep in (
+            (r"(\d+)\s*종", r"\1 kinds"),
+            (r"(\d+)\s*쌍", r"\1 pairs"),
+            (r"(\d+)\s*개", r"\1"),
+            (r"(\d+)\s*편", r"\1"),
+            (r"(\d+)\s*건", r"\1"),
+            (r"(\d+)\s*행", r"\1 rows"),
+            (r"이하", "or less"),
+            (r"이상", "or more"),
+            (r"미만", "below")):
+        _log = re.sub(_pat, _rep, _log)
+    ctx["attempt_log"] = _log
     ctx["network_summary"] = (RES / "network_summary.md").read_text(encoding="utf-8")
     ctx["s10_summary"] = (RES / "s10_summary.md").read_text(encoding="utf-8")
 

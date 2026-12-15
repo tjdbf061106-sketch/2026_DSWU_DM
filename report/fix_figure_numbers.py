@@ -161,10 +161,18 @@ def main():
                 m = FIG_RE.search(ln)
                 if m and re.search(r"\bFigure\s*\d*\b", ln):
                     want = num_of[m.group(0)]
-                    old = re.search(r"\bFigure\s+(\d+)\b", ln).group(1)
+                    # 번호가 없는 '**Figure.**' 형식도 온다. 검사는 숫자를
+                    # 선택으로 보는데 추출은 필수로 봐서 터졌다.
+                    mo = re.search(r"\bFigure\s+(\d+)\b", ln)
+                    old = mo.group(1) if mo else "(번호 없음)"
                     if old != str(want):
                         changed.append(f"Figure {old} -> Figure {want} ({m.group(0)})")
-                    ln = re.sub(r"\bFigure\s+\d+\b", f"Figure {want}", ln, count=1)
+                    if mo:
+                        ln = re.sub(r"\bFigure\s+\d+\b", f"Figure {want}",
+                                    ln, count=1)
+                    else:
+                        ln = re.sub(r"\bFigure\b", f"Figure {want}", ln,
+                                    count=1)
                 lines.append(ln)
             body = "\n".join(lines)
         rebuilt.append(head + body)

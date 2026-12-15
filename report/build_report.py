@@ -17,6 +17,7 @@ import datetime
 import json
 import pathlib
 import sys
+import re
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -55,10 +56,18 @@ Hard rules:
   of the form **Table - what this table shows.** A table with no caption is
   incomplete. Do not number tables yourself; write the dash form and the build
   numbers them.
+- Cite a repository file path only when it tells the reader where to check a
+  number, at most once per section, and never invent one: write only a path
+  that appears in the material you were given. Do not repeat the same path in
+  several sections.
 - Never write the word EVIDENCE, and never name an internal key such as
   network_size, key_finding, relation_types_table or metadata.filters. The
   reader cannot see those. Cite a repository FILE path instead, for example
   `experiment/results/run_metadata.json`.
+- Write no Hangul anywhere, not one character. Some source material is in
+  Korean; translate ALL of it, including counts and units written with Korean
+  characters, for example "9종" becomes "nine" and "쌍" becomes "pairs". The
+  report is checked for Hangul and a single character fails it.
 - Output GitHub-flavoured Markdown. No preamble, no "Here is", no closing remarks.
 - Start directly with the section heading you were asked for.
 - Tables and figures first, interpretation in one or two sentences after them.
@@ -90,7 +99,14 @@ SECTIONS = [
      "individual genotype, naming CODEINE and CYP2D6 at ClinPGx evidence level "
      "1A, where ultrarapid metabolisers convert codeine to morphine faster. "
      "Sentence 4: that these are hypotheses from shared nodes and no mixture "
-     "experiment was performed. Use a level-1 heading for the title."),
+     "experiment was performed. The level-1 heading is the report title. "
+     "The title must agree with the finding: most pairs that share an "
+     "adverse outcome share NO target protein. A title containing the "
+     "words 'Shared Targets' therefore states the opposite of the "
+     "result and is wrong. Name the convergence on the outcome, or the "
+     "absence of shared targets, or both. The level-1 heading is the title "
+     "itself. Put the authorship line and the date on their own lines "
+     "under it, then the abstract. Do not label them 'Title:'."),
 
     ("1", "Scope and target adverse outcome", 0.5,
      ["metadata", "chemicals_summary"],
@@ -108,7 +124,7 @@ SECTIONS = [
      "layer that ChEMBL could not support and which database replaced it "
      "(see metadata.known_gaps)."),
 
-    ("3", "Linking method", 2,
+    ("3", "Linking method", 1.5,
      ["relation_types_table", "relation_types_note", "mapping_audit_table",
       "metadata", "figures"],
      "Start from EVIDENCE: relation_types_table, which lists every kind of "
@@ -123,7 +139,7 @@ SECTIONS = [
      "experiment/figures/fig6_link_map.png with a caption giving its source "
      "path, and reference fig1_target_network.png."),
 
-    ("4", "Results: network and candidate combinations", 4,
+    ("4", "Results: network and candidate combinations", 2.5,
      ["network_size", "network_summary", "top_pairs_table", "cross_class_table",
       "blind_spot", "sensitivity_table", "sensitivity_note",
       "metadata", "figures"],
@@ -168,7 +184,7 @@ SECTIONS = [
     # 한 절에 생각 둘을 넣으면 Solar 가 뒤의 것을 통째로 빠뜨린다. 두 번
     # 겪었다. 프롬프트를 강하게 쓰는 것으로는 고쳐지지 않았다.
     # 한 절 = 한 생각 = 한 그림으로 둔다.
-    ("6", "An independent check in a protein association network", 1,
+    ("6", "An independent check in a protein association network", 0.8,
      ["string_table", "string_note", "string_unresolved", "figures"],
      "This section asks one question of one database, STRING, used nowhere "
      "else in this report. Open with why it is asked: proteins that are not "
@@ -183,7 +199,7 @@ SECTIONS = [
      "a bold caption line beginning '**Figure.**' naming the source path "
      "experiment/figures/fig8_string_network.png. Keep this under one page."),
 
-    ("7", "Psychiatric association", 1,
+    ("7", "Psychiatric association", 0.8,
      ["psychiatric_table", "s10_summary", "integration_note", "figures"],
      "Open with integration_note: state that psychiatric outcomes are node "
      "types in the same network, give the node and pair counts, and say "
@@ -212,7 +228,7 @@ SECTIONS = [
      "caption line beginning '**Figure.**' naming the source path "
      "experiment/figures/fig9_two_sources.png. Keep this under one page."),
 
-    ("9", "Inter-individual variability", 1.6,
+    ("9", "Inter-individual variability", 1.2,
      ["pgx_table", "s10_summary", "literature_table", "integration_note",
       "pgx_association_note", "figures"],
      "Reproduce the pharmacogenomics table exactly, every row. Then summarise "
@@ -236,11 +252,12 @@ SECTIONS = [
      "corrected over entries that merely record a successful step. Translate "
      "the Korean entries into English. Do not invent entries."),
 
-    ("11", "Limitations and what is not shown", 1,
-     ["metadata", "mapping_audit_table", "coverage_table", "coverage_note"],
-     "Use metadata.known_gaps as the backbone. Reproduce the mapping-audit "
-     "table and the coverage table exactly, every row of each, and obey "
-     "coverage_note. Add: species mismatch, the fact "
+    ("11", "Limitations and what is not shown", 0.8,
+     ["metadata", "coverage_table", "coverage_note"],
+     "Use metadata.known_gaps as the backbone. Reproduce the coverage table "
+     "exactly, every row, and obey coverage_note. The record-loss table "
+     "is in the linking-method section; refer to it in words, do not "
+     "repeat it here. Add: species mismatch, the fact "
      "that CTD association counts reflect how much a substance has been studied "
      "rather than how dangerous it is, that binding-only measurements are not "
      "evidence of inhibition, and that mixture toxicity was never measured in "
@@ -266,7 +283,7 @@ def verbatim_section(num, title, keys, ctx):
 def prompt_for(num, title, pages, keys, task, ctx, skill_text):
     # 쪽 수로 말하면 모델이 맞추지 못한다. 단어로 바꿔 말한다.
     # 11pt 한 쪽에 표와 그림이 섞이면 산문은 대략 200 단어다.
-    words = int(pages * 200)
+    words = int(pages * 165)
     evidence = "\n\n".join(
         f"### EVIDENCE: {k}\n\n{ctx[k]}" for k in keys if k in ctx)
     return f"""{skill_text}
@@ -286,8 +303,15 @@ Write section {num}: "{title}".
 {task}
 
 HARD LENGTH LIMIT: at most {words} words of prose in this section, not counting table rows and caption lines. This is a cap, not a target: write fewer if the evidence needs fewer. Say each thing once. Do not restate in prose a number the reader can read in the table beside it.
-Begin with the heading. For section 0 use "# ", for all others use "## {num}. ".
+Begin with the heading. For section 0 the first line is "# " followed by the
+report's OWN title - a real title that names the finding. Never write the words
+"Title and one-line summary", and never write a separate "Title:" line: the
+heading IS the title. For every other section use "## {num}. ".
 """
+
+
+# 한글 조각 검출. 시행착오 기록이 한국어라 번역이 새면 제출 조건에 걸린다.
+HANGUL = re.compile(r"[\uac00-\ud7a3]+")
 
 
 def main(argv):
@@ -332,6 +356,29 @@ def main(argv):
             text = text.split("\n", 1)[1]
             if text.rstrip().endswith("```"):
                 text = text.rstrip()[:-3].rstrip()
+        # 한글이 남았으면 한 번 다시 시킨다. 시행착오 기록이 한국어라
+        # 번역을 맡기는데, SYSTEM 에 금지 규칙을 넣어도 '9종', '1 µM 이하'
+        # 같은 조각이 남았다. 사람이 손으로 고치면 안 되는 부분이므로
+        # 모델에게 무엇이 남았는지 보여주고 한 번 더 시킨다.
+        left = HANGUL.findall(text)
+        if left:
+            print(f"       한글 {len(left)}조각 남음 {left[:4]} -> 재시도")
+            retry = (p + "\n\nYour previous draft left these Korean "
+                     f"fragments: {', '.join(sorted(set(left)))}. "
+                     "Rewrite the whole section with every one of them "
+                     "translated into English. Change nothing else.")
+            try:
+                r2 = complete(retry, system=SYSTEM, temperature=TEMPERATURE,
+                              max_tokens=4096, timeout=600)
+                t2 = r2["text"].strip()
+                if t2 and not HANGUL.search(t2):
+                    text, r = t2, r2
+                    print("       재시도 성공")
+                else:
+                    print("       재시도에도 남음. 검사가 잡는다.")
+            except Exception as exc:
+                print(f"       재시도 실패: {exc}")
+
         path.write_text(text, encoding="utf-8")
         u = r.get("usage") or {}
         print(f"  [{num}] {title[:38]:40s} {len(text):6d}자 "
