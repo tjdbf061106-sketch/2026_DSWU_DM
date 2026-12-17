@@ -22,12 +22,34 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from report.build_context import build as build_context      # noqa: E402
-from scripts.solar_client import complete, MODEL             # noqa: E402
+from scripts.solar_client import complete, model_info, MODEL  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "report"
 SECTIONS_DIR = OUT / "sections"
 TEMPERATURE = 0.0
+
+# 모델 호출 설정은 여기 한 곳에서만 정하고 생성 기록에 그대로 남긴다.
+# 교수자가 지적한 대로, 설정을 적어 두지 않으면 게이트웨이 기본값이
+# 바뀔 때 같은 코드가 다른 보고서를 만든다.
+#
+# reasoning_effort 를 'minimal' 로 둔 이유 — 4장(가장 긴 프롬프트,
+# 22,651자)으로 직접 재서 정했다.
+#
+#   설정                    필수 요소 전부 충족   비고
+#   추론 없음 / 4096          3/4 · 5~8초        현재 설정
+#   low|high|max / 4096       0/4 · 본문 0자     예산을 전부 추론이 씀
+#   high / 16384              2/4 · 32~40초      한 번은 finish=stop 인데 본문 0자
+#   max / 32768               통과했으나 추론량이 8,640~16,384 로 매번 다름
+#
+# 추론을 켜면 느려지고 변동이 커지며 빈 응답 위험이 생긴다. 이 과제의
+# 생성은 '주어진 표와 수치를 지시대로 배치하는 일'이라 추론의 이득이
+# 없었다. 그래서 끄되, 끈 상태를 **명시해서** 보낸다.
+REASONING_EFFORT = "minimal"
+
+# reasoning 토큰은 이 예산에서 빠진다. minimal 이면 0 이므로 전부 본문에
+# 쓴다. 가장 긴 절이 6,043자(약 2,400토큰)였으므로 4096 은 빠듯하다.
+MAX_TOKENS = 8192
 
 SYSTEM = """You write the final report for a data-mining course project.
 
@@ -404,7 +426,8 @@ def main(argv):
         for attempt in range(1, 4):
             try:
                 r = complete(p, system=SYSTEM, temperature=TEMPERATURE,
-                             max_tokens=4096, timeout=600)
+                             max_tokens=MAX_TOKENS, timeout=600,
+                             reasoning_effort=REASONING_EFFORT)
                 break
             except Exception as exc:
                 msg = str(exc)
@@ -423,6 +446,23 @@ def main(argv):
             continue
         dt = time.time() - t0
         text = r["text"].strip()
+
+        # 빈 응답과 잘린 응답을 **그냥 쓰지 않는다.**
+        # 이 저장소에서 같은 모양의 실패가 세 번 있었다. 날짜가 어긋나
+        # read() 가 []를 돌려준 것, 504 가 (not generated) 를 남긴 것,
+        # 그리고 reasoning 을 켰을 때 모델이 본문 0자를 돌려준 것이다.
+        # 앞의 둘은 막아 놨는데 이건 파일이 '존재'하므로 모든 검사를
+        # 통과해 빈 절이 그대로 제출될 수 있었다.
+        if r.get("finish_reason") == "length":
+            print(f"  [{num}] 잘렸습니다 (finish=length, max_tokens={MAX_TOKENS}). "
+                  "본문을 쓰지 않습니다.")
+            log.append({"section": num, "error": "truncated (finish_reason=length)"})
+            continue
+        if len(text) < 200:
+            print(f"  [{num}] 응답이 {len(text)}자뿐입니다. 본문을 쓰지 않습니다. "
+                  "(reasoning_effort 를 올렸다면 MAX_TOKENS 도 올려야 합니다)")
+            log.append({"section": num, "error": f"empty or too short ({len(text)} chars)"})
+            continue
         # 모델이 코드펜스로 감싸는 경우가 있다. 본문만 남긴다.
         if text.startswith("```"):
             text = text.split("\n", 1)[1]
@@ -441,7 +481,8 @@ def main(argv):
                      "translated into English. Change nothing else.")
             try:
                 r2 = complete(retry, system=SYSTEM, temperature=TEMPERATURE,
-                              max_tokens=4096, timeout=600)
+                              max_tokens=MAX_TOKENS, timeout=600,
+                              reasoning_effort=REASONING_EFFORT)
                 t2 = r2["text"].strip()
                 if t2 and not HANGUL.search(t2):
                     text, r = t2, r2
@@ -470,9 +511,30 @@ def main(argv):
     md = "\n\n".join(parts) + "\n"
     (OUT / "final_report.md").write_text(md, encoding="utf-8")
 
+    # 게이트웨이가 알려 주는 모델 설정을 생성할 때마다 받아서 남긴다.
+    # 외워서 적으면 모델이 바뀔 때 틀린 값이 조용히 남는다.
+    try:
+        gw = model_info(MODEL)
+    except Exception as exc:                                 # noqa: BLE001
+        gw = {"error": f"조회 실패: {exc}"}
+
     (OUT / "generation_run.json").write_text(
         json.dumps({"generated": datetime.date.today().isoformat(),
-                    "model": MODEL, "temperature": TEMPERATURE,
+                    "model": MODEL,
+                    # 호출할 때 실제로 보낸 값. 바꾸면 결과가 달라지므로
+                    # 재현하려는 사람이 그대로 맞출 수 있게 전부 적는다.
+                    "request_settings": {
+                        "temperature": TEMPERATURE,
+                        "reasoning_effort": REASONING_EFFORT,
+                        "max_tokens": MAX_TOKENS,
+                    },
+                    # 게이트웨이가 보고한 모델 한계. 요청 설정과 다르다.
+                    "gateway_model_info": gw,
+                    "determinism_note": (
+                        "temperature 0 이어도 이 게이트웨이는 같은 프롬프트에 "
+                        "다른 글을 돌려준다. 글자 단위 재현은 되지 않는다. "
+                        "재현 대조는 수치와 필수 요소로 한다."),
+                    "temperature": TEMPERATURE,
                     "sections": log,
                     "context_counts": ctx.get("_counts")},
                    ensure_ascii=False, indent=2), encoding="utf-8")

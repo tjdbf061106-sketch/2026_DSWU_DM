@@ -8,6 +8,7 @@
 
 문제가 없으면 종료 코드 0, 하나라도 있으면 1을 돌려준다.
 """
+import json
 import csv
 import re
 import pathlib
@@ -125,6 +126,70 @@ def check_overclaim(problems, notes):
                 problems.append(
                     f"{name}: 근거 없는 표현 '{b}'. 해당 문장: "
                     f"{raw.strip()[:110]}")
+
+
+def check_generation_settings(problems, notes):
+    """보고서를 만든 설정이 기록돼 있고 코드와 같은지 본다.
+
+    교수자가 지적한 문제다. 설정을 적어 두지 않으면 게이트웨이 기본값이
+    바뀔 때 같은 코드가 다른 보고서를 만들고, 아무도 이유를 모른다.
+    """
+    run = ROOT / "report" / "generation_run.json"
+    if not run.exists():
+        problems.append(f"생성 기록이 없다: {run}")
+        return
+    rec = json.loads(run.read_text(encoding="utf-8"))
+    got = rec.get("request_settings")
+    if not got:
+        problems.append(
+            "generation_run.json 에 request_settings 가 없다. 어떤 설정으로 "
+            "만든 보고서인지 알 수 없으므로 재현할 수 없다. "
+            "python report/build_report.py 로 다시 생성하세요")
+        return
+
+    sys.path.insert(0, str(ROOT / "report"))
+    try:
+        import build_report as BR
+        want = {"temperature": BR.TEMPERATURE,
+                "reasoning_effort": BR.REASONING_EFFORT,
+                "max_tokens": BR.MAX_TOKENS}
+    except Exception as e:                                   # noqa: BLE001
+        problems.append(f"build_report 의 설정을 읽지 못했다: {e}")
+        return
+
+    for k, v in want.items():
+        if got.get(k) != v:
+            problems.append(
+                f"보고서를 만든 설정이 지금 코드와 다르다: {k} 가 기록에는 "
+                f"{got.get(k)!r}, 코드에는 {v!r}. 설정을 바꿨다면 보고서를 "
+                f"다시 생성하세요")
+
+    # reasoning 을 올렸는데 예산을 안 올리면 본문이 빈다. 미리 막는다.
+    if want["reasoning_effort"] not in (None, "minimal") and want["max_tokens"] < 16384:
+        problems.append(
+            f"reasoning_effort={want['reasoning_effort']!r} 인데 "
+            f"MAX_TOKENS={want['max_tokens']} 이다. reasoning 토큰은 이 예산에서 "
+            "빠지므로 본문이 0자로 돌아올 수 있다 (docs/reproduction_test.md 10차). "
+            "16384 이상으로 올리세요")
+
+    bad = [s for s in rec.get("sections", [])
+           if s.get("finish_reason") not in (None, "stop")]
+    if bad:
+        problems.append(
+            "정상 종료되지 않은 절이 있다: "
+            + ", ".join(f"{s['section']}({s.get('finish_reason')})" for s in bad))
+
+    gw = rec.get("gateway_model_info") or {}
+    if gw.get("lifecycle") == "legacy":
+        problems.append(
+            f"쓰고 있는 모델 {gw.get('id')} 가 legacy 다 "
+            f"(대체: {gw.get('replacement')}). 최신 모델로 바꾸세요")
+    if not any("설정" in p for p in problems):
+        notes.append(
+            f"생성 설정이 코드와 일치한다 (reasoning_effort="
+            f"{got.get('reasoning_effort')!r} · max_tokens={got.get('max_tokens')} · "
+            f"temperature={got.get('temperature')} · "
+            f"context_limit={gw.get('context_limit')}).")
 
 
 def check_required_tables(problems, notes):
@@ -297,6 +362,7 @@ def main():
     check_overclaim(problems, notes)
     check_sections_generated(problems, notes)
     check_required_tables(problems, notes)
+    check_generation_settings(problems, notes)
     check_report_paths(problems, notes)
 
     for n in notes:

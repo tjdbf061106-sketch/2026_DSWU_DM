@@ -1,18 +1,33 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "model": "solar-pro4",
+  "request_settings": {
+    "temperature": 0.0,
+    "reasoning_effort": "minimal",
+    "max_tokens": 8192
+  },
+  "gateway_model_info": {
+    "id": "solar-pro4",
+    "owned_by": "upstage",
+    "lifecycle": "current",
+    "deprecated_at": null,
+    "replacement": null,
+    "context_limit": 512000,
+    "max_output_tokens": 131072
+  },
+  "determinism_note": "temperature 0 이어도 이 게이트웨이는 같은 프롬프트에 다른 글을 돌려준다. 글자 단위 재현은 되지 않는다. 재현 대조는 수치와 필수 요소로 한다.",
   "temperature": 0.0,
   "sections": [
     {
       "section": "10",
       "title": "Attempts, mistakes and improvements",
-      "chars": 3502,
-      "seconds": 5.8,
+      "chars": 3856,
+      "seconds": 7.0,
       "model": "solar-pro4-260806",
       "usage": {
-        "completion_tokens": 794,
-        "prompt_tokens": 19080,
-        "total_tokens": 19874,
+        "completion_tokens": 889,
+        "prompt_tokens": 20456,
+        "total_tokens": 21345,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,

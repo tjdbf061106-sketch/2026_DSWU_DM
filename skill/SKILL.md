@@ -75,6 +75,44 @@ description: 이 저장소의 DB 추출본과 분석 결과를 읽고, 혼합 �
 - [ ] 20쪽 이하인가
 - [ ] 영문인가
 
+## 모델 호출 설정 (바꾸기 전에 읽을 것)
+
+보고서 본문은 `solar-pro4` 가 쓴다. 호출 설정은 `report/build_report.py`
+한 곳에서만 정하고 `report/generation_run.json` 에 그대로 기록된다.
+
+```python
+TEMPERATURE      = 0.0
+REASONING_EFFORT = "minimal"   # 명시해서 보낸다
+MAX_TOKENS       = 8192
+```
+
+| 항목 | 값 | 왜 |
+|---|---|---|
+| `reasoning_effort` | `minimal` | 측정했더니 올려도 이득이 없고 변동과 빈 응답 위험만 늘었다. **끈 상태를 명시**해 게이트웨이 기본값이 바뀌어도 결과가 흔들리지 않게 한다 |
+| `max_tokens` | 8192 | 가장 긴 절이 약 2,400토큰. 4096 은 빠듯했다 |
+| `temperature` | 0.0 | 변동을 줄이려는 것이지 결정성을 보장하지 않는다 |
+
+**reasoning 을 올리려면 `MAX_TOKENS` 를 반드시 같이 올려야 한다.**
+reasoning 토큰은 `max_tokens` 예산에서 빠진다. 예산을 그대로 두고
+reasoning 만 켜면 모델이 예산을 전부 생각하는 데 쓰고 **본문 0자**를
+돌려준다(`finish_reason='length'`). 4장 프롬프트에서 실제로 확인했다 —
+`low`·`high`·`max` 모두 `max_tokens=4096` 에서 본문이 비었다.
+
+| 설정 | 필수 요소 충족 | 시간 | 본문 |
+|---|---|---|---|
+| `minimal` · 4096 | 3/4 | 5~8초 | 5,491~6,043자 |
+| `low`·`high`·`max` · 4096 | **0/4** | 15~17초 | **0자** |
+| `high` · 16384 | 2/4 | 32~40초 | 0~5,410자 |
+| `max` · 32768 | 통과 | 29초 | 4,638자 |
+
+측정 과정과 수치는 `docs/reproduction_test.md` 10차에 있다.
+
+**이 게이트웨이는 `temperature=0` 에서도 결정적이지 않다.** 같은
+프롬프트를 두 번 보내면 다른 글이 온다(5,447자 vs 5,629자, 82자째부터
+분기). 그러므로 재현 대조를 **글자 단위로 하지 말고** 수치와 필수
+요소로 한다. 그 기준은 `check_provenance.py` 와
+`check_report_length.py` 가 자동으로 본다.
+
 ## 설치
 
 이 스킬을 에이전트 하네스에 설치하려면 `skill/evidence-report/`를 `.agents/skills/evidence-report/`로 복사하고 저장소 루트에서 에이전트를 엽니다. 자세한 내용은 `skill/README.md`.

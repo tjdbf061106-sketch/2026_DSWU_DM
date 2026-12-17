@@ -105,7 +105,7 @@ flowchart TB
 | 경로 | 제출 역할 | 내용 |
 |---|---|---|
 | [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원시 파일 18개(CSV 17 + 교차표 1), 매니페스트 18행, 물질 42개, 문헌 12편 |
-| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 9개, 결과표 18개, 그림 9장, 시도 기록 110항목 |
+| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 9개, 결과표 18개, 그림 9장, 시도 기록 114항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
 | [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` — 15쪽 (Word 실측) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |

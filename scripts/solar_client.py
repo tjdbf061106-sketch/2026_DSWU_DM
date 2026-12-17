@@ -60,25 +60,43 @@ def complete(
     temperature: float = 0.0,
     max_tokens: int = 4096,
     timeout: int = 300,
+    reasoning_effort: str | None = "minimal",
 ) -> dict:
     """Solar Pro 4 를 호출하고 {'text', 'model', 'usage'} 를 돌려준다.
 
-    temperature 기본값은 0.0 이다. 보고서 재생성의 변동을 줄이기 위한 것이며,
-    변동 범위를 설명할 수 있도록 실제 사용한 값을 report/generation_log.md 에 기록한다.
+    temperature 는 0.0 이다. 다만 **이 게이트웨이는 temperature 0 에서도
+    같은 프롬프트에 다른 글을 돌려준다.** 직접 두 번 호출해 확인했다
+    (4장 프롬프트, 5,447자 vs 5,629자, 82자째부터 분기). 그러므로
+    바이트 동일 재현은 글 수준에서 불가능하고, 재현의 실질은 '필요한
+    요소를 매번 빠짐없이 넣는가'이다. 그 비율을 재서 설정을 정했다.
+
+    reasoning_effort 는 기본 'minimal' 로 **명시해서** 보낸다. 아무것도
+    보내지 않아도 게이트웨이 기본이 추론 0 이지만, 기본값은 바뀔 수 있고
+    바뀌면 조용히 결과가 달라진다. 명시가 재현성이다.
+
+    **경고 — reasoning 토큰은 max_tokens 예산에서 빠진다.**
+    low 이상을 max_tokens=4096 으로 부르면 예산을 전부 추론에 쓰고
+    본문 0자를 돌려준다(finish_reason='length'). 실제로 확인했다.
+    reasoning 을 올리려면 max_tokens 도 같이 올려야 한다.
     """
+    if reasoning_effort not in (None, "minimal", "low", "medium", "high", "max"):
+        raise ValueError(
+            f"reasoning_effort 가 이상합니다: {reasoning_effort!r}. "
+            "minimal/low/medium/high/max 중 하나이거나 None 이어야 합니다.")
     messages = []
     if system:
         messages.append({"role": "system", "content": system})
     messages.append({"role": "user", "content": prompt})
 
-    body = json.dumps(
-        {
-            "model": model,
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-        }
-    ).encode("utf-8")
+    payload = {
+        "model": model,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    if reasoning_effort is not None:
+        payload["reasoning_effort"] = reasoning_effort
+    body = json.dumps(payload).encode("utf-8")
 
     req = urllib.request.Request(
         f"{BASE_URL}/chat/completions",
@@ -97,11 +115,32 @@ def complete(
         ) from exc
 
     return {
-        "text": data["choices"][0]["message"]["content"],
+        "text": data["choices"][0]["message"]["content"] or "",
+        "reasoning_effort": reasoning_effort,
+        "max_tokens": max_tokens,
         "model": data.get("model"),          # 실제 응답한 모델 버전을 기록용으로 보존
         "usage": data.get("usage"),
         "finish_reason": data["choices"][0].get("finish_reason"),
     }
+
+
+def model_info(model: str = MODEL) -> dict:
+    """게이트웨이가 알려 주는 모델 설정을 받아 온다.
+
+    context_limit 과 max_output_tokens 를 사람이 외워서 적으면 모델이
+    바뀔 때 조용히 틀린 값이 남는다. 생성할 때마다 받아서 기록한다.
+    """
+    req = urllib.request.Request(
+        f"{BASE_URL}/models/", headers={"Authorization": f"Bearer {get_key()}"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        data = json.load(resp)
+    items = data.get("data", data) if isinstance(data, dict) else data
+    for m in items:
+        if isinstance(m, dict) and m.get("id") == model:
+            return {k: m.get(k) for k in
+                    ("id", "owned_by", "lifecycle", "deprecated_at",
+                     "replacement", "context_limit", "max_output_tokens")}
+    return {"id": model, "note": "게이트웨이 목록에 없음"}
 
 
 def list_models() -> list[str]:
