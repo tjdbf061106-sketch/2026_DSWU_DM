@@ -1,0 +1,7 @@
+step,level,event,evidence_in_this_project,n_records,n_substances,source_db,gap
+MIE-1,molecular,GABA-A receptor positive allosteric modulation,substance-protein edges to GABR* subunits,814,37,ChEMBL,
+MIE-2,molecular,Mu-opioid receptor agonism,substance-protein edges to OPR* receptors,389,10,ChEMBL,
+KE-1,cellular,Reduced neuronal excitability in respiratory centres,none,0,0,,No database queried here records a cellular event. Pathway membership places proteins inside a pathway but does not reach a cellular outcome.
+KE-2,organ,Depressed central respiratory drive,"external literature only (refs 5, 6)",2,0,PubMed,No record in the databases used links a substance to this organ-level event. Tissue expression in the brainstem was never checked.
+AO,individual,Respiratory depression,substance-adverse outcome edges (CTD marker/mechanism),53,13,CTD,"Co-annotation in the literature, not a measured dose-response."
+MODULATOR,individual,CYP2D6 ultrarapid metaboliser genotype (codeine to morphine),"ClinPGx clinical annotations, level 1A",1,1,ClinPGx,Allele frequency by population was not collected.

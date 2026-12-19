@@ -468,6 +468,74 @@ def build() -> dict:
             (r"이상", "or more"),
             (r"미만", "below")):
         _log = re.sub(_pat, _rep, _log)
+    # --- 링크 예측 (experiment/build_link_prediction.py) ---
+    lp = read_csv(RES / "s17_latent_shared_targets.csv")
+    ctx["link_prediction_table"] = table(
+        lp, ["top_k", "pairs_testable",
+             "observed_pairs_with_shared_prediction", "null_mean", "p_value"],
+        sorted_by="top-k cut-off, ascending")
+    top = read_csv(RES / "s17_link_prediction.csv")[:5]
+    ctx["link_prediction_top"] = table(
+        top, ["substance", "gene_symbol", "score_AA"],
+        sorted_by="Adamic-Adar score, descending")
+    ctx["link_prediction_note"] = (
+        "METHOD: a bipartite link-prediction model was fitted to the human "
+        "substance-protein matrix of specific targets only (21 substances x "
+        "26 proteins, 76 observed edges, 86% of cells empty). Group targets "
+        "were excluded because one GABA-A complex-group target expands into "
+        "16 subunits, which makes all 18 GABA-A-acting substances identical. "
+        "Candidate edges were scored by Adamic-Adar over length-3 paths. "
+        "VALIDATION: leave-one-out, AUC 0.839 for Adamic-Adar and 0.837 for "
+        "common neighbours, against 0.624 for a preferential-attachment "
+        "baseline that uses popularity alone and 0.500 for random. The model "
+        "therefore recovers held-out edges well. "
+        "QUESTION IT WAS BUILT TO ANSWER: if the 48 pairs share zero targets "
+        "only because ChEMBL has not recorded them yet, the model should "
+        "predict a latent shared target for those pairs. "
+        "RESULT: it does not. Of the 48 pairs, "
+        f"{lp[0]['pairs_testable']} are testable because both "
+        "substances must carry at least one specific target. Among those "
+        f"{lp[0]['pairs_testable']}, "
+        "the number of pairs given a shared prediction never exceeds what "
+        "the same count gives when each substance is handed randomly chosen "
+        "proteins instead ("
+        # 숫자를 글에 박아 두면 스크립트를 다시 돌렸을 때 본문과 표가
+        # 어긋난다. 실제로 어긋났다. 표와 같은 파일에서 읽는다.
+        + ", ".join(f"p = {r['p_value']} at the top {r['top_k']} cut-off"
+                    for r in lp)
+        + "). The apparent "
+        f"{lp[-1]['observed_pairs_with_shared_prediction']} of "
+        f"{lp[-1]['pairs_testable']} at the top {lp[-1]['top_k']} cut-off is "
+        "an artefact of there being only 26 proteins to choose from, which "
+        "the random comparison makes visible. "
+        "READING: database incompleteness does not explain the zero-shared-"
+        "target finding. This strengthens the separate-route reading rather "
+        "than weakening it. A prediction is a hypothesis, never a binding "
+        "record. Source files: experiment/results/s17_link_prediction.csv and "
+        "s17_latent_shared_targets.csv, produced by "
+        "experiment/build_link_prediction.py.")
+
+    # --- AOP 후보 뼈대 (experiment/build_aop_skeleton.py) ---
+    aop = read_csv(RES / "s18_aop_skeleton.csv")
+    ctx["aop_skeleton_table"] = table(
+        aop, ["step", "level", "event", "source_db", "n_records"])
+    ctx["aop_skeleton_note"] = (
+        "AOP-Wiki holds no adverse outcome pathway for opioid-induced "
+        "respiratory depression; all 598 AOPs were surveyed and KE 1425 "
+        "belongs to AOPs whose outcome is Analgesia. Rather than stop at that "
+        "absence, the table sets out a CANDIDATE skeleton assembled only from "
+        "evidence this project collected, with the record count and source "
+        "database for each step. KE-1, the cellular step, is empty: no "
+        "database queried here records a cellular event, and although there "
+        "are 509 protein-pathway edges there is no pathway-to-outcome edge, "
+        "so the molecular steps do not reach the individual-level outcome. "
+        "KE-2 rests on external literature only. State clearly that this is a "
+        "proposal and not an established AOP: entering it in AOP-Wiki would "
+        "require each key event relationship to be assessed for biological "
+        "plausibility and empirical support, which was not done. Source file: "
+        "experiment/results/s18_aop_skeleton.csv, produced by "
+        "experiment/build_aop_skeleton.py.")
+
     ctx["attempt_log"] = _log
     ctx["network_summary"] = (RES / "network_summary.md").read_text(encoding="utf-8")
     ctx["s10_summary"] = (RES / "s10_summary.md").read_text(encoding="utf-8")

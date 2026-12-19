@@ -1,5 +1,8 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-20",
+  "sections_generated_this_run": [
+    "1"
+  ],
   "model": "solar-pro4",
   "request_settings": {
     "temperature": 0.0,
@@ -8,16 +11,62 @@
   },
   "gateway_model_info": {
     "id": "solar-pro4",
-    "owned_by": "upstage",
-    "lifecycle": "current",
+    "owned_by": "system",
+    "lifecycle": null,
     "deprecated_at": null,
     "replacement": null,
-    "context_limit": 512000,
-    "max_output_tokens": 131072
+    "context_limit": null,
+    "max_output_tokens": null
   },
   "determinism_note": "temperature 0 이어도 이 게이트웨이는 같은 프롬프트에 다른 글을 돌려준다. 글자 단위 재현은 되지 않는다. 재현 대조는 수치와 필수 요소로 한다.",
   "temperature": 0.0,
   "sections": [
+    {
+      "section": "1",
+      "title": "Scope and target adverse outcome",
+      "chars": 2535,
+      "seconds": 4.3,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "prompt_tokens": 9251,
+        "completion_tokens": 611,
+        "total_tokens": 9862,
+        "prompt_tokens_details": {
+          "cached_tokens": 3360,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "section": "6",
+      "title": "Two independent checks of the zero-shared-target finding",
+      "chars": 3989,
+      "seconds": 5.4,
+      "model": "solar-pro4-260806",
+      "usage": {
+        "prompt_tokens": 7642,
+        "completion_tokens": 1034,
+        "total_tokens": 8676,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reason": "stop"
+    },
     {
       "section": "10",
       "title": "Attempts, mistakes and improvements",

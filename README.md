@@ -32,7 +32,7 @@ FENTANYL + MIDAZOLAM    공통 표적 0 · 공통 유해결과 3 · 공통 약�
 | 그 밖의 자료 | AOP-Wiki(조사만 수행, 호흡억제 AOP 없음) · PubChem(수업 제공 대조표의 CID·InChIKey) · PubMed(참고문헌 검증) |
 | 네트워크 | 노드 **860** · 간선 **4722** (물질 40 · 단백질 211 · 경로 255 · 변이 293 · 정신질환 28 · 약동학유전자 20 · 호흡유해결과 13) |
 | 근거표 | **8,836행** (관측 8,611 · 추론 225) |
-| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 15쪽 (Word 실측), 표 15 · 그림 8, Solar Pro 4 작성 |
+| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) — 영문 15쪽 (Word 실측), 표 18 · 그림 10, Solar Pro 4 작성 |
 
 > **상승작용이 증명된 것이 아닙니다.** 혼합 노출 실험은 하지 않았습니다. 공통 노드 수는 **상호작용 가능성의 지표**이며 가설입니다.
 
@@ -105,7 +105,7 @@ flowchart TB
 | 경로 | 제출 역할 | 내용 |
 |---|---|---|
 | [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원시 파일 18개(CSV 17 + 교차표 1), 매니페스트 18행, 물질 42개, 문헌 12편 |
-| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 9개, 결과표 18개, 그림 9장, 시도 기록 126항목 |
+| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 11개, 결과표 21개, 그림 11장, 시도 기록 134항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
 | [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` — 15쪽 (Word 실측) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
@@ -118,7 +118,7 @@ flowchart TB
 |---|---:|---|---|
 | DB 활용 다양성 | 20 | [`data/sources_manifest.csv`](data/sources_manifest.csv) | DB 7종. 각 행에 **어떤 질문에 답했는지**(`question_en`)와 레코드 수·해시 기록 |
 | DB 간 연결 | 20 | [`experiment/results/evidence_table.csv`](experiment/results/evidence_table.csv) | 1행 = 1주장, 22열. 단계별 손실은 [`mapping_audit.csv`](experiment/results/mapping_audit.csv) 9단계 |
-| 시각화 | 20 | [`experiment/figures/`](experiment/figures/) | matplotlib 9장(보고서 수록 8장). 전부 **재실행 시 바이트 동일** |
+| 시각화 | 20 | [`experiment/figures/`](experiment/figures/) | matplotlib 11장(보고서 수록 10장). 전부 **재실행 시 바이트 동일** |
 | 스킬 재현성 | 20 | [`skill/`](skill/), [`docs/reproduction_test.md`](docs/reproduction_test.md) | 깨끗한 클론에서 재실행해 대조한 기록. 보고서 문장은 사람이 고치지 않음 |
 | 추가 점수 | 20 | 보고서 §7·§8·§9 | 정신질환 338간선·28질환, 개인차 주석 234행·유전자 79개 |
 

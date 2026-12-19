@@ -5,11 +5,15 @@ DSWU Data Mining 2026 Final Project
 
 This report asked whether 42 CNS-active substances converge on respiratory depression through shared molecular targets. Counting shared target proteins misses pairs that reach the same adverse outcome by different routes: of 63 human pairs sharing a respiratory outcome, 48 share zero target proteins, and FENTANYL + MIDAZOLAM share 0 targets, 3 adverse outcomes, and 2 pharmacokinetic genes. A third route reaches the same outcome through individual genotype, where CODEINE and CYP2D6 at ClinPGx evidence level 1A show ultrarapid metabolisers convert codeine to morphine faster. These are hypotheses from shared nodes; no mixture experiment was performed.
 
+# GABA-A and mu-opioid convergence on respiratory depression: a target-first network of 42 CNS depressants
+
 ## 1. Scope and target adverse outcome
 
-The target adverse outcome is respiratory depression secondary to CNS depression, chosen because GABA-A positive allosteric modulation (20 substances) and mu-opioid receptor agonism (5 substances) converge on the same outcome. Of 320 unique INCB compounds, 251 are in ChEMBL; after structure and filter steps, 42 substances were selected. No AOP-Wiki AOP exists for opioid-induced respiratory depression (KE 1425 belongs to AOPs whose outcome is Analgesia); this absence is a finding, not a gap in the work.
+The target adverse outcome is respiratory depression secondary to CNS depression. It was chosen from the data because GABA-A positive allosteric modulation (20 substances) and mu-opioid receptor agonism (5 substances) converge on the same outcome, not from an AOP-Wiki ID. No AOP-Wiki AOP exists for opioid-induced respiratory depression; KE 1425 belongs to AOPs whose outcome is Analgesia. That absence is a finding, not a gap in the work.
 
-**Table 1. substance counts by drug class (42 selected substances).**
+The narrowing follows this order. 373 INCB table rows, of which 33 carry no usable structure, leave 320 unique compounds; 251 of those are in ChEMBL; the selection rule leaves 42. The 33 are excluded only at the first step.
+
+**Table 1. substance counts by drug class among the 42 selected substances.**
 
 | drug_class | n |
 |---|---|
@@ -21,11 +25,26 @@ The target adverse outcome is respiratory depression secondary to CNS depression
 | dissociative | 1 |
 | other | 1 |
 
-Source: `experiment/results/run_metadata.json` (target, counts); `data/sources_manifest.csv`.
+The two converging initiating events are GABA-A receptor positive allosteric modulation and mu-opioid receptor agonism.
+
+**Table 2. candidate AOP skeleton assembled from this project's collected evidence.**
+
+| step | level | event | source_db | n_records |
+|---|---|---|---|---|
+| MIE-1 | molecular | GABA-A receptor positive allosteric modulation | ChEMBL | 814 |
+| MIE-2 | molecular | Mu-opioid receptor agonism | ChEMBL | 389 |
+| KE-1 | cellular | Reduced neuronal excitability in respiratory centres |  | 0 |
+| KE-2 | organ | Depressed central respiratory drive | PubMed | 2 |
+| AO | individual | Respiratory depression | CTD | 53 |
+| MODULATOR | individual | CYP2D6 ultrarapid metaboliser genotype (codeine to morphine) | ClinPGx | 1 |
+
+This table is a candidate skeleton and a proposal, not an AOP this project established. KE-1, the cellular step, is empty: no database queried here records a cellular event, and although there are 509 protein-pathway edges there is no pathway-to-outcome edge, so the molecular steps do not reach the individual-level outcome. KE-2 rests on external literature only. Entering this skeleton in AOP-Wiki would require each key event relationship to be assessed for biological plausibility and empirical support, which was not done. Source file: `experiment/results/s18_aop_skeleton.csv`, produced by `experiment/build_aop_skeleton.py`.
+
+**Figure 1.** candidate AOP skeleton diagram. Source path: `experiment/figures/fig11_aop_skeleton.png`.
 
 ## 2. Databases used
 
-**Table 2. databases used, the question each answered, records extracted, output file, and access date.**
+**Table 3. databases used, the question each answered, records extracted, output file, and access date.**
 
 | db_key | question_en | record_count | output_file | accessed |
 |---|---|---|---|---|
@@ -52,7 +71,7 @@ ChEMBL could not support the pharmacokinetic layer because it records what a sub
 
 The dataset is a substance node with four separate branches, each recorded by a different database. No edge joins a pathway to an adverse outcome, so the pathway branch does not reach the outcome.
 
-**Table 3. every kind of link in the dataset.**
+**Table 4. every kind of link in the dataset.**
 
 | from_type | to_type | n_edges | source_db | join_key | example_relations |
 |---|---|---|---|---|---|
@@ -63,7 +82,7 @@ The dataset is a substance node with four separate branches, each recorded by a 
 | substance | pk_gene | 139 | CTD + ClinPGx | CAS / name -> gene symbol | Metabolism/PK; affects^binding/affects^metabolic processing; affects^chemical synthesis/affects^metabolic processing |
 | substance | adverse_outcome | 53 | CTD | CAS -> MeSH ChemicalID -> MeSH disease | marker_or_mechanism |
 
-**Table 4. mapping audit, each stage and what was lost.**
+**Table 5. mapping audit, each stage and what was lost.**
 
 | stage_en | from_en | to_en | join_key_en | unit_en | n_in | n_out | n_lost | reason_en |
 |---|---|---|---|---|---|---|---|---|
@@ -77,14 +96,14 @@ The dataset is a substance node with four separate branches, each recorded by a 
 | 8. CTD disease to adverse outcome | CTD disease association rows | marker/mechanism rows | DirectEvidence | disease association rows | 3506 | 2778 | 728 | DirectEvidence = therapeutic. Keeping these would invert the direction of the claim. |
 | 9. Normalise species names | species name per database | one spelling | lowercase + strip parentheses | evidence rows | 8836 | 8836 | 0 | None lost. 'human' and 'Homo sapiens (Human)' were the same species split in two. |
 
-**Figure 1.** link map of the four branches and the missing pathway-to-outcome link.** `experiment/figures/fig6_link_map.png` (source: `experiment/figures/fig6_link_map.png`).
+**Figure 2.** link map of the four branches and the missing pathway-to-outcome link.** `experiment/figures/fig6_link_map.png` (source: `experiment/figures/fig6_link_map.png`).
 
 The filters in `configs/project.local.yaml` and `experiment/results/run_metadata.json` are: pChEMBL >= 6.0 and assay types B or F, which keep only records with a numeric potency value and exclude mass-screen hits; the UniProt mapping test, which keeps only ChEMBL targets that resolve to a protein accession; and CTD DirectEvidence == marker/mechanism, which excludes therapeutic rows that would invert the claim direction. Human records are the primary species; rat, mouse, and guinea pig are kept separately and never merged into the human layer. The bipartite substance–protein layout in `experiment/figures/fig1_target_network.png` shows the protein layer that the link map abstracts.
 ## 4. Network and candidate combinations
 
 The network has 860 nodes and 4,722 edges. Nodes break down as 40 substance, 211 protein, 255 pathway, 20 pk_gene, 28 psychiatric_outcome, 293 variant, and 13 adverse_outcome. Among human substance pairs, 589 share at least one node, 55 share at least one specific target gene, 439 cross a drug-class boundary, and 8 cross-class pairs also share a specific target.
 
-**Table 5. first 5 of 589 human substance pairs, ranked by shared adverse outcomes, then shared PK genes, then shared specific target genes. This is a sample, not the full set.**
+**Table 6. first 5 of 589 human substance pairs, ranked by shared adverse outcomes, then shared PK genes, then shared specific target genes. This is a sample, not the full set.**
 
 | substance_a | substance_b | class_a | class_b | shared_adverse_outcomes | shared_pk | shared_genes_specific | shared_genes_group |
 |---|---|---|---|---|---|---|---|
@@ -96,13 +115,13 @@ The network has 860 nodes and 4,722 edges. Nodes break down as 40 substance, 211
 
 Source: `experiment/results/pair_scores.csv`.
 
-**Figure 2.** fig1_target_network.png.** Bipartite diagram: 29 substances (left, grouped and coloured by drug class) and 24 proteins (right, ordered by number of drug classes touching them, count in brackets). Cream squares are proteins touched by 2 or more classes (15); white squares by one. Edges to a cross-class protein use the substance's class colour; within-class edges are pale grey. CYP3A4 and CYP2C19 each touch 4 classes and sit at the top; they are metabolising enzymes counted in the pharmacokinetic layer, not as shared target proteins. Source: `experiment/figures/fig1_target_network.png`.
+**Figure 3.** fig1_target_network.png.** Bipartite diagram: 29 substances (left, grouped and coloured by drug class) and 24 proteins (right, ordered by number of drug classes touching them, count in brackets). Cream squares are proteins touched by 2 or more classes (15); white squares by one. Edges to a cross-class protein use the substance's class colour; within-class edges are pale grey. CYP3A4 and CYP2C19 each touch 4 classes and sit at the top; they are metabolising enzymes counted in the pharmacokinetic layer, not as shared target proteins. Source: `experiment/figures/fig1_target_network.png`.
 
-**Figure 3.** fig2_pair_heatmap.png.** Substance × substance heatmap of shared target genes among the 20 substances that have any. Not substance × protein. Source: `experiment/figures/fig2_pair_heatmap.png`.
+**Figure 4.** fig2_pair_heatmap.png.** Substance × substance heatmap of shared target genes among the 20 substances that have any. Not substance × protein. Source: `experiment/figures/fig2_pair_heatmap.png`.
 
 The key finding is that counting shared target proteins misses pairs that reach the same adverse outcome by different routes. Of the 63 human substance pairs that share at least one respiratory adverse outcome in CTD, 48 (76%) share zero target proteins, at either the specific or the group level, under this analysis's filters (human records, pChEMBL ≥ 6.0, assay type B or F). Ranking pairs by shared targets alone places them last. They become visible only when outcome convergence and shared pharmacokinetic genes are counted as separate layers. The example pair is FENTANYL + MIDAZOLAM, with shared target genes 0, shared adverse outcomes 3, and shared PK genes 2.
 
-**Table 6. first 5 of 48 pairs with zero shared targets, ordered by shared adverse outcomes, descending. This is a sample, not the full set.**
+**Table 7. first 5 of 48 pairs with zero shared targets, ordered by shared adverse outcomes, descending. This is a sample, not the full set.**
 
 | substance_a | substance_b | class_a | class_b | shared_adverse_outcomes | shared_pk |
 |---|---|---|---|---|---|
@@ -116,7 +135,7 @@ Source: `experiment/results/pair_scores.csv`.
 
 **Robustness**
 
-**Table 7. sensitivity of the zero-target pair count to MeSH category breadth. Source: `experiment/results/s11_sensitivity.csv`.**
+**Table 8. sensitivity of the zero-target pair count to MeSH category breadth. Source: `experiment/results/s11_sensitivity.csv`.**
 
 | condition | pairs_zero_target | of_which_cross_class | conclusion_holds |
 |---|---|---|---|
@@ -136,7 +155,7 @@ This analysis does not establish the following. It did not compare absolute risk
 
 This section reverses the direction: it starts from the respiratory adverse outcome recorded in CTD and works back to the proteins those substances bind.
 
-**Table 8. First 5 of 19 proteins reached outcome-first, ordered by number of converging substances, descending.**
+**Table 9. First 5 of 19 proteins reached outcome-first, ordered by number of converging substances, descending.**
 
 | gene_symbol | n_converging_substances | n_drug_classes | drug_classes |
 |---|---|---|---|
@@ -150,28 +169,57 @@ Among the 13 substances CTD records for a respiratory outcome, every human speci
 
 Limit: This reverses links already collected from the 42-substance set. CTD was not re-queried by disease, so substances outside that set cannot appear.
 
-**Figure 4.** Two panels from experiment/figures/fig7_two_directions.png. LEFT: outcome-first search, one horizontal bar per protein, bar length = how many of the 13 substances CTD records for a respiratory outcome bind it, bars coloured by drug class; every bar is a single colour. RIGHT: one bar per selected substance, length = edges carrying a numeric activity value on a symlog scale, coloured by data status; substance labels are coloured by status too; '1*' means records exist but none carry a numeric value above the cut, 'ID?' means identity unresolved, and neither means the substance is inactive.
+**Figure 5.** Two panels from experiment/figures/fig7_two_directions.png. LEFT: outcome-first search, one horizontal bar per protein, bar length = how many of the 13 substances CTD records for a respiratory outcome bind it, bars coloured by drug class; every bar is a single colour. RIGHT: one bar per selected substance, length = edges carrying a numeric activity value on a symlog scale, coloured by data status; substance labels are coloured by status too; '1*' means records exist but none carry a numeric value above the cut, 'ID?' means identity unresolved, and neither means the substance is inactive.
 
-## 6. An independent check in a protein association network
+## 6. Two independent checks of the zero-shared-target finding
 
-If proteins that are not shared still associate, the two initiating events would not be separate. STRING v12.5 (Homo sapiens, 9606, full network, combined score ≥ 0.700, no added nodes) tests this on the 18 proteins that resolved.
+Forty-eight human pairs share an adverse outcome and zero target proteins. Two objections can be tested: the non-shared proteins may still be functionally linked, and the targets may simply not be recorded yet.
 
-**Table 9. STRING associations among the 18 resolved proteins.**
+**First check, STRING.** STRING v12.5 (Homo sapiens, 9606, full network, combined score ≥ 0.700, no added nodes) was queried for the 18 proteins that resolved.
+
+**Table 10. STRING associations among the 18 resolved proteins, by whether the edge crosses a drug class.**
 
 | edges_cross_drug_class | strongest_support | n_edges | n_also_in_physical_subnetwork |
 |---|---|---|---|
 | no | experimental_or_curated | 29 | 29 |
 | yes | text_mining_only | 4 | 0 |
 
-Settings, result, and reading follow `experiment/results/string_note`. Of 33 associations, 28 are between benzodiazepine targets and 1 is between opioid targets. The four cross-class edges are text-mining co-mentions only, with no experimental or curated support, and none survives in the physical subnetwork. No edge links a GABA-A subunit to an opioid receptor at this threshold. Text mining records that two names appear together in papers; drugs of abuse are studied together, so a co-mention edge is expected and is not mechanistic evidence. STRING therefore supports, by an independent route, the reading that the two initiating events are separate. An absent edge at 0.700 means no high-confidence association is recorded, not that the proteins are unrelated. A STRING edge is an association, not binding. OPRK1 could not be resolved to a STRING identifier and is absent from this network by search, not by biology (tried: OPRK1;P41145;ENSP00000265572;KOR;OPRK).
+Twenty-eight edges stay inside the benzodiazepine class and one stays inside the opioid class. Four edges cross a drug class, and all four are carried by the text-mining channel alone, with no experimental or curated-database support; none survives in the physical subnetwork. A text-mining edge records that two names appear together in papers; drugs of abuse are studied together, so a co-mention edge between them is expected and is not mechanistic evidence. No edge links a GABA-A subunit to an opioid receptor at this threshold. OPRK1 could not be resolved to a STRING identifier (tried OPRK1;P41145;ENSP00000265572;KOR;OPRK) and is absent from this network by search, not by biology. An absent edge at 0.700 means no high-confidence association is recorded, not that the proteins are unrelated; a STRING edge is an association, not binding.
 
-**Figure 5.** STRING v12.5 association network of the 18 resolved proteins, coloured by drug class, with solid lines for experimental or curated support and dashed lines for text-mining co-mention alone; every red cross-class line is dashed, and OPRK1 sits outside the ring with a dashed outline because it could not be resolved. Source: `experiment/figures/fig8_string_network.png`.
+**Figure 6.** STRING network of the 18 resolved proteins, coloured by drug class, with solid lines for experimental or curated support and dashed lines for text-mining co-mention alone; every red cross-class line is dashed, and OPRK1 is drawn outside the ring with a dashed outline. Source: `experiment/figures/fig8_string_network.png`.
 
+**Second check, link prediction.** A bipartite link-prediction model was fitted to the human substance–protein matrix of specific targets only (21 substances × 26 proteins, 76 observed edges, 86% of cells empty). Group targets were excluded because one GABA-A complex-group target expands into 16 subunits, which makes all 18 GABA-A-acting substances identical. Validation by leave-one-out gave AUC 0.839 for Adamic-Adar and 0.837 for common neighbours, against 0.624 for a preferential-attachment baseline that uses popularity alone and 0.500 for random.
+
+**Table 11. Link-prediction test of whether database incompleteness explains the zero-shared-target finding. Rows ordered by top-k cut-off, ascending.**
+
+| top_k | pairs_testable | observed_pairs_with_shared_prediction | null_mean | p_value |
+|---|---|---|---|---|
+| 3 | 14 | 4 | 4.3 | 0.677 |
+| 5 | 14 | 11 | 9.3 | 0.269 |
+| 10 | 14 | 14 | 14.0 | 0.965 |
+
+Only 14 of the 48 pairs are testable, because both substances must carry at least one specific target. The observed overlap never exceeds the random expectation (p = 0.677 at top 3, p = 0.269 at top 5, p = 0.965 at top 10). The apparent 14 of 14 at the top 10 cut-off is an artefact of there being only 26 proteins to choose from, which the random comparison makes visible. Database incompleteness therefore does not explain the zero-shared-target finding. A prediction is a hypothesis, never a binding record.
+
+**Table 12. Highest-scoring candidate edges, by Adamic-Adar score, descending.**
+
+| substance | gene_symbol | score_AA |
+|---|---|---|
+| ZOLPIDEM | GABRA5 | 12.031 |
+| TRIAZOLAM | GABRB2 | 11.164 |
+| ALPRAZOLAM | GABRB3 | 11.164 |
+| FLUNITRAZEPAM | GABRB1 | 6.252 |
+| PEMOLINE | SLC6A2 | 5.960 |
+
+These are predictions, not records.
+
+**Figure 7.** Link-prediction results for the 14 testable pairs, showing observed shared predictions against the random null at each top-k cut-off. Source: `experiment/figures/fig10_link_prediction.png`.
+
+Both checks return a negative result, and two negatives from independent methods support the separate-route reading.
 ## 7. Psychiatric association
 
 Psychiatric outcomes and pharmacogenomic variants are node types in the same network, joined by the same evidence-table rules as every other edge. The network contains 28 psychiatric outcome nodes and 293 variant nodes. These counts enter the shared-node count: 474 human pairs share at least one psychiatric outcome and 36 share at least one variant allele. These counts are kept in their own columns and are never added to the respiratory-outcome count; a shared psychiatric annotation is a different claim from a shared respiratory outcome. Adding these two node types raised the number of human pairs sharing any node from 351 to 589.
 
-**Table 10. psychiatric outcomes by number of substances CTD records them for (first 5 of 28, ordered by distinct substances descending).**
+**Table 13. psychiatric outcomes by number of substances CTD records them for (first 5 of 28, ordered by distinct substances descending).**
 
 | psychiatric_outcome | n_substances | n_drug_classes | n_association_rows |
 |---|---|---|---|
@@ -183,13 +231,13 @@ Psychiatric outcomes and pharmacogenomic variants are node types in the same net
 
 CTD association rows total 338 across 28 outcomes and 33 substances. 117 rows with DirectEvidence = therapeutic were excluded because a therapeutic relation is not an adverse outcome; keeping them would invert the direction of the claim. A CTD association count reflects how much a substance has been studied, not patient incidence or risk.
 
-**Figure 6.** Substance × disease presence matrix for the 14 most frequent psychiatric or cognitive outcomes; filled cells are coloured by the substance's drug class, empty cells are pale grey, and therapeutic rows were excluded. Source: experiment/figures/fig4_psychiatric.png.
+**Figure 8.** Substance × disease presence matrix for the 14 most frequent psychiatric or cognitive outcomes; filled cells are coloured by the substance's drug class, empty cells are pale grey, and therapeutic rows were excluded. Source: experiment/figures/fig4_psychiatric.png.
 
 ## 8. A second source for the psychiatric signal
 
 ClinicalTrials.gov answers a different question than CTD. CTD records chemical–disease associations from papers; the registry lists conditions that sponsors chose to study. A condition in a registered study is NOT evidence that the substance causes it: the drug may be the treatment under test, or the study may simply enrol that population.
 
-**Table 11. First 5 of 17 substances whose CTD psychiatric terms are also listed by a registered study, ordered by corroborated CTD terms descending.**
+**Table 14. First 5 of 17 substances whose CTD psychiatric terms are also listed by a registered study, ordered by corroborated CTD terms descending.**
 
 | input_name | ctd_psychiatric_terms | registry_psychiatric_conditions | ctd_terms_corroborated_by_a_study | example_corroborated_term |
 |---|---|---|---|---|
@@ -199,7 +247,7 @@ ClinicalTrials.gov answers a different question than CTD. CTD records chemical�
 | AMFETAMINE | 12 | 30 | 7 | schizophrenia |
 | DEXAMFETAMINE | 12 | 26 | 7 | bipolar disorder |
 
-**Table 12. Registry retrieval caveats.**
+**Table 15. Registry retrieval caveats.**
 
 | statement | value | reading |
 |---|---|---|
@@ -209,11 +257,11 @@ ClinicalTrials.gov answers a different question than CTD. CTD records chemical�
 | Completed studies | 3694 | Completed is a status field. |
 | Completed studies with no posted results | 2499 of 3694 (68%) | Completion and posted results are separate fields. A completed study with no posted results supports no statement about an effect, in either direction. |
 
-**Figure 7.** Paired bars per substance: blue = distinct CTD psychiatric terms (adverse direction); gold = distinct psychiatric conditions listed by registered studies. The red label gives CTD terms a registered study also lists. The two bars answer different questions and are not two measurements of one quantity. Source: `experiment/figures/fig9_two_sources.png`.
+**Figure 9.** Paired bars per substance: blue = distinct CTD psychiatric terms (adverse direction); gold = distinct psychiatric conditions listed by registered studies. The red label gives CTD terms a registered study also lists. The two bars answer different questions and are not two measurements of one quantity. Source: `experiment/figures/fig9_two_sources.png`.
 
 ## 9. Inter-individual variability
 
-**Table 13. Pharmacogenomic annotations from ClinPGx, strongest evidence level first (sample of 5 of 117 unique drug-gene associations).**
+**Table 16. Pharmacogenomic annotations from ClinPGx, strongest evidence level first (sample of 5 of 117 unique drug-gene associations).**
 
 | input_name | gene_symbol | best_level_of_evidence | n_annotation_rows | annotation_types |
 |---|---|---|---|---|
@@ -229,11 +277,11 @@ The strongest annotation is CODEINE and CYP2D6 at evidence level 1A (Toxicity). 
 
 Most annotations are level 3 or 4. A low-level annotation is a ClinPGx record, not a clinical conclusion; the table counts rows, but the association count is what describes evidence. What ClinPGx recorded is the annotation; that a given person reaches a different outcome is interpretation.
 
-**Figure 8.** Genes with ClinPGx annotations shown as stacked bars by evidence level, sorted so that genes with high-level (1A/2A) annotations appear first. Source: `experiment/figures/fig5_pharmacogenomics.png`.
+**Figure 10.** Genes with ClinPGx annotations shown as stacked bars by evidence level, sorted so that genes with high-level (1A/2A) annotations appear first. Source: `experiment/figures/fig5_pharmacogenomics.png`.
 
 ## 10. Attempts, mistakes and improvements
 
-**Table 14. Eight instructive attempts, mistakes, and improvements (source: `experiment/attempt_log.md`).**
+**Table 17. Eight instructive attempts, mistakes, and improvements (source: `experiment/attempt_log.md`).**
 
 | What was tried | What happened | What it taught | What changed |
 |---|---|---|---|
@@ -263,7 +311,7 @@ The most instructive pattern is that several wrong results came from assuming a 
 - Binding-only measurements are not evidence of inhibition; they are recorded as binding (`evidence_table.csv`).
 - Mixture toxicity was never measured in this project; shared adverse outcomes are co-annotation in CTD, not evidence of synergy (`run_metadata.json`).
 
-**Table 15. data coverage status for selected substances.**
+**Table 18. data coverage status for selected substances.**
 
 | substance | data_status | quantitative_edges | qualitative_edges |
 |---|---|---|---|

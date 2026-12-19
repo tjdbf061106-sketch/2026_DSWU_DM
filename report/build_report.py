@@ -125,11 +125,12 @@ FIGURE_PLACEMENT = {
 # 이었다. evidence 목록에서 추론하면 9장의 literature_table 처럼
 # 인용 맥락으로만 쓰는 키를 오탐한다. 그래서 손으로 선언한다.
 REQUIRED_TABLES = {
+    "1": ["chemicals_summary", "aop_skeleton_table"],
     "2": ["databases_table"],
     "3": ["relation_types_table", "mapping_audit_table"],
     "4": ["top_pairs_table", "cross_class_table", "sensitivity_table"],
     "5": ["endpoint_first_table"],
-    "6": ["string_table"],
+    "6": ["string_table", "link_prediction_table", "link_prediction_top"],
     "7": ["psychiatric_table"],
     "8": ["psychiatric_sources_table", "registry_caveat_table"],
     "9": ["pgx_table"],
@@ -159,14 +160,36 @@ SECTIONS = [
      "itself. Put the authorship line and the date on their own lines "
      "under it, then the abstract. Do not label them 'Title:'."),
 
-    ("1", "Scope and target adverse outcome", 0.5,
-     ["metadata", "chemicals_summary"],
+    # AOP 부재를 적고 끝내면 "없더라" 로 끝난다. 교수자 파이프라인의
+    # 중심 개념이 AOP 이므로, 모은 근거로 후보 뼈대를 제시하고 비어 있는
+    # 칸을 드러내는 데까지 간다. 빈 칸이 이 분석의 한계를 가장 정직하게
+    # 보여 준다.
+    ("1", "Scope and target adverse outcome", 1.0,
+     ["metadata", "chemicals_summary", "aop_skeleton_table",
+      "aop_skeleton_note", "figures"],
      "State the target adverse outcome and why it was chosen from the data "
      "rather than from an AOP-Wiki ID. Name the two converging initiating "
-     "events and how many substances each covers. State the substance count "
-     "and how it was narrowed. Mention that no AOP-Wiki AOP exists for this "
+     "events and how many substances each covers. Reproduce EVIDENCE: "
+     "chemicals_summary, including its table of substance counts by drug "
+     "class. "
+     # 373 -> 320 단계에서 빠진 33 을 '320 에서 뺐다' 고 쓴 적이 있다.
+     # 숫자는 맞지만 단계가 틀렸다. 사슬을 순서대로 주고 그대로 쓰게 한다.
+     "When you give the narrowing, follow this order exactly and do not "
+     "rearrange it: 373 INCB table rows, of which 33 carry no usable "
+     "structure, leave 320 unique compounds; 251 of those are in ChEMBL; the "
+     "selection rule leaves 42. Do not attach the 33 to any step other than "
+     "the first. "
+     "Mention that no AOP-Wiki AOP exists for this "
      "outcome (see metadata.known_gaps) and that this is a finding, not a gap "
-     "in the work."),
+     "in the work. "
+     "Then reproduce EVIDENCE: aop_skeleton_table and follow EVIDENCE: "
+     "aop_skeleton_note in at most four sentences. Call it a candidate "
+     "skeleton and a proposal every time you name it; never call it an AOP "
+     "this project established. Name the empty step and say what is missing "
+     "there. "
+     "Include exactly one figure here, as its own bold caption line naming "
+     "its source path: fig11_aop_skeleton.png. Write it as a caption line, "
+     "never as a markdown image."),
 
     ("2", "Databases used", 1,
      ["databases_table", "metadata"],
@@ -250,20 +273,49 @@ SECTIONS = [
     # 한 절에 생각 둘을 넣으면 Solar 가 뒤의 것을 통째로 빠뜨린다. 두 번
     # 겪었다. 프롬프트를 강하게 쓰는 것으로는 고쳐지지 않았다.
     # 한 절 = 한 생각 = 한 그림으로 둔다.
-    ("6", "An independent check in a protein association network", 0.8,
-     ["string_table", "string_note", "string_unresolved", "figures"],
-     "This section asks one question of one database, STRING, used nowhere "
-     "else in this report. Open with why it is asked: proteins that are not "
-     "shared may still be functionally linked, and if they were, the two "
-     "initiating events would not be separate. Reproduce the STRING table "
-     "exactly, every row. Then use string_note for the settings, the result, "
-     "how to read it and what is not claimed. The distinction between a "
-     "text-mining edge and an experimental or curated one is the point of "
-     "this section, so state it plainly and do not soften it. Name the "
-     "unresolved protein from string_unresolved and say its absence is a "
-     "property of the search, not of biology. Finish with exactly one figure, "
-     "a bold caption line beginning '**Figure.**' naming the source path "
-     "experiment/figures/fig8_string_network.png. Keep this under one page."),
+    # STRING 과 링크 예측은 같은 주장을 서로 다른 방법으로 검사한다.
+    # STRING: 공유되지 않는 단백질들이 그래도 연관되는가 -> 아니다.
+    # 링크 예측: 표적이 그저 기록되지 않았을 뿐인가 -> 아니다.
+    # 둘 다 음성이고, 두 음성이 같은 결론을 받친다. 한 절에 둔다.
+    ("6", "Two independent checks of the zero-shared-target finding", 1.8,
+     ["string_table", "string_note", "string_unresolved",
+      "link_prediction_table", "link_prediction_top", "link_prediction_note",
+      "figures"],
+     "Section 4 found that 48 human pairs share an adverse outcome and zero "
+     "target proteins. Two objections to that finding can be tested, and this "
+     "section tests both. Open by naming them in two sentences: proteins that "
+     "are not shared may still be functionally linked, and the targets may "
+     "simply not be recorded yet. "
+     "FIRST CHECK, STRING. Reproduce the STRING table exactly, every row. "
+     "Then use string_note for the settings, the result, how to read it and "
+     "what is not claimed. The distinction between a text-mining edge and an "
+     "experimental or curated one is the point, so state it plainly and do "
+     "not soften it. Name the unresolved protein from string_unresolved and "
+     "say its absence is a property of the search, not of biology. Then one "
+     "figure, a bold caption line beginning '**Figure.**' naming the source "
+     "path experiment/figures/fig8_string_network.png. "
+     "SECOND CHECK, link prediction. Under its own short sub-heading, follow "
+     "EVIDENCE: link_prediction_note. Give the method and the matrix size in "
+     "one sentence, say why group targets were excluded in one sentence, and "
+     "report the validation AUCs against the popularity baseline and random. "
+     "MANDATORY, and never omitted however long this instruction runs: "
+     "reproduce EVIDENCE: link_prediction_table in full, with the p-values, "
+     "and say in at most three sentences that the observed overlap does not "
+     "exceed the random expectation, that the apparent complete overlap at "
+     "the top 10 cut-off is an artefact of a 26-protein pool, and that "
+     "database incompleteness therefore does not explain the zero-shared-"
+     "target finding. Give EVIDENCE: link_prediction_top as the highest "
+     "scoring candidate edges and label them predictions, never records. "
+     "State that only 14 of the 48 pairs are testable and why. Then one "
+     "figure, a bold caption line beginning '**Figure.**' naming the source "
+     "path experiment/figures/fig10_link_prediction.png. "
+     "CLOSE in one sentence: both checks return a negative result, and two "
+     "negatives from independent methods support the separate-route reading. "
+     # 'experiment/results/string_note' 를 's15_string.csv' 로 바꿔 쓴 적이
+     # 있다. 옆 번호 파일이 보이면 모델이 번호를 맞춰 지어낸다.
+     "Name a file path only if that exact path appears in the EVIDENCE given "
+     "to you. Never adjust a file name to match a neighbouring one and never "
+     "invent a path."),
 
     ("7", "Psychiatric association", 0.8,
      ["psychiatric_table", "s10_summary", "integration_note", "figures"],
