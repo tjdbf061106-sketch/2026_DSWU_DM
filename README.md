@@ -105,7 +105,7 @@ flowchart TB
 | 경로 | 제출 역할 | 내용 |
 |---|---|---|
 | [`data/`](data/README.md) | DB에서 추출한 자료와 출처 기록 | 원시 파일 18개(CSV 17 + 교차표 1), 매니페스트 18행, 물질 42개, 문헌 12편 |
-| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 9개, 결과표 18개, 그림 9장, 시도 기록 114항목 |
+| [`experiment/`](experiment/README.md) | 연결·네트워크 분석과 시행착오 | 분석 코드 9개, 결과표 18개, 그림 9장, 시도 기록 118항목 |
 | [`skill/`](skill/SKILL.md) | Solar Pro 4가 읽는 지침·규칙·점검 코드 | 지침 3개, 근거 지도, 자동 점검 2개 |
 | [`report/`](report/README.md) | 최종 영문 보고서 | `final_report.docx` — 15쪽 (Word 실측) + 생성 코드·기록 |
 | [`docs/`](docs/project_requirements.md) | 요구사항, 판단 근거, 규격, 재현 시험 | 9개 문서 |
@@ -149,6 +149,57 @@ flowchart TB
 | `fig8_string_network.png` | **STRING 연관 네트워크.** 계열 안은 빽빽하고 사이는 비었다. 계열을 가로지르는 선은 전부 점선(text mining 단독) |
 | `fig9_two_sources.png` | **CTD vs 등록부.** 같은 정신질환을 서로 다른 질문으로 기록하는 두 자료를 나란히 |
 | `fig7_two_directions.png` | **왼쪽**: 유해 결과에서 거슬러 올라간 결과 — 단백질 19개가 전부 한 계열에만 닿는다. **오른쪽**: 정량 자료가 비어 있는 곳과 그 이유(`1*`·`ID?`) |
+
+---
+
+## 보고서를 다시 만들려는 분께 — 모델과 설정
+
+**추측하지 마세요. 명시해 두었습니다.** 값은 한 파일에만 있고
+`report/build_report.py` 가 그 파일을 읽습니다.
+
+**[`configs/model_settings.json`](configs/model_settings.json)**
+
+| 항목 | 값 |
+|---|---|
+| 모델 | **`solar-pro4`** |
+| `reasoning_effort` | **`minimal`** (측정해서 정함 — 아래) |
+| `max_tokens` | **8192** |
+| `temperature` | **0.0** |
+
+게이트웨이가 보고하는 `solar-pro4` 의 한계는 context **512,000** ·
+최대 출력 **131,072** 입니다. 이 값도 생성할 때마다 받아서
+`report/generation_run.json` 의 `gateway_model_info` 에 기록합니다.
+
+> **추론 토큰은 `max_tokens` 예산에서 빠집니다.** 수준만 올리고 예산을
+> 그대로 두면 본문이 **0자**로 돌아옵니다. 이 저장소는 수준을 올리면
+> 예산을 자동으로 올립니다.
+>
+> ```bash
+> SOLAR_REASONING_EFFORT=max python report/build_report.py
+> #   -> max_tokens 8192 -> 32768 자동 상향
+> ```
+
+`minimal` 로 정한 근거는 추측이 아니라 측정입니다. 가장 긴 프롬프트
+(4장, 22,651자)로 수준별 4회씩 돌려 필수 요소 충족률을 셌습니다.
+
+| 설정 | 필수 요소 충족 | 시간 | 본문 |
+|---|---|---|---|
+| `minimal` · 4096 | **3/4** | 5~8초 | 5,491~6,043자 |
+| `low`·`high`·`max` · 4096 | **0/4** | 15~17초 | **0자** |
+| `high` · 16384 | 2/4 | 32~40초 | 0~5,410자 |
+| `max` · 32768 | 통과 | 29초 | 4,638자 |
+
+### 문장이 같은지로 재현을 판단하지 마세요
+
+**이 게이트웨이는 `temperature=0` 에서도 결정적이지 않습니다.** 같은
+프롬프트를 두 번 보내면 다른 글이 옵니다(5,447자 vs 5,629자, 82자째부터
+분기). **보고서 구성으로 대조하세요** — 절 13개, 표 15개, 그림 8개,
+필수 내용 5가지, 핵심 수치. 점검 코드가 그 기준을 자동으로 봅니다.
+
+근거표·네트워크·그림은 **코드가** 만들므로 바이트 단위로 동일하게
+재현됩니다. 모델이 쓰는 것은 보고서 문장뿐입니다.
+
+측정 과정과 수치는 [`docs/reproduction_test.md`](docs/reproduction_test.md) 10차.
 
 ---
 

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import pathlib
 import sys
 import re
@@ -22,34 +23,42 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from report.build_context import build as build_context      # noqa: E402
-from scripts.solar_client import complete, model_info, MODEL  # noqa: E402
+from scripts.solar_client import complete, model_info  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "report"
 SECTIONS_DIR = OUT / "sections"
-TEMPERATURE = 0.0
+# ---------------------------------------------------------------------------
+# 모델 호출 설정. 값은 configs/model_settings.json 한 곳에서만 온다.
+#
+# 여기에 숫자를 적어 두면 설정 파일과 어긋날 수 있고, 어긋나면 어느
+# 설정으로 만든 보고서인지 아무도 모르게 된다. 그래서 읽어서 쓴다.
+#
+# 재현하는 분께: 설정을 바꾸려면 configs/model_settings.json 을 고치거나
+# 환경변수 SOLAR_MODEL · SOLAR_REASONING_EFFORT 를 주세요. 실제로 쓴 값은
+# report/generation_run.json 에 그대로 기록됩니다.
+# ---------------------------------------------------------------------------
+_MS = json.loads((ROOT / "configs" / "model_settings.json")
+                 .read_text(encoding="utf-8"))
 
-# 모델 호출 설정은 여기 한 곳에서만 정하고 생성 기록에 그대로 남긴다.
-# 교수자가 지적한 대로, 설정을 적어 두지 않으면 게이트웨이 기본값이
-# 바뀔 때 같은 코드가 다른 보고서를 만든다.
-#
-# reasoning_effort 를 'minimal' 로 둔 이유 — 4장(가장 긴 프롬프트,
-# 22,651자)으로 직접 재서 정했다.
-#
-#   설정                    필수 요소 전부 충족   비고
-#   추론 없음 / 4096          3/4 · 5~8초        현재 설정
-#   low|high|max / 4096       0/4 · 본문 0자     예산을 전부 추론이 씀
-#   high / 16384              2/4 · 32~40초      한 번은 finish=stop 인데 본문 0자
-#   max / 32768               통과했으나 추론량이 8,640~16,384 로 매번 다름
-#
-# 추론을 켜면 느려지고 변동이 커지며 빈 응답 위험이 생긴다. 이 과제의
-# 생성은 '주어진 표와 수치를 지시대로 배치하는 일'이라 추론의 이득이
-# 없었다. 그래서 끄되, 끈 상태를 **명시해서** 보낸다.
-REASONING_EFFORT = "minimal"
+MODEL = os.environ.get("SOLAR_MODEL", "").strip() or _MS["model"]
+TEMPERATURE = float(os.environ.get("SOLAR_TEMPERATURE", "") or _MS["temperature"])
+REASONING_EFFORT = (os.environ.get("SOLAR_REASONING_EFFORT", "").strip()
+                    or _MS["reasoning_effort"])
+if REASONING_EFFORT.lower() in ("none", "off", "null"):
+    REASONING_EFFORT = None
 
-# reasoning 토큰은 이 예산에서 빠진다. minimal 이면 0 이므로 전부 본문에
-# 쓴다. 가장 긴 절이 6,043자(약 2,400토큰)였으므로 4096 은 빠듯하다.
-MAX_TOKENS = 8192
+# reasoning 토큰은 max_tokens 예산에서 빠진다. 수준을 올려 놓고 예산을
+# 그대로 두면 모델이 예산을 전부 생각하는 데 쓰고 본문 0자를 돌려준다.
+# 그래서 수준에 맞는 최소 예산까지 **자동으로 올린다.** 사람이 두 값을
+# 같이 바꾸는 걸 기억하게 만들면 언젠가 잊는다.
+MAX_TOKENS = int(os.environ.get("SOLAR_MAX_TOKENS", "") or _MS["max_tokens"])
+_floor = _MS["min_max_tokens_by_reasoning"].get(REASONING_EFFORT or "minimal")
+if _floor and MAX_TOKENS < _floor:
+    print(f"  [설정] reasoning_effort={REASONING_EFFORT!r} 이므로 "
+          f"max_tokens 를 {MAX_TOKENS} -> {_floor} 로 올립니다. "
+          f"(추론 토큰이 이 예산에서 빠집니다)")
+    MAX_TOKENS = _floor
 
 SYSTEM = """You write the final report for a data-mining course project.
 
@@ -509,7 +518,19 @@ def main(argv):
             missing.append(f"{num}. {title}")
             parts.append(f"## {num}. {title}\n\n*(not generated)*")
     md = "\n\n".join(parts) + "\n"
-    (OUT / "final_report.md").write_text(md, encoding="utf-8")
+
+    # 절이 하나라도 비면 **제출본을 덮지 않는다.**
+    # 크레딧 소진(HTTP 402)으로 12개 절이 전부 실패했을 때, 예전 코드는
+    # '(not generated)' 로 채운 3,895자짜리 파일로 멀쩡한 보고서를
+    # 덮어썼다. 재현하려던 사람이 제출본을 잃는다.
+    if missing:
+        broken = OUT / "final_report.INCOMPLETE.md"
+        broken.write_text(md, encoding="utf-8")
+        print(f"\n[보호] 생성되지 않은 절이 {len(missing)}개 있어 "
+              f"report/final_report.md 를 그대로 두었습니다.")
+        print(f"       이번 결과는 {broken.name} 에 따로 적었습니다.")
+    else:
+        (OUT / "final_report.md").write_text(md, encoding="utf-8")
 
     # 게이트웨이가 알려 주는 모델 설정을 생성할 때마다 받아서 남긴다.
     # 외워서 적으면 모델이 바뀔 때 틀린 값이 조용히 남는다.
@@ -518,8 +539,27 @@ def main(argv):
     except Exception as exc:                                 # noqa: BLE001
         gw = {"error": f"조회 실패: {exc}"}
 
+    # 절 기록은 **덮지 않고 합친다.**
+    # 예전에는 이번에 만든 절만 적었다. 그래서 한 절만 다시 만들면 나머지
+    # 12개의 기록이 사라지고, 보고서를 어떤 설정으로 만들었는지 알 수
+    # 없게 됐다. 재현하려는 사람이 가장 먼저 볼 파일인데 그랬다.
+    run_file = OUT / "generation_run.json"
+    prev = {}
+    if run_file.exists():
+        try:
+            old_rec = json.loads(run_file.read_text(encoding="utf-8"))
+            prev = {str(x.get("section")): x for x in old_rec.get("sections", [])}
+        except Exception:                                    # noqa: BLE001
+            prev = {}
+    for entry in log:
+        prev[str(entry.get("section"))] = entry
+    merged = [prev[k] for k in sorted(prev, key=lambda x: int(x) if x.isdigit() else 99)]
+    this_run = sorted((str(e.get("section")) for e in log),
+                      key=lambda x: int(x) if x.isdigit() else 99)
+
     (OUT / "generation_run.json").write_text(
         json.dumps({"generated": datetime.date.today().isoformat(),
+                    "sections_generated_this_run": this_run,
                     "model": MODEL,
                     # 호출할 때 실제로 보낸 값. 바꾸면 결과가 달라지므로
                     # 재현하려는 사람이 그대로 맞출 수 있게 전부 적는다.
@@ -535,10 +575,11 @@ def main(argv):
                         "다른 글을 돌려준다. 글자 단위 재현은 되지 않는다. "
                         "재현 대조는 수치와 필수 요소로 한다."),
                     "temperature": TEMPERATURE,
-                    "sections": log,
+                    "sections": merged,
                     "context_counts": ctx.get("_counts")},
                    ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\nreport/final_report.md  {len(md)} 자")
+    if not missing:
+        print(f"\nreport/final_report.md  {len(md)} 자")
     if missing:
         print("\n[중단] 생성되지 않은 절이 있습니다. 보고서를 완성본으로 쓰지 마세요:")
         for x in missing:

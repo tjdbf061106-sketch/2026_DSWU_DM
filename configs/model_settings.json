@@ -1,0 +1,28 @@
+{
+  "_읽는_사람에게": "보고서 본문 생성에 쓰는 모델과 호출 설정의 단일 출처입니다. report/build_report.py 가 이 파일을 읽습니다. 여기만 고치면 코드와 기록이 함께 따라갑니다. 손으로 코드에 값을 적지 마세요.",
+
+  "model": "solar-pro4",
+  "temperature": 0.0,
+  "reasoning_effort": "minimal",
+  "max_tokens": 8192,
+
+  "_reasoning_effort_근거": "measured, not guessed. 가장 긴 프롬프트(4장, 22,651자)로 수준별 4회씩 재서 정했습니다. 추론 없음 3/4 통과(5~8초), high 2/4 통과(32~40초, 1회는 finish=stop 인데 본문 0자). 이 과제의 생성은 코드가 만든 표를 지시대로 배치하는 일이라 추론의 이득이 측정되지 않았고 변동만 커졌습니다. 측정표는 docs/reproduction_test.md 10차.",
+
+  "_max_tokens_경고": "reasoning 토큰은 max_tokens 예산에서 빠집니다. reasoning_effort 를 올리면서 max_tokens 를 그대로 두면 모델이 예산을 전부 생각하는 데 쓰고 본문 0자를 돌려줍니다(finish_reason='length'). 실제로 low/high/max 모두 max_tokens=4096 에서 본문이 비었습니다. 그래서 아래 최소값을 두고 코드가 자동으로 올립니다.",
+
+  "min_max_tokens_by_reasoning": {
+    "minimal": 4096,
+    "low": 16384,
+    "medium": 24576,
+    "high": 24576,
+    "max": 32768
+  },
+
+  "_재현하는_분께": "이 설정 그대로 돌리면 제출본과 같은 구성이 나옵니다. 다른 설정으로 돌려도 됩니다. reasoning_effort 를 바꾸면 max_tokens 는 코드가 위 표에 맞춰 자동으로 올립니다. 환경변수 SOLAR_MODEL 과 SOLAR_REASONING_EFFORT 로 덮어쓸 수 있고, 실제로 쓴 값은 report/generation_run.json 에 기록됩니다.",
+
+  "_결정성": "이 게이트웨이는 temperature=0 에서도 결정적이지 않습니다. 같은 프롬프트를 두 번 보내면 다른 글이 옵니다(5,447자 vs 5,629자, 82자째부터 분기). 문장 단위 대조는 성립하지 않습니다. 재현 대조는 보고서 구성(절·표·그림 수, 필수 내용, 핵심 수치)으로 하세요. 그 기준은 skill/evidence-report/scripts/ 의 점검 코드가 자동으로 봅니다.",
+
+  "_분석_산출물은_다릅니다": "근거표·네트워크·그림은 코드가 만들므로 바이트 단위로 동일하게 재현됩니다. 모델이 쓰는 것은 보고서 문장뿐입니다.",
+
+  "updated": "2026-12-19"
+}

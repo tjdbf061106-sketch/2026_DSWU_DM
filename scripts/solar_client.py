@@ -110,9 +110,23 @@ def complete(
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.load(resp)
     except urllib.error.HTTPError as exc:  # 실패를 조용히 넘기지 않는다
+        detail = exc.read().decode("utf-8", "replace")[:500]
+        hint = ""
+        if exc.code == 402 or "insufficient_quota" in detail:
+            hint = ("\n       이 키의 이번 달 크레딧이 소진됐습니다. "
+                    "재시도해도 같은 오류가 납니다.\n"
+                    "       보고서 본문 생성만 막히고 분석·그림·점검은 "
+                    "모두 그대로 돌아갑니다.\n"
+                    "       다른 키를 .env 의 BAZE_API_KEY 에 넣거나, "
+                    "기존 report/sections/*.md 로 조립하세요.")
+        elif exc.code == 401:
+            hint = ("\n       키가 거부됐습니다. .env 의 BAZE_API_KEY 를 "
+                    "확인하세요.")
+        elif exc.code == 404:
+            hint = (f"\n       모델 이름을 확인하세요: {model!r}. "
+                    "사용 가능한 목록은 python scripts/solar_client.py 로 봅니다.")
         raise RuntimeError(
-            f"Solar 호출 실패 HTTP {exc.code}: {exc.read().decode('utf-8', 'replace')[:500]}"
-        ) from exc
+            f"Solar 호출 실패 HTTP {exc.code}: {detail}{hint}") from exc
 
     return {
         "text": data["choices"][0]["message"]["content"] or "",

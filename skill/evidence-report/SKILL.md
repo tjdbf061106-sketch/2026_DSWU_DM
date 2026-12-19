@@ -7,7 +7,77 @@ description: 기말 프로젝트 저장소의 추출 자료와 분석 결과를 
 
 저장소의 추출 자료와 분석 결과만 근거로 영문 보고서를 쓴다. 근거가 없는 내용은 지어내지 않고, 빠진 것을 목록으로 돌려준다.
 
-최종 보고서 작성 모델은 **Solar Pro 4**다. 다른 모델로 생성했다면 그 사실을 `report/generation_log.md`에 적고, Solar Pro 4가 썼다고 주장하지 않는다.
+# 보고서를 다시 만들려는 분께 — 모델과 설정 (먼저 읽을 것)
+
+이 저장소는 **쓸 모델과 추론 수준을 명시해 두었습니다.** 추측하거나
+기본값에 맡기지 마세요. 값은 한 파일에만 있습니다.
+
+**[`configs/model_settings.json`](../../configs/model_settings.json)**
+
+| 항목 | 값 |
+|---|---|
+| 모델 | **`solar-pro4`** |
+| `reasoning_effort` | **`minimal`** |
+| `max_tokens` | **8192** |
+| `temperature` | **0.0** |
+
+`report/build_report.py` 가 이 파일을 읽습니다. 코드에 숫자를 적어 두지
+않았으므로 설정과 코드가 어긋날 수 없습니다.
+
+## reasoning 을 올리려면 반드시 함께 읽을 것
+
+**추론 토큰은 `max_tokens` 예산에서 빠집니다.** 수준만 올리고 예산을
+그대로 두면 모델이 예산을 전부 생각하는 데 쓰고 **본문 0자**를
+돌려줍니다(`finish_reason='length'`). `low`·`high`·`max` 모두
+`max_tokens=4096` 에서 본문이 비는 것을 확인했습니다.
+
+이 저장소는 수준을 올리면 **예산을 자동으로 올립니다.**
+
+```bash
+# 설정 파일을 고치지 않고 다른 수준으로 시험하려면
+SOLAR_REASONING_EFFORT=max python report/build_report.py
+#   -> max_tokens 를 8192 에서 32768 로 자동으로 올립니다
+SOLAR_MODEL=solar-mini-4.5 python report/build_report.py
+```
+
+실제로 쓴 값은 `report/generation_run.json` 의 `request_settings` 에
+기록되고, `check_provenance.py` 가 기록과 코드가 같은지 확인합니다.
+
+## `minimal` 로 정한 근거
+
+추측이 아니라 **측정**입니다. 가장 긴 프롬프트(4장, 22,651자)로 수준별
+4회씩 돌려 필수 요소 충족률을 셌습니다.
+
+| 설정 | 필수 요소 충족 | 시간 | 본문 |
+|---|---|---|---|
+| `minimal` · 4096 | **3/4** | 5~8초 | 5,491~6,043자 |
+| `low`·`high`·`max` · 4096 | **0/4** | 15~17초 | **0자** |
+| `high` · 16384 | 2/4 | 32~40초 | 0~5,410자 (1회는 `stop` 인데 0자) |
+| `max` · 32768 | 통과 | 29초 | 4,638자 |
+
+이 과제의 생성은 코드가 만든 표와 수치를 지시대로 배치하는 일이라
+추론의 이득이 측정되지 않았고, 느려지고 변동만 커졌습니다. 측정 과정은
+`docs/reproduction_test.md` 10차에 있습니다.
+
+## 문장이 같은지로 재현을 판단하지 마세요
+
+**이 게이트웨이는 `temperature=0` 에서도 결정적이지 않습니다.** 같은
+프롬프트를 두 번 보내면 다른 글이 옵니다(5,447자 vs 5,629자, 82자째부터
+분기). 문장 단위 대조는 성립하지 않습니다.
+
+**보고서 구성으로 대조하세요** — 절 13개, 표 15개, 그림 8개, 필수 내용
+5가지, 핵심 수치. 그 기준은 아래 점검 코드가 자동으로 봅니다.
+
+```bash
+python skill/evidence-report/scripts/check_provenance.py
+python skill/evidence-report/scripts/check_report_length.py
+```
+
+근거표·네트워크·그림은 **코드가** 만들므로 바이트 단위로 동일하게
+재현됩니다. 모델이 쓰는 것은 보고서 문장뿐입니다.
+
+다른 모델로 생성했다면 그 사실을 `report/generation_log.md` 에 적고,
+Solar Pro 4 가 썼다고 주장하지 않는다.
 
 # 1. 저장소 파악 (가장 먼저)
 
