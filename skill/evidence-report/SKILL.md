@@ -59,6 +59,57 @@ SOLAR_MODEL=solar-mini-4.5 python report/build_report.py
 추론의 이득이 측정되지 않았고, 느려지고 변동만 커졌습니다. 측정 과정은
 `docs/reproduction_test.md` 10차에 있습니다.
 
+## 다른 모델로 재현해도 구성은 같습니다 — 실제로 해 봤습니다
+
+`solar-mini-4.5` 로 13개 절을 전부 다시 만들어 제출본과 대조했습니다.
+
+| 항목 | 제출본 (Pro 4) | 재현본 (**Mini 4.5**) |
+|---|---|---|
+| 절 / 표 / 그림 | 12 / 15 / 8 | **12 / 15 / 8** |
+| 핵심 수치 19개 | — | **19/19 일치** |
+| 필수 요소 6종 | 전부 | **전부** |
+| 쪽 수 | 15 | **15** |
+| 글자 수 | 34,091 | 32,274 (표현 차이) |
+
+대조는 이 명령으로 자동화돼 있습니다.
+
+```bash
+python skill/evidence-report/scripts/compare_reports.py 제출본.md 재현본.md
+```
+
+## reasoning 을 max 로 올리면 절이 빕니다 — 이것도 해 봤습니다
+
+`solar-mini-4.5` 를 `max` 로 돌렸더니 **12개 절 중 4개가 본문 0자**로
+왔습니다. 핵심 결과 절인 4장이 포함됩니다. `finish_reason` 은 `length`
+가 아니라 **`stop`** 이었고 예산은 32,768 로 충분했습니다. 예산 문제가
+아니라 응답 자체가 비었습니다.
+
+| 절 | `max` | `minimal` |
+|---|---|---|
+| 1 | **0자** | 785자 |
+| 4 | **0자** | 5,538자 |
+| 6 | **0자** | 2,016자 |
+| 7 | **0자** | 2,068자 |
+
+모델을 바꿔도 결론이 같습니다. **이 과제에서는 `minimal` 이 옳습니다.**
+
+빈 절이 나와도 이 저장소는 제출본을 덮어쓰지 않습니다. 빈 응답을 파일에
+쓰지 않고, 어느 절이 비었는지 알려 주고, 결과를
+final_report.INCOMPLETE.md 라는 별도 파일로 분리한 뒤 종료코드 1 로 끝납니다.
+
+## 공급자를 고를 수 있습니다
+
+| `SOLAR_PROVIDER` | 엔드포인트 | 키 환경변수 |
+|---|---|---|
+| `baze` (기본) | `factchat-cloud.mindlogic.ai/v1/gateway` | `BAZE_API_KEY` |
+| `upstage` | `api.upstage.ai/v1` | `UPSTAGE_API_KEY` |
+
+`solar-mini-4-5` 는 `upstage` 쪽에만 있습니다. 키는 `.env` 에만 두세요.
+
+```bash
+SOLAR_PROVIDER=upstage SOLAR_MODEL=solar-mini-4-5 python report/build_report.py
+```
+
 ## 문장이 같은지로 재현을 판단하지 마세요
 
 **이 게이트웨이는 `temperature=0` 에서도 결정적이지 않습니다.** 같은

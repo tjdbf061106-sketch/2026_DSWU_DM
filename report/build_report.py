@@ -417,13 +417,13 @@ def main(argv):
         path = SECTIONS_DIR / f"{num}.md"
         if only and num not in only:
             if path.exists():
-                print(f"  [{num}] 건너뜀 (기존 사용)")
+                print(f"  [{num}] 건너뜀 (기존 사용)", flush=True)
                 continue
         # task 가 None 이면 모델을 부르지 않는다. 참고문헌이 그런 경우다.
         if task is None:
             path.write_text(verbatim_section(num, title, keys, ctx) + "\n",
                             encoding="utf-8")
-            print(f"  [{num}] {title:42s} 모델 비경유 (코드 생성)")
+            print(f"  [{num}] {title:42s} 모델 비경유 (코드 생성)", flush=True)
             continue
         p = prompt_for(num, title, pages, keys, task, ctx, skill_text)
         t0 = time.time()
@@ -450,7 +450,7 @@ def main(argv):
                     continue
                 break
         if r is None:
-            print(f"  [{num}] 실패: {last}")
+            print(f"  [{num}] 실패: {last}", flush=True)
             log.append({"section": num, "error": str(last)})
             continue
         dt = time.time() - t0
@@ -504,7 +504,7 @@ def main(argv):
         path.write_text(text, encoding="utf-8")
         u = r.get("usage") or {}
         print(f"  [{num}] {title[:38]:40s} {len(text):6d}자 "
-              f"{dt:5.1f}초 finish={r.get('finish_reason')}")
+              f"{dt:5.1f}초 finish={r.get('finish_reason')}", flush=True)
         log.append({"section": num, "title": title, "chars": len(text),
                     "seconds": round(dt, 1), "model": r.get("model"),
                     "usage": u, "finish_reason": r.get("finish_reason")})

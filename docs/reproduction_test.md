@@ -712,3 +712,111 @@ max 로 전체 재생성을 시험하려다 **HTTP 402 `insufficient_quota`
   생성(4,638자, 필수 요소 전부 충족)을 확인했다.
 - `solar-mini-4.5` 는 이 게이트웨이 목록에 없어 한 번도 호출하지 못했다.
   `SOLAR_MODEL` 로 이름을 넘기는 경로만 확인했다.
+
+---
+
+## 12차 — Solar Mini 4.5 로 재현 · reasoning max 가 절을 비운다 · 2026-12-19
+
+11차에서 두 가지를 미검증으로 남겼다. `solar-mini-4.5` 를 한 번도 부르지
+못한 것과, `max` 로 전체 재생성을 끝까지 돌리지 못한 것이다. Upstage 직접
+엔드포인트(`https://api.upstage.ai/v1`)를 쓸 수 있게 되어 둘 다 끝냈다.
+
+### 두 공급자를 모두 지원하게 했다
+
+| 이름 | 엔드포인트 | 키 환경변수 | 비고 |
+|---|---|---|---|
+| `baze` (기본) | `factchat-cloud.mindlogic.ai/v1/gateway` | `BAZE_API_KEY` | 수업 제공. **크레딧 소진됨** |
+| `upstage` | `api.upstage.ai/v1` | `UPSTAGE_API_KEY` | `solar-mini-4-5` 가 여기에만 있다 |
+
+`SOLAR_PROVIDER` 로 고른다. 키는 `.env` 에만 두고 커밋하지 않는다.
+한쪽 크레딧이 떨어져도 다른 쪽으로 재현할 수 있다.
+
+Upstage 쪽 모델 목록에서 `solar-pro4` 와 `solar-mini-4-5` 를 모두 확인했다.
+`solar-mini4` 는 `solar-mini-4-5-261203` 으로 해석된다.
+
+### 교수자 계획 그대로 — Mini 4.5 · reasoning max
+
+깨끗하게 클론한 사본에서 13개 절을 전부 지우고 돌렸다.
+
+```
+SOLAR_MODEL=solar-mini-4-5 SOLAR_REASONING_EFFORT=max python report/build_report.py
+  [설정] reasoning_effort='max' 이므로 max_tokens 를 8192 -> 32768 로 올립니다
+```
+
+**12개 절 중 4개가 본문 0자로 돌아왔다.**
+
+| 절 | 결과 |
+|---|---|
+| 1. Scope and target adverse outcome | **0자** |
+| 4. Results: network and candidate combinations | **0자** ← 핵심 결과 절 |
+| 6. An independent check in a protein association network | **0자** |
+| 7. Psychiatric association | **0자** |
+| 나머지 8개 | 정상 (695~3,580자, 31~124초) |
+
+`finish_reason` 은 `length` 가 아니라 **`stop`** 이었다. 예산이 모자란
+게 아니라 응답 자체가 비었다. 예산은 32,768 로 자동 상향된 상태였다.
+
+**같은 4개 절을 `minimal` 로 다시 돌리니 전부 정상이었다.**
+
+| 절 | max | minimal |
+|---|---|---|
+| 1 | 0자 | 785자 · 2.9초 |
+| 4 | 0자 | **5,538자** · 24.3초 |
+| 6 | 0자 | 2,016자 · 6.4초 |
+| 7 | 0자 | 2,068자 · 3.4초 |
+
+모델을 바꿔도 결론이 같다. **이 과제에서 reasoning 을 올리면 손해다.**
+10차에서 `solar-pro4` 로 재서 정한 `minimal` 이 `solar-mini-4.5` 에서도 옳다.
+
+### 제출본 보호 장치가 실제로 작동했다
+
+11차에서 넣은 장치가 이번에 진짜로 쓰였다. 4개 절이 비었을 때
+
+- 빈 응답을 **파일에 쓰지 않았다** (각 절마다 이유를 출력)
+- `final_report.md` 를 **건드리지 않았다** (사본의 원본과 바이트 동일)
+- 결과를 `final_report.INCOMPLETE.md` 로 분리했다
+- 어느 절이 비었는지와 복구 명령을 알려 주고 종료코드 1 로 끝났다
+
+이 장치가 없었다면 4개 절이 빈 채로 15쪽짜리 보고서가 조용히 나왔다.
+
+### 구성 재현 결과 — 교수자 기준으로 대조
+
+교수자는 "문장이 동일한지 보는 게 아니라 보고서 구성을 재현하는 것"
+이라고 했다. 그 기준을 `skill/evidence-report/scripts/compare_reports.py`
+로 자동화했다.
+
+```
+python skill/evidence-report/scripts/compare_reports.py 제출본.md 재현본.md
+```
+
+| 항목 | 제출본 (Pro 4 · minimal) | 재현본 (**Mini 4.5** · minimal) | 판정 |
+|---|---|---|---|
+| 절 | 12 | 12 | 일치 |
+| 표 | 15 | 15 | 일치 |
+| 그림 | 8 | 8 | 일치 |
+| 핵심 수치 19개 | — | — | **19/19 일치** |
+| 필수 요소 6종 | 전부 | 전부 | 일치 |
+| 한글 | 0 | 0 | 일치 |
+| 상호작용 유형 단정 | 0 | 0 | 일치 |
+| 쪽 수 (Word 실측) | 15 | **15** | 일치 |
+| 글자 수 | 34,091 | 32,274 | **표현 차이** |
+
+**모델을 바꿔도 보고서 구성이 그대로 재현된다.** 문장은 다르고 분량도
+1,817자 적지만, 교수자가 보겠다고 한 것은 전부 같다.
+
+### 이번에 함께 고친 것
+
+- **셸 환경변수가 `.env` 를 조용히 가리고 있었다.** 오래된
+  `UPSTAGE_API_KEY` 가 환경에 남아 있어 `.env` 의 새 키가 무시되고 401 이
+  났다. 값이 다르면 경고하도록 했다.
+- 진행 출력이 버퍼에 쌓여 몇 분간 아무것도 안 보였다. 추론을 켜면 한 절에
+  2분이 걸리는데 멈춘 것처럼 보인다. 절 단위 출력에 `flush` 를 줬다.
+- 402 안내가 `BAZE_API_KEY` 를 하드코딩하고 있었다. 쓰고 있는 공급자의
+  키 이름을 말하도록 고쳤다.
+
+### 아직 확인하지 못한 것
+
+- `solar-pro4` 로 `max` 전체 재생성은 돌리지 못했다. BAZE 크레딧이
+  소진됐고, Upstage 크레딧은 Mini 4.5 시험에 썼다. 4장 단건으로는
+  `max` · 32768 에서 정상 생성을 확인했다(10차).
+- `medium` 은 전체 재생성으로 시험하지 않았다.

@@ -21,9 +21,29 @@ import pathlib
 import urllib.error
 import urllib.request
 
-BASE_URL = "https://factchat-cloud.mindlogic.ai/v1/gateway"
+# 두 곳에서 같은 모델을 부를 수 있다.
+#
+#   baze    수업에서 받은 게이트웨이. 기본값.
+#   upstage Upstage 직접 엔드포인트. solar-mini-4-5 가 여기에만 있다.
+#
+# 환경변수 SOLAR_PROVIDER 로 고른다. 키는 .env 에만 둔다(커밋 금지).
+# 한쪽 크레딧이 떨어져도 다른 쪽으로 재현할 수 있게 둘 다 지원한다.
+PROVIDERS = {
+    "baze": {"base_url": "https://factchat-cloud.mindlogic.ai/v1/gateway",
+             "env_key": "BAZE_API_KEY",
+             "models_path": "/models/"},
+    "upstage": {"base_url": "https://api.upstage.ai/v1",
+                "env_key": "UPSTAGE_API_KEY",
+                "models_path": "/models"},
+}
+PROVIDER = os.environ.get("SOLAR_PROVIDER", "").strip().lower() or "baze"
+if PROVIDER not in PROVIDERS:
+    raise SystemExit(f"SOLAR_PROVIDER 가 이상합니다: {PROVIDER!r}. "
+                     f"{' 또는 '.join(PROVIDERS)} 중 하나여야 합니다.")
+
+BASE_URL = os.environ.get("SOLAR_BASE_URL", "").strip() or PROVIDERS[PROVIDER]["base_url"]
 MODEL = "solar-pro4"
-ENV_KEY = "BAZE_API_KEY"
+ENV_KEY = PROVIDERS[PROVIDER]["env_key"]
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -38,7 +58,17 @@ def load_env(path: pathlib.Path | None = None) -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, _, value = line.partition("=")
-        os.environ.setdefault(key.strip(), value.strip())
+        key, value = key.strip(), value.strip()
+        # 이미 환경에 있으면 그쪽을 존중한다. 다만 **다른 값이면 알린다.**
+        # 셸에 오래된 키가 남아 있으면 .env 를 고쳐도 계속 그 키가 쓰이고,
+        # 401 이 나도 왜인지 알 수 없다. 실제로 그 일이 있었다.
+        cur = os.environ.get(key)
+        if cur is not None and cur != value and value:
+            print(f"  [주의] 환경변수 {key} 가 이미 설정돼 있어 .env 값보다 "
+                  f"우선합니다 (환경 {len(cur)}자 / .env {len(value)}자).\n"
+                  f"         .env 쪽을 쓰려면 셸에서 그 변수를 지우거나 "
+                  f"명시적으로 덮어쓰세요.")
+        os.environ.setdefault(key, value)
 
 
 def get_key() -> str:
@@ -117,7 +147,8 @@ def complete(
                     "재시도해도 같은 오류가 납니다.\n"
                     "       보고서 본문 생성만 막히고 분석·그림·점검은 "
                     "모두 그대로 돌아갑니다.\n"
-                    "       다른 키를 .env 의 BAZE_API_KEY 에 넣거나, "
+                    f"       다른 키를 .env 의 {ENV_KEY} 에 넣거나, "
+                    "SOLAR_PROVIDER 로 다른 공급자를 쓰거나, "
                     "기존 report/sections/*.md 로 조립하세요.")
         elif exc.code == 401:
             hint = ("\n       키가 거부됐습니다. .env 의 BAZE_API_KEY 를 "
@@ -145,7 +176,7 @@ def model_info(model: str = MODEL) -> dict:
     바뀔 때 조용히 틀린 값이 남는다. 생성할 때마다 받아서 기록한다.
     """
     req = urllib.request.Request(
-        f"{BASE_URL}/models/", headers={"Authorization": f"Bearer {get_key()}"})
+        f"{BASE_URL}{PROVIDERS[PROVIDER]['models_path']}", headers={"Authorization": f"Bearer {get_key()}"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.load(resp)
     items = data.get("data", data) if isinstance(data, dict) else data
@@ -159,7 +190,7 @@ def model_info(model: str = MODEL) -> dict:
 
 def list_models() -> list[str]:
     req = urllib.request.Request(
-        f"{BASE_URL}/models/", headers={"Authorization": f"Bearer {get_key()}"}
+        f"{BASE_URL}{PROVIDERS[PROVIDER]['models_path']}", headers={"Authorization": f"Bearer {get_key()}"}
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.load(resp)
