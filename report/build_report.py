@@ -463,14 +463,27 @@ def main(argv):
         # 앞의 둘은 막아 놨는데 이건 파일이 '존재'하므로 모든 검사를
         # 통과해 빈 절이 그대로 제출될 수 있었다.
         if r.get("finish_reason") == "length":
+            u0 = r.get("usage") or {}
             print(f"  [{num}] 잘렸습니다 (finish=length, max_tokens={MAX_TOKENS}). "
-                  "본문을 쓰지 않습니다.")
-            log.append({"section": num, "error": "truncated (finish_reason=length)"})
+                  f"본문을 쓰지 않습니다. (토큰 소모: "
+                  f"입력 {u0.get('prompt_tokens', 0):,} · "
+                  f"출력 {u0.get('completion_tokens', 0):,})", flush=True)
+            log.append({"section": num, "error": "truncated (finish_reason=length)",
+                        "usage": u0, "finish_reason": "length", "wasted": True})
             continue
         if len(text) < 200:
+            # 빈 응답도 토큰을 쓴다. 추론에 예산을 다 쓰고 본문이 비면
+            # 가장 비싼 호출인데 기록이 없어 비용이 보이지 않았다.
+            u0 = r.get("usage") or {}
+            rt = (u0.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
             print(f"  [{num}] 응답이 {len(text)}자뿐입니다. 본문을 쓰지 않습니다. "
-                  "(reasoning_effort 를 올렸다면 MAX_TOKENS 도 올려야 합니다)")
-            log.append({"section": num, "error": f"empty or too short ({len(text)} chars)"})
+                  f"(토큰은 소모됐습니다: 입력 {u0.get('prompt_tokens', 0):,} · "
+                  f"출력 {u0.get('completion_tokens', 0):,} 그중 추론 {rt:,})",
+                  flush=True)
+            log.append({"section": num,
+                        "error": f"empty or too short ({len(text)} chars)",
+                        "usage": u0, "finish_reason": r.get("finish_reason"),
+                        "wasted": True})
             continue
         # 모델이 코드펜스로 감싸는 경우가 있다. 본문만 남긴다.
         if text.startswith("```"):
@@ -578,6 +591,24 @@ def main(argv):
                     "sections": merged,
                     "context_counts": ctx.get("_counts")},
                    ensure_ascii=False, indent=2), encoding="utf-8")
+    # 이번 실행이 쓴 토큰을 합쳐서 보여 준다. 크레딧이 한정돼 있으면
+    # 얼마를 썼는지 바로 알아야 한다. 버려진 호출을 따로 센다.
+    ti = to = tr = 0
+    wi = wo = 0
+    for e in log:
+        u = e.get("usage") or {}
+        ti += u.get("prompt_tokens", 0)
+        to += u.get("completion_tokens", 0)
+        tr += (u.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
+        if e.get("wasted"):
+            wi += u.get("prompt_tokens", 0)
+            wo += u.get("completion_tokens", 0)
+    if ti or to:
+        print(f"\n토큰  입력 {ti:,} · 출력 {to:,} (추론 {tr:,}) · 합계 {ti + to:,}")
+        if wi or wo:
+            print(f"      그중 버려진 호출: 입력 {wi:,} · 출력 {wo:,} "
+                  f"= {wi + wo:,} 토큰이 결과 없이 소모됐습니다.")
+
     if not missing:
         print(f"\nreport/final_report.md  {len(md)} 자")
     if missing:
